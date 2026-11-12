@@ -131,6 +131,7 @@ const captureEntryAsync = async (
     diagnostics: state.diagnostics,
     entry,
     maxBytes: plan.maxBytes,
+    robots: dependencies.robots,
     redirects: state.redirects,
     timeoutMs: plan.timeoutMs,
   });
