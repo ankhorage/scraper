@@ -15,6 +15,8 @@ import type { CapturePagePort } from '../ports/CapturePagePort.js';
 import type { RobotsPort } from '../ports/RobotsPort.js';
 import { measureCrawlPhaseAsync } from '../utils/measureCrawlPhaseAsync.js';
 import { type CrawlPlan, createCrawlPlan } from './createCrawlPlan.js';
+import { prepareCanonicalCaptureAsync } from './resolveCanonicalAliasAsync.js';
+import { resolveResponsiveViewportsAsync } from './resolveResponsiveViewportsAsync.js';
 import { toBreakpointDiagnostics } from './toBreakpointDiagnostics.js';
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
 import { verifyResponsiveCoverageAsync } from './verifyResponsiveCoverageAsync.js';
@@ -30,6 +32,10 @@ interface CrawlState {
   readonly diagnostics: CrawlDiagnostic[];
   readonly captureFingerprints: Map<string, string>;
   readonly canonicalUrls: Set<string>;
+  readonly canonicalViewportPlans: Map<
+    string,
+    readonly NonNullable<CrawlOptions['viewports']>[number][]
+  >;
   readonly pages: PageObservation[];
   readonly queue: CrawlEntry[];
   readonly requestedUrls: Set<string>;
@@ -119,7 +125,18 @@ const captureEntryAsync = async (
   entry: CrawlEntry,
   capturePage: CapturePagePort,
 ): Promise<void> => {
-  const viewports = await resolveViewportsAsync(state, plan, entry, capturePage);
+  const finalUrl = await prepareCanonicalCaptureAsync({
+    canonicalViewportPlans: state.canonicalViewportPlans,
+    capturePage,
+    diagnostics: state.diagnostics,
+    entry,
+    maxBytes: plan.maxBytes,
+    redirects: state.redirects,
+    timeoutMs: plan.timeoutMs,
+  });
+  if (!finalUrl) return;
+  const viewports = await resolveResponsiveViewportsAsync({ capturePage, entry, plan, state });
+  const capturedFinalUrls = new Set<string>();
   for (const viewport of viewports) {
     try {
       const page = await measureCrawlPhaseAsync(
@@ -129,6 +146,7 @@ const captureEntryAsync = async (
           capturePage.capturePageAsync({
             ...(plan.dynamicCapture ? { dynamicCapture: plan.dynamicCapture } : {}),
             maxBytes: plan.maxBytes,
+            origin: new URL(sourceUrl).origin,
             timeoutMs: plan.timeoutMs,
             ...(plan.timing ? { timing: plan.timing } : {}),
             url: entry.url,
@@ -136,6 +154,7 @@ const captureEntryAsync = async (
           }),
         viewport.id,
       );
+      capturedFinalUrls.add(page.url);
       retainCanonicalCapture(state, plan, sourceUrl, entry, page);
     } catch (error) {
       state.diagnostics.push({
@@ -147,48 +166,15 @@ const captureEntryAsync = async (
       });
     }
   }
-};
-
-/*** Discover, probe, and select each page's responsive states unless callers supplied an override. */
-const resolveViewportsAsync = async (
-  state: CrawlState,
-  plan: CrawlPlan,
-  entry: CrawlEntry,
-  capturePage: CapturePagePort,
-): Promise<readonly NonNullable<CrawlOptions['viewports']>[number][]> => {
-  if (plan.viewports) return plan.viewports;
-  if (!capturePage.discoverBreakpointsAsync) return [{ height: 900, id: 'desktop', width: 1440 }];
-  try {
-    const evidence = await capturePage.discoverBreakpointsAsync({
-      maxBytes: plan.maxBytes,
-      timeoutMs: plan.timeoutMs,
-      url: entry.url,
-    });
-    state.breakpointEvidence.push(...evidence);
-    state.diagnostics.push(...toBreakpointDiagnostics(entry.sourceUrl, entry.url, evidence));
-    const responsiveCoverage = await verifyResponsiveCoverageAsync({
-      capturePage,
-      evidence,
-      maxBytes: plan.maxBytes,
-      sourceUrl: entry.sourceUrl,
-      timeoutMs: plan.timeoutMs,
-      url: entry.url,
-    });
-    state.breakpointCoverage.push(responsiveCoverage.coverage);
-    state.diagnostics.push(...responsiveCoverage.diagnostics);
-    return responsiveCoverage.coverage.measurements.map((measurement) => ({
-      height: 900,
-      id: `auto-${measurement.width}`,
-      width: measurement.width,
-    }));
-  } catch (error) {
-    state.diagnostics.push({
-      code: 'breakpoint',
-      message: `Breakpoint discovery failed; using the bounded default viewport. ${error instanceof Error ? error.message : String(error)}`,
-      sourceUrl: entry.sourceUrl,
-      url: entry.url,
-    });
-    return [{ height: 900, id: 'auto-1440', width: 1440 }];
+  if (
+    viewports.length > 0 &&
+    capturedFinalUrls.size === 1 &&
+    capturedFinalUrls.has(finalUrl) &&
+    viewports.every((viewport) =>
+      state.captureFingerprints.has(`${finalUrl}\u0000${viewport.id}\u0000default`),
+    )
+  ) {
+    state.canonicalViewportPlans.set(finalUrl, viewports);
   }
 };
 
@@ -278,6 +264,7 @@ const createCrawlState = (sourceUrl: string): CrawlState => ({
   diagnostics: [],
   captureFingerprints: new Map<string, string>(),
   canonicalUrls: new Set<string>(),
+  canonicalViewportPlans: new Map(),
   pages: [],
   queue: [{ depth: 0, sourceUrl, url: sourceUrl }],
   requestedUrls: new Set<string>(),
