@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { createWebsiteCrawler } from '../../../index.js';
 import type { CrawlResult } from '../../../types/public.js';
+import { assertWordPressRecognitionHandoff } from './wordpressRecognitionHandoff.test.js';
 
 let origin = '';
 let server: Server;
@@ -14,7 +15,6 @@ beforeAll(async () => {
 });
 
 afterAll(async () => closeAsync(server));
-
 describe('createWebsiteCrawler public acceptance', () => {
   test(
     'crawls two pages and viewports through the real Chromium-backed public endpoint',
@@ -42,7 +42,6 @@ describe('createWebsiteCrawler public acceptance', () => {
     30_000,
   );
 });
-
 const testCrawlerAsync = async (): Promise<void> => {
   const crawler = createWebsiteCrawler({
     allowPrivateHostsForTests: true,
@@ -76,7 +75,7 @@ const testCrawlerAsync = async (): Promise<void> => {
   ).toBe(true);
   expect(home?.navigation).toHaveLength(1);
   expect(home?.navigation[0]?.url).toBe(`${origin}/about`);
-  expect(typeof home?.navigation[0]?.sourceRef).toBe('string');
+  assertWordPressRecognitionHandoff(result.recognition, `${origin}/`);
 };
 
 const testRedirectCanonicalizationAsync = async (): Promise<void> => {
@@ -306,7 +305,7 @@ const chromiumLaunchArguments = [
 ] as const;
 
 const homePage =
-  '<!doctype html><html><head><style>.grid { display: grid; grid-template-columns: repeat(3, 1fr); }.hidden { display: none; }</style></head><body><nav><a href="/about">About</a></nav><section class="grid"><article>One <span style="color: red">red</span></article><article class="hidden">Hidden</article><article>Three</article></section></body></html>';
+  '<!doctype html><html><head><style>.grid { display: grid; grid-template-columns: repeat(3, 1fr); }.hidden { display: none; }</style></head><body><nav><a href="/about">About</a></nav><section class="grid"><article>One <span style="color: red">red</span></article><article class="hidden">Hidden</article><article>Three</article><img src="/hero.png" alt="Fixture hero"></section></body></html>';
 
 const aboutPage = '<!doctype html><html><body><main>About page</main></body></html>';
 const aliasesPage =
