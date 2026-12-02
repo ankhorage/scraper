@@ -1,9 +1,13 @@
 {
   "packageName": "@ankhorage/scraper",
   "packageId": "@ankhorage/scraper",
-  "description": "Safe, bounded browser observations for public websites.",
-  "collaborators": null,
-  "donation": null,
+  "description": "Captures safe, bounded browser observations of public websites for recognition workflows.",
+  "purpose": "Provide deterministic website observations through a reusable package and CLI without exposing unbounded browser automation.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.0",
+      "value": "v0.6.1",
       "color": "cb3837"
     },
     {
@@ -411,6 +415,7 @@
       "path": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
         "src/index.ts",
         "src/types/public.ts"
       ],
@@ -437,6 +442,14 @@
       ],
       "exports": [
         "createWebsiteCrawler"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "assertWordPressRecognitionHandoff"
       ]
     },
     {
@@ -2656,7 +2669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 46,
+        "line": 45,
         "column": 7
       }
     },
@@ -2667,7 +2680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 82,
+        "line": 81,
         "column": 7
       }
     },
@@ -2678,7 +2691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 125,
+        "line": 124,
         "column": 7
       }
     },
@@ -2689,7 +2702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 152,
+        "line": 151,
         "column": 7
       }
     },
@@ -2700,7 +2713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 166,
+        "line": 165,
         "column": 7
       }
     },
@@ -2711,7 +2724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 187,
+        "line": 186,
         "column": 7
       }
     },
@@ -2722,7 +2735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 238,
+        "line": 237,
         "column": 7
       }
     },
@@ -2733,7 +2746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 251,
+        "line": 250,
         "column": 7
       }
     },
@@ -2744,7 +2757,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 288,
+        "line": 287,
         "column": 7
       }
     },
@@ -2755,7 +2768,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 295,
+        "line": 294,
         "column": 7
       }
     },
@@ -2766,7 +2779,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 317,
+        "line": 316,
         "column": 7
       }
     },
@@ -2844,6 +2857,28 @@
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.ts",
         "line": 22,
+        "column": 7
+      }
+    },
+    {
+      "name": "assertWordPressRecognitionHandoff",
+      "description": "Verify the released recognizer emits canonical UiNodes while retaining browser evidence separately.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "flattenUiNodes",
+      "description": "Flatten the emitted recursive UiNode tree without interpreting component meaning in Scraper.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
+        "line": 32,
         "column": 7
       }
     },
@@ -3361,6 +3396,11 @@
       {
         "fromPath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
         "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
+        "toPath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
       },
       {
@@ -4628,6 +4668,12 @@
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
       },
       {
+        "fromSymbol": "testCrawlerAsync",
+        "toSymbol": "assertWordPressRecognitionHandoff",
+        "callExpression": "assertWordPressRecognitionHandoff",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
+      },
+      {
         "fromSymbol": "testRedirectCanonicalizationAsync",
         "toSymbol": "createWebsiteCrawler",
         "callExpression": "createWebsiteCrawler",
@@ -4848,6 +4894,18 @@
         "toSymbol": "createRobotsPort",
         "callExpression": "createRobotsPort",
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.ts"
+      },
+      {
+        "fromSymbol": "assertWordPressRecognitionHandoff",
+        "toSymbol": "flattenUiNodes",
+        "callExpression": "flattenUiNodes",
+        "sourcePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts"
+      },
+      {
+        "fromSymbol": "assertWordPressRecognitionHandoff",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts"
       },
       {
         "fromSymbol": "isPrivateAddress",

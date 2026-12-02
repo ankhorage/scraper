@@ -1,5 +1,12 @@
 # @ankhorage/scraper
 
+## 0.6.1
+
+### Patch Changes
+
+- 3f90cae: Use the canonical Devtools CI-impact implementation and update Ankhorage dependencies.
+- ae5138f: Use the published canonical ZORA recognition output from Rules Design.
+
 ## 0.6.0
 
 ### Minor Changes

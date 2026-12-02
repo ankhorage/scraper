@@ -116,7 +116,8 @@
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
         <h1>@ankhorage/scraper</h1>
-        <p>Safe, bounded browser observations for public websites.</p>
+        <p>Captures safe, bounded browser observations of public websites for recognition workflows.</p>
+        <p>Provide deterministic website observations through a reusable package and CLI without exposing unbounded browser automation.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -267,6 +268,11 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts">
+      src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/website-crawl/domain/isPrivateAddress.ts">
       src/features/website-crawl/domain/isPrivateAddress.ts
       <small>3 functions</small>
@@ -313,7 +319,7 @@
       <div class="summary">
         <div><strong>8</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>46</strong><span class="muted">modules</span></div>
+        <div><strong>47</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -321,6 +327,7 @@
         <li><code>src/index.ts</code></li>
       </ul>
     </section>
+
     <section class="panel" data-search="usage ankh scraper --help Crawl a website Crawl a public website into the portable website-observation contract. examples/crawl/websiteCrawler.ts">
     <h2>Usage</h2>
     <article class="item">
@@ -493,10 +500,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-crawl/domain/selectResponsiveViewports.ts</code>, <code>src/features/website-crawl/ports/CapturePagePort.ts</code>, <code>src/types/public.ts</code></p>
     <p><strong>Exports:</strong> <code>verifyResponsiveCoverageAsync</code></p>
-  </article><article class="item" data-search="src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts src/index.ts src/types/public.ts">
+  </article><article class="item" data-search="src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts src/index.ts src/types/public.ts">
     <h3>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>src/types/public.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts</code>, <code>src/index.ts</code>, <code>src/types/public.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts src/index.ts src/types/public.ts">
     <h3>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts</h3>
@@ -508,6 +515,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts</code>, <code>src/features/website-crawl/adapters/robots/robotsPort.ts</code>, <code>src/features/website-crawl/application/crawlWebsiteAsync.ts</code>, <code>src/features/website-crawl/utils/measureCrawlPhaseAsync.ts</code>, <code>src/types/public.ts</code></p>
     <p><strong>Exports:</strong> <code>createWebsiteCrawler</code></p>
+  </article><article class="item" data-search="src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts assertWordPressRecognitionHandoff">
+    <h3>src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>assertWordPressRecognitionHandoff</code></p>
   </article><article class="item" data-search="src/features/website-crawl/domain/isPrivateAddress.ts isPrivateAddress">
     <h3>src/features/website-crawl/domain/isPrivateAddress.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1033,6 +1045,7 @@
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts
+  module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_index_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
@@ -1046,6 +1059,8 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_features_website_crawl_application_crawlWebsiteAsync_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_features_website_crawl_utils_measureCrawlPhaseAsync_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_types_public_ts
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
+  package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_domain_isPrivateAddress_ts
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
@@ -1208,6 +1223,7 @@
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts
+  module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_index_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
@@ -1221,6 +1237,8 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_features_website_crawl_application_crawlWebsiteAsync_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_features_website_crawl_utils_measureCrawlPhaseAsync_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts --&gt; module_src_types_public_ts
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
+  package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   package__ankhorage_scraper -.-&gt; module_src_features_website_crawl_domain_isPrivateAddress_ts
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
@@ -1288,6 +1306,7 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.ts&quot;]
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
   module_src_features_website_crawl_domain_normalizeUrl_ts[&quot;src/features/website-crawl/domain/normalizeUrl.ts&quot;]
@@ -1364,6 +1383,7 @@
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_features_website_crawl_domain_selectResponsiveViewports_ts
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_features_website_crawl_ports_CapturePagePort_ts
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_types_public_ts
+  module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_index_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts --&gt; module_src_index_ts
@@ -1415,6 +1435,7 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.ts&quot;]
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
   module_src_features_website_crawl_domain_normalizeUrl_ts[&quot;src/features/website-crawl/domain/normalizeUrl.ts&quot;]
@@ -1491,6 +1512,7 @@
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_features_website_crawl_domain_selectResponsiveViewports_ts
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_features_website_crawl_ports_CapturePagePort_ts
   module_src_features_website_crawl_application_verifyResponsiveCoverageAsync_ts --&gt; module_src_types_public_ts
+  module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_index_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts --&gt; module_src_types_public_ts
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts --&gt; module_src_index_ts
@@ -1544,6 +1566,7 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.ts&quot;]
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
   module_src_features_website_crawl_domain_normalizeUrl_ts[&quot;src/features/website-crawl/domain/normalizeUrl.ts&quot;]
@@ -1617,6 +1640,7 @@
   module_src_features_website_crawl_composition_createWebsiteCrawler_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_timing_acceptance_test_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts&quot;]
   module_src_features_website_crawl_composition_createWebsiteCrawler_ts[&quot;src/features/website-crawl/composition/createWebsiteCrawler.ts&quot;]
+  module_src_features_website_crawl_composition_wordpressRecognitionHandoff_test_ts[&quot;src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts&quot;]
   module_src_features_website_crawl_domain_isPrivateAddress_ts[&quot;src/features/website-crawl/domain/isPrivateAddress.ts&quot;]
   module_src_features_website_crawl_domain_isSameOrigin_ts[&quot;src/features/website-crawl/domain/isSameOrigin.ts&quot;]
   module_src_features_website_crawl_domain_normalizeUrl_ts[&quot;src/features/website-crawl/domain/normalizeUrl.ts&quot;]
@@ -1656,6 +1680,11 @@
     </details>
   </article>
     </section>
+          <section class="panel" data-search="donation sponsor support">
+            <h2>Donation</h2>
+            <p>If this project is useful to you, you can support its continued development.</p>
+            <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
         </section>
         <section id="view-src-cli-commands-analyze-ts" class="view" data-view="src/cli/commands/analyze.ts" hidden>
     <section class="panel">
@@ -1664,53 +1693,43 @@
     <h3>analyze</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:11:14</code></p>
     <p>Adapt `ankh scraper analyze` to observation capture, recognition, and an inspectable terminal tree.</p>
-    
-  </article><article class="item" data-search="parseInput src/cli/commands/analyze.ts Parse bounded multi-page analysis options and reject paths that would overwrite evidence.">
+</article><article class="item" data-search="parseInput src/cli/commands/analyze.ts Parse bounded multi-page analysis options and reject paths that would overwrite evidence.">
     <h3>parseInput</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:45:7</code></p>
     <p>Parse bounded multi-page analysis options and reject paths that would overwrite evidence.</p>
-    
-  </article><article class="item" data-search="one src/cli/commands/analyze.ts ">
+</article><article class="item" data-search="one src/cli/commands/analyze.ts ">
     <h3>one</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:62:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="nonnegativeInteger src/cli/commands/analyze.ts Parse a bounded non-negative crawl depth without accepting partial numeric input.">
+</article><article class="item" data-search="nonnegativeInteger src/cli/commands/analyze.ts Parse a bounded non-negative crawl depth without accepting partial numeric input.">
     <h3>nonnegativeInteger</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:89:7</code></p>
     <p>Parse a bounded non-negative crawl depth without accepting partial numeric input.</p>
-    
-  </article><article class="item" data-search="positiveInteger src/cli/commands/analyze.ts Parse a positive page bound without allowing a zero-page analysis.">
+</article><article class="item" data-search="positiveInteger src/cli/commands/analyze.ts Parse a positive page bound without allowing a zero-page analysis.">
     <h3>positiveInteger</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:97:7</code></p>
     <p>Parse a positive page bound without allowing a zero-page analysis.</p>
-    
-  </article><article class="item" data-search="renderTree src/cli/commands/analyze.ts Render canonical type names and semantic details as an ordered Unicode tree.">
+</article><article class="item" data-search="renderTree src/cli/commands/analyze.ts Render canonical type names and semantic details as an ordered Unicode tree.">
     <h3>renderTree</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:104:7</code></p>
     <p>Render canonical type names and semantic details as an ordered Unicode tree.</p>
-    
-  </article><article class="item" data-search="textLabel src/cli/commands/analyze.ts Render source text content only on textual modules without emitting script or style content.">
+</article><article class="item" data-search="textLabel src/cli/commands/analyze.ts Render source text content only on textual modules without emitting script or style content.">
     <h3>textLabel</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:114:7</code></p>
     <p>Render source text content only on textual modules without emitting script or style content.</p>
-    
-  </article><article class="item" data-search="textRunText src/cli/commands/analyze.ts Read one text run only when its serializable text field is actually present.">
+</article><article class="item" data-search="textRunText src/cli/commands/analyze.ts Read one text run only when its serializable text field is actually present.">
     <h3>textRunText</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:123:7</code></p>
     <p>Read one text run only when its serializable text field is actually present.</p>
-    
-  </article><article class="item" data-search="assertAbsentAsync src/cli/commands/analyze.ts Refuse evidence-target paths that already exist before browser work begins.">
+</article><article class="item" data-search="assertAbsentAsync src/cli/commands/analyze.ts Refuse evidence-target paths that already exist before browser work begins.">
     <h3>assertAbsentAsync</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:129:7</code></p>
     <p>Refuse evidence-target paths that already exist before browser work begins.</p>
-    
-  </article><article class="item" data-search="usage src/cli/commands/analyze.ts Describe the canonical direct analysis command.">
+</article><article class="item" data-search="usage src/cli/commands/analyze.ts Describe the canonical direct analysis command.">
     <h3>usage</h3>
     <p class="muted"><code>src/cli/commands/analyze.ts:139:7</code></p>
     <p>Describe the canonical direct analysis command.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-cli-commands-crawl-test-ts" class="view" data-view="src/cli/commands/crawl.test.ts" hidden>
     <section class="panel">
@@ -1719,8 +1738,7 @@
     <h3>createContext</h3>
     <p class="muted"><code>src/cli/commands/crawl.test.ts:115:1</code></p>
     <p>Creates the command boundary context used to verify that rejected input has no crawl output.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-cli-commands-crawl-ts" class="view" data-view="src/cli/commands/crawl.ts" hidden>
     <section class="panel">
@@ -1729,103 +1747,83 @@
     <h3>crawl</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:11:1</code></p>
     <p>Adapt `ankh scraper crawl` arguments to the package&#39;s public crawler API.</p>
-    
-  </article><article class="item" data-search="crawlOptions src/cli/commands/crawl.ts Preserve absent optional crawler options instead of passing explicit undefined values.">
+</article><article class="item" data-search="crawlOptions src/cli/commands/crawl.ts Preserve absent optional crawler options instead of passing explicit undefined values.">
     <h3>crawlOptions</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:80:1</code></p>
     <p>Preserve absent optional crawler options instead of passing explicit undefined values.</p>
-    
-  </article><article class="item" data-search="renderBreakpointSummary src/cli/commands/crawl.ts Render bounded responsive coverage facts without flooding the terminal with per-width warnings.">
+</article><article class="item" data-search="renderBreakpointSummary src/cli/commands/crawl.ts Render bounded responsive coverage facts without flooding the terminal with per-width warnings.">
     <h3>renderBreakpointSummary</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:90:1</code></p>
     <p>Render bounded responsive coverage facts without flooding the terminal with per-width warnings.</p>
-    
-  </article><article class="item" data-search="summarizeOmissions src/cli/commands/crawl.ts Group omitted viewport candidates by cause while retaining a few representative widths.">
+</article><article class="item" data-search="summarizeOmissions src/cli/commands/crawl.ts Group omitted viewport candidates by cause while retaining a few representative widths.">
     <h3>summarizeOmissions</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:126:1</code></p>
     <p>Group omitted viewport candidates by cause while retaining a few representative widths.</p>
-    
-  </article><article class="item" data-search="hasBreakpointDiagnostics src/cli/commands/crawl.ts Identify breakpoint diagnostics that require the compact responsive-coverage terminal summary.">
+</article><article class="item" data-search="hasBreakpointDiagnostics src/cli/commands/crawl.ts Identify breakpoint diagnostics that require the compact responsive-coverage terminal summary.">
     <h3>hasBreakpointDiagnostics</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:142:1</code></p>
     <p>Identify breakpoint diagnostics that require the compact responsive-coverage terminal summary.</p>
-    
-  </article><article class="item" data-search="parseCrawlInput src/cli/commands/crawl.ts Parse a bounded crawl request and reject unknown, duplicate, or incomplete options.">
+</article><article class="item" data-search="parseCrawlInput src/cli/commands/crawl.ts Parse a bounded crawl request and reject unknown, duplicate, or incomplete options.">
     <h3>parseCrawlInput</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:150:1</code></p>
     <p>Parse a bounded crawl request and reject unknown, duplicate, or incomplete options.</p>
-    
-  </article><article class="item" data-search="collectCrawlOptions src/cli/commands/crawl.ts Collect repeated flags from complete argument pairs without indexing user-controlled arrays.">
+</article><article class="item" data-search="collectCrawlOptions src/cli/commands/crawl.ts Collect repeated flags from complete argument pairs without indexing user-controlled arrays.">
     <h3>collectCrawlOptions</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:176:1</code></p>
     <p>Collect repeated flags from complete argument pairs without indexing user-controlled arrays.</p>
-    
-  </article><article class="item" data-search="isCrawlFlag src/cli/commands/crawl.ts ">
+</article><article class="item" data-search="isCrawlFlag src/cli/commands/crawl.ts ">
     <h3>isCrawlFlag</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:188:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="singleOption src/cli/commands/crawl.ts Read one non-repeating flag value and make required options explicit.">
+</article><article class="item" data-search="singleOption src/cli/commands/crawl.ts Read one non-repeating flag value and make required options explicit.">
     <h3>singleOption</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:199:1</code></p>
     <p>Read one non-repeating flag value and make required options explicit.</p>
-    
-  </article><article class="item" data-search="optionalSingleOption src/cli/commands/crawl.ts Read one optional non-repeating output path without creating a default sidecar.">
+</article><article class="item" data-search="optionalSingleOption src/cli/commands/crawl.ts Read one optional non-repeating output path without creating a default sidecar.">
     <h3>optionalSingleOption</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:208:1</code></p>
     <p>Read one optional non-repeating output path without creating a default sidecar.</p>
-    
-  </article><article class="item" data-search="positiveIntegerOption src/cli/commands/crawl.ts Convert an optional positive integer flag without coercing malformed values.">
+</article><article class="item" data-search="positiveIntegerOption src/cli/commands/crawl.ts Convert an optional positive integer flag without coercing malformed values.">
     <h3>positiveIntegerOption</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:218:1</code></p>
     <p>Convert an optional positive integer flag without coercing malformed values.</p>
-    
-  </article><article class="item" data-search="nonnegativeIntegerOption src/cli/commands/crawl.ts Convert an optional nonnegative integer flag while preserving an explicit zero depth.">
+</article><article class="item" data-search="nonnegativeIntegerOption src/cli/commands/crawl.ts Convert an optional nonnegative integer flag while preserving an explicit zero depth.">
     <h3>nonnegativeIntegerOption</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:230:1</code></p>
     <p>Convert an optional nonnegative integer flag while preserving an explicit zero depth.</p>
-    
-  </article><article class="item" data-search="parseSafeInteger src/cli/commands/crawl.ts Parse decimal CLI input only when it remains a finite safe integer at the runtime boundary.">
+</article><article class="item" data-search="parseSafeInteger src/cli/commands/crawl.ts Parse decimal CLI input only when it remains a finite safe integer at the runtime boundary.">
     <h3>parseSafeInteger</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:242:1</code></p>
     <p>Parse decimal CLI input only when it remains a finite safe integer at the runtime boundary.</p>
-    
-  </article><article class="item" data-search="parseViewport src/cli/commands/crawl.ts Parse one explicit viewport identifier and dimensions without inventing a viewport.">
+</article><article class="item" data-search="parseViewport src/cli/commands/crawl.ts Parse one explicit viewport identifier and dimensions without inventing a viewport.">
     <h3>parseViewport</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:256:1</code></p>
     <p>Parse one explicit viewport identifier and dimensions without inventing a viewport.</p>
-    
-  </article><article class="item" data-search="assertUniqueViewportIds src/cli/commands/crawl.ts Reject duplicate viewport identities before crawler composition can start the browser.">
+</article><article class="item" data-search="assertUniqueViewportIds src/cli/commands/crawl.ts Reject duplicate viewport identities before crawler composition can start the browser.">
     <h3>assertUniqueViewportIds</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:276:1</code></p>
     <p>Reject duplicate viewport identities before crawler composition can start the browser.</p>
-    
-  </article><article class="item" data-search="assertOutputDoesNotExistAsync src/cli/commands/crawl.ts Refuse an existing target before starting the potentially expensive crawl.">
+</article><article class="item" data-search="assertOutputDoesNotExistAsync src/cli/commands/crawl.ts Refuse an existing target before starting the potentially expensive crawl.">
     <h3>assertOutputDoesNotExistAsync</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:282:1</code></p>
     <p>Refuse an existing target before starting the potentially expensive crawl.</p>
-    
-  </article><article class="item" data-search="isHelpToken src/cli/commands/crawl.ts Identify the command help tokens supported by the Ankh delivery surface.">
+</article><article class="item" data-search="isHelpToken src/cli/commands/crawl.ts Identify the command help tokens supported by the Ankh delivery surface.">
     <h3>isHelpToken</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:292:1</code></p>
     <p>Identify the command help tokens supported by the Ankh delivery surface.</p>
-    
-  </article><article class="item" data-search="renderHelp src/cli/commands/crawl.ts Render short command-specific help for direct dispatcher invocation.">
+</article><article class="item" data-search="renderHelp src/cli/commands/crawl.ts Render short command-specific help for direct dispatcher invocation.">
     <h3>renderHelp</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:297:1</code></p>
     <p>Render short command-specific help for direct dispatcher invocation.</p>
-    
-  </article><article class="item" data-search="renderUsage src/cli/commands/crawl.ts Render the canonical crawl invocation shape.">
+</article><article class="item" data-search="renderUsage src/cli/commands/crawl.ts Render the canonical crawl invocation shape.">
     <h3>renderUsage</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:302:1</code></p>
     <p>Render the canonical crawl invocation shape.</p>
-    
-  </article><article class="item" data-search="errorMessage src/cli/commands/crawl.ts Convert an unknown boundary failure to a safe command diagnostic.">
+</article><article class="item" data-search="errorMessage src/cli/commands/crawl.ts Convert an unknown boundary failure to a safe command diagnostic.">
     <h3>errorMessage</h3>
     <p class="muted"><code>src/cli/commands/crawl.ts:307:1</code></p>
     <p>Convert an unknown boundary failure to a safe command diagnostic.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-cli-index-ts" class="view" data-view="src/cli/index.ts" hidden>
     <section class="panel">
@@ -1834,13 +1832,11 @@
     <h3>readPackageVersion</h3>
     <p class="muted"><code>src/cli/index.ts:38:1</code></p>
     <p>Read the package version that is published with this provider module.</p>
-    
-  </article><article class="item" data-search="isRecord src/cli/index.ts Narrow JSON input to a non-null record without accepting arrays.">
+</article><article class="item" data-search="isRecord src/cli/index.ts Narrow JSON input to a non-null record without accepting arrays.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/cli/index.ts:49:1</code></p>
     <p>Narrow JSON input to a non-null record without accepting arrays.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-network-assertpublicurlasync-ts" class="view" data-view="src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts" hidden>
     <section class="panel">
@@ -1849,8 +1845,7 @@
     <h3>assertPublicUrlAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts:6:14</code></p>
     <p>Reject an HTTP target whose hostname or current DNS answers are not public addresses.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-capturedynamicelementsasync-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts" hidden>
     <section class="panel">
@@ -1859,73 +1854,59 @@
     <h3>captureDynamicElementsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:38:14</code></p>
     <p>Capture bounded viewport-activation evidence without treating a timeout as a settled value.</p>
-    
-  </article><article class="item" data-search="readScrollPosition src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Read the scroll origin so dynamic capture leaves the rendered page layout where it found it.">
+</article><article class="item" data-search="readScrollPosition src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Read the scroll origin so dynamic capture leaves the rendered page layout where it found it.">
     <h3>readScrollPosition</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:64:7</code></p>
     <p>Read the scroll origin so dynamic capture leaves the rendered page layout where it found it.</p>
-    
-  </article><article class="item" data-search="restoreScrollPosition src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Restore the page origin after successful, timed-out, or failed candidate sampling.">
+</article><article class="item" data-search="restoreScrollPosition src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Restore the page origin after successful, timed-out, or failed candidate sampling.">
     <h3>restoreScrollPosition</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:70:7</code></p>
     <p>Restore the page origin after successful, timed-out, or failed candidate sampling.</p>
-    
-  </article><article class="item" data-search="toCaptureBudget src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Fit dynamic work inside the caller&#39;s navigation budget while retaining explicit resource caps.">
+</article><article class="item" data-search="toCaptureBudget src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Fit dynamic work inside the caller&#39;s navigation budget while retaining explicit resource caps.">
     <h3>toCaptureBudget</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:75:7</code></p>
     <p>Fit dynamic work inside the caller&#39;s navigation budget while retaining explicit resource caps.</p>
-    
-  </article><article class="item" data-search="assertPositiveFiniteInteger src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Reject invalid public resource limits before they can weaken bounded browser capture.">
+</article><article class="item" data-search="assertPositiveFiniteInteger src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Reject invalid public resource limits before they can weaken bounded browser capture.">
     <h3>assertPositiveFiniteInteger</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:118:7</code></p>
     <p>Reject invalid public resource limits before they can weaken bounded browser capture.</p>
-    
-  </article><article class="item" data-search="discoverCandidateSourceRefsAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Discover stable DOM references for prioritized animated candidates.">
+</article><article class="item" data-search="discoverCandidateSourceRefsAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Discover stable DOM references for prioritized animated candidates.">
     <h3>discoverCandidateSourceRefsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:126:7</code></p>
     <p>Discover stable DOM references for prioritized animated candidates.</p>
-    
-  </article><article class="item" data-search="captureCandidateEvidenceAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Retain initial, activated, and defensibly settled snapshots for one candidate.">
+</article><article class="item" data-search="captureCandidateEvidenceAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Retain initial, activated, and defensibly settled snapshots for one candidate.">
     <h3>captureCandidateEvidenceAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:132:7</code></p>
     <p>Retain initial, activated, and defensibly settled snapshots for one candidate.</p>
-    
-  </article><article class="item" data-search="activateViewportAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Scroll one candidate into the viewport and allow native intersection work through two frames.">
+</article><article class="item" data-search="activateViewportAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Scroll one candidate into the viewport and allow native intersection work through two frames.">
     <h3>activateViewportAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:166:7</code></p>
     <p>Scroll one candidate into the viewport and allow native intersection work through two frames.</p>
-    
-  </article><article class="item" data-search="waitForSettlingAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Sample relevant geometry, semantics, and Web Animations state until locally quiet.">
+</article><article class="item" data-search="waitForSettlingAsync src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Sample relevant geometry, semantics, and Web Animations state until locally quiet.">
     <h3>waitForSettlingAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:171:7</code></p>
     <p>Sample relevant geometry, semantics, and Web Animations state until locally quiet.</p>
-    
-  </article><article class="item" data-search="toDynamicEvidence src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Classify settling evidence without fabricating a value from an unchanged initial geometry.">
+</article><article class="item" data-search="toDynamicEvidence src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Classify settling evidence without fabricating a value from an unchanged initial geometry.">
     <h3>toDynamicEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:179:7</code></p>
     <p>Classify settling evidence without fabricating a value from an unchanged initial geometry.</p>
-    
-  </article><article class="item" data-search="discoverCandidateSourceRefs src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Locate candidates without coupling the adapter to site-specific selectors.">
+</article><article class="item" data-search="discoverCandidateSourceRefs src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Locate candidates without coupling the adapter to site-specific selectors.">
     <h3>discoverCandidateSourceRefs</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:211:7</code></p>
     <p>Locate candidates without coupling the adapter to site-specific selectors.</p>
-    
-  </article><article class="item" data-search="activateViewport src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Trigger native viewport observers without invoking synthetic application events.">
+</article><article class="item" data-search="activateViewport src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Trigger native viewport observers without invoking synthetic application events.">
     <h3>activateViewport</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:262:7</code></p>
     <p>Trigger native viewport observers without invoking synthetic application events.</p>
-    
-  </article><article class="item" data-search="waitForSettling src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Determine local stability with deterministic observer cleanup on both quiet and timeout paths.">
+</article><article class="item" data-search="waitForSettling src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts Determine local stability with deterministic observer cleanup on both quiet and timeout paths.">
     <h3>waitForSettling</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:272:7</code></p>
     <p>Determine local stability with deterministic observer cleanup on both quiet and timeout paths.</p>
-    
-  </article><article class="item" data-search="sample src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts ">
+</article><article class="item" data-search="sample src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts ">
     <h3>sample</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts:295:11</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-capturedynamicsnapshotasync-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts" hidden>
     <section class="panel">
@@ -1934,13 +1915,11 @@
     <h3>captureDynamicSnapshotAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts:11:14</code></p>
     <p>Capture one browser target together with the state used to classify observable animation.</p>
-    
-  </article><article class="item" data-search="snapshotDynamicElement src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts Serialize browser-local animation evidence without representing pseudo-elements as DOM nodes.">
+</article><article class="item" data-search="snapshotDynamicElement src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts Serialize browser-local animation evidence without representing pseudo-elements as DOM nodes.">
     <h3>snapshotDynamicElement</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts:17:7</code></p>
     <p>Serialize browser-local animation evidence without representing pseudo-elements as DOM nodes.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-createpuppeteercapturepage-test-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts" hidden>
     <section class="panel">
@@ -1949,53 +1928,43 @@
     <h3>fixtureBody</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:15:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="captureFixtureAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
+</article><article class="item" data-search="captureFixtureAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
     <h3>captureFixtureAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:72:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="expectDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert the complete dynamic-state contract without relying on fixture DOM paths.">
+</article><article class="item" data-search="expectDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert the complete dynamic-state contract without relying on fixture DOM paths.">
     <h3>expectDynamicEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:102:7</code></p>
     <p>Assert the complete dynamic-state contract without relying on fixture DOM paths.</p>
-    
-  </article><article class="item" data-search="byLabel src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
+</article><article class="item" data-search="byLabel src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
     <h3>byLabel</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:104:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="expectProgressEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert progress evidence separately from other dynamic targets to keep fixture intent readable.">
+</article><article class="item" data-search="expectProgressEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert progress evidence separately from other dynamic targets to keep fixture intent readable.">
     <h3>expectProgressEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:114:7</code></p>
     <p>Assert progress evidence separately from other dynamic targets to keep fixture intent readable.</p>
-    
-  </article><article class="item" data-search="expectTransformAndPseudoEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert the transform and generated-element values retained beside a settled progress target.">
+</article><article class="item" data-search="expectTransformAndPseudoEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert the transform and generated-element values retained beside a settled progress target.">
     <h3>expectTransformAndPseudoEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:128:7</code></p>
     <p>Assert the transform and generated-element values retained beside a settled progress target.</p>
-    
-  </article><article class="item" data-search="expectAuxiliaryDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert non-progress candidates and the captured pre-scroll baseline.">
+</article><article class="item" data-search="expectAuxiliaryDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert non-progress candidates and the captured pre-scroll baseline.">
     <h3>expectAuxiliaryDynamicEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:141:7</code></p>
     <p>Assert non-progress candidates and the captured pre-scroll baseline.</p>
-    
-  </article><article class="item" data-search="expectCanonicalDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert canonical state-scoped semantic evidence without expanding the browser test callback.">
+</article><article class="item" data-search="expectCanonicalDynamicEvidence src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts Assert canonical state-scoped semantic evidence without expanding the browser test callback.">
     <h3>expectCanonicalDynamicEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:166:7</code></p>
     <p>Assert canonical state-scoped semantic evidence without expanding the browser test callback.</p>
-    
-  </article><article class="item" data-search="byLabel src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
+</article><article class="item" data-search="byLabel src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
     <h3>byLabel</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:169:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="state src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
+</article><article class="item" data-search="state src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts ">
     <h3>state</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts:171:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-createpuppeteercapturepage-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts" hidden>
     <section class="panel">
@@ -2004,63 +1973,51 @@
     <h3>createPuppeteerCapturePage</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:32:14</code></p>
     <p>Create the Puppeteer edge adapter used to collect serializable browser evidence.</p>
-    
-  </article><article class="item" data-search="capturePageAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Navigate one bounded viewport after installing only browser-context extraction functions.">
+</article><article class="item" data-search="capturePageAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Navigate one bounded viewport after installing only browser-context extraction functions.">
     <h3>capturePageAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:66:7</code></p>
     <p>Navigate one bounded viewport after installing only browser-context extraction functions.</p>
-    
-  </article><article class="item" data-search="installBrowserExtractionAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install the browser-only helper functions before every navigation or redirect can replace them.">
+</article><article class="item" data-search="installBrowserExtractionAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install the browser-only helper functions before every navigation or redirect can replace them.">
     <h3>installBrowserExtractionAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:113:7</code></p>
     <p>Install the browser-only helper functions before every navigation or redirect can replace them.</p>
-    
-  </article><article class="item" data-search="blockUnsafeRequestsAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Reject browser requests and redirects that resolve to non-public network targets.">
+</article><article class="item" data-search="blockUnsafeRequestsAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Reject browser requests and redirects that resolve to non-public network targets.">
     <h3>blockUnsafeRequestsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:123:7</code></p>
     <p>Reject browser requests and redirects that resolve to non-public network targets.</p>
-    
-  </article><article class="item" data-search="continuePublicRequestAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Continue an individually DNS-validated browser request or abort it before network I/O.">
+</article><article class="item" data-search="continuePublicRequestAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Continue an individually DNS-validated browser request or abort it before network I/O.">
     <h3>continuePublicRequestAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:131:7</code></p>
     <p>Continue an individually DNS-validated browser request or abort it before network I/O.</p>
-    
-  </article><article class="item" data-search="assertPublicUrlAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Keep private-host bypasses confined to deterministic local Chromium acceptance fixtures.">
+</article><article class="item" data-search="assertPublicUrlAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Keep private-host bypasses confined to deterministic local Chromium acceptance fixtures.">
     <h3>assertPublicUrlAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:146:7</code></p>
     <p>Keep private-host bypasses confined to deterministic local Chromium acceptance fixtures.</p>
-    
-  </article><article class="item" data-search="assertBoundedDocumentAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Enforce the configured HTML-byte limit in the rendered browser document.">
+</article><article class="item" data-search="assertBoundedDocumentAsync src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Enforce the configured HTML-byte limit in the rendered browser document.">
     <h3>assertBoundedDocumentAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:152:7</code></p>
     <p>Enforce the configured HTML-byte limit in the rendered browser document.</p>
-    
-  </article><article class="item" data-search="installBrowserPath src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install stable DOM-path extraction in the browser context.">
+</article><article class="item" data-search="installBrowserPath src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install stable DOM-path extraction in the browser context.">
     <h3>installBrowserPath</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:160:7</code></p>
     <p>Install stable DOM-path extraction in the browser context.</p>
-    
-  </article><article class="item" data-search="installBrowserLayoutCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install layout-specific computed CSS extraction in the browser context.">
+</article><article class="item" data-search="installBrowserLayoutCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install layout-specific computed CSS extraction in the browser context.">
     <h3>installBrowserLayoutCss</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:181:7</code></p>
     <p>Install layout-specific computed CSS extraction in the browser context.</p>
-    
-  </article><article class="item" data-search="installBrowserVisualCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install visual and typography CSS extraction in the browser context.">
+</article><article class="item" data-search="installBrowserVisualCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install visual and typography CSS extraction in the browser context.">
     <h3>installBrowserVisualCss</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:219:7</code></p>
     <p>Install visual and typography CSS extraction in the browser context.</p>
-    
-  </article><article class="item" data-search="installBrowserCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Combine complete computed CSS from browser-local layout and visual readers.">
+</article><article class="item" data-search="installBrowserCss src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Combine complete computed CSS from browser-local layout and visual readers.">
     <h3>installBrowserCss</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:248:7</code></p>
     <p>Combine complete computed CSS from browser-local layout and visual readers.</p>
-    
-  </article><article class="item" data-search="installBrowserElement src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install element extraction that retains direct text nodes and styled inline descendants.">
+</article><article class="item" data-search="installBrowserElement src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts Install element extraction that retains direct text nodes and styled inline descendants.">
     <h3>installBrowserElement</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts:268:7</code></p>
     <p>Install element extraction that retains direct text nodes and styled inline descendants.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-discoverbreakpointsasync-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts" hidden>
     <section class="panel">
@@ -2069,18 +2026,15 @@
     <h3>discoverBreakpointsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts:22:14</code></p>
     <p>Read CSSOM breakpoint evidence before costly DOM and computed-style capture begins.</p>
-    
-  </article><article class="item" data-search="isBreakpointEvidence src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts Validate browser-boundary CSSOM values before they enter the crawler application layer.">
+</article><article class="item" data-search="isBreakpointEvidence src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts Validate browser-boundary CSSOM values before they enter the crawler application layer.">
     <h3>isBreakpointEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts:48:7</code></p>
     <p>Validate browser-boundary CSSOM values before they enter the crawler application layer.</p>
-    
-  </article><article class="item" data-search="isRecord src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts Narrow an untrusted browser value to a non-array record before reading its fields.">
+</article><article class="item" data-search="isRecord src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts Narrow an untrusted browser value to a non-array record before reading its fields.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts:60:7</code></p>
     <p>Narrow an untrusted browser value to a non-array record before reading its fields.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-extractbreakpointevidence-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts" hidden>
     <section class="panel">
@@ -2089,38 +2043,31 @@
     <h3>extractBreakpointEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:4:14</code></p>
     <p>Serialize isolated browser helpers so CSSOM traversal remains self-contained in page evaluation.</p>
-    
-  </article><article class="item" data-search="inspectStylesheet src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Traverse one accessible stylesheet and retain a diagnostic when its CSSOM is inaccessible.">
+</article><article class="item" data-search="inspectStylesheet src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Traverse one accessible stylesheet and retain a diagnostic when its CSSOM is inaccessible.">
     <h3>inspectStylesheet</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:15:1</code></p>
     <p>Traverse one accessible stylesheet and retain a diagnostic when its CSSOM is inaccessible.</p>
-    
-  </article><article class="item" data-search="inspectCssRules src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Traverse a nested CSS rule list while retaining the source stylesheet.">
+</article><article class="item" data-search="inspectCssRules src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Traverse a nested CSS rule list while retaining the source stylesheet.">
     <h3>inspectCssRules</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:46:1</code></p>
     <p>Traverse a nested CSS rule list while retaining the source stylesheet.</p>
-    
-  </article><article class="item" data-search="inspectCssRule src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Classify CSS media, import, grouping, and container rules without treating containers as viewports.">
+</article><article class="item" data-search="inspectCssRule src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Classify CSS media, import, grouping, and container rules without treating containers as viewports.">
     <h3>inspectCssRule</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:59:1</code></p>
     <p>Classify CSS media, import, grouping, and container rules without treating containers as viewports.</p>
-    
-  </article><article class="item" data-search="appendBreakpointEvidence src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Retain at most 127 source conditions plus one truthful diagnostic from hostile CSSOM input.">
+</article><article class="item" data-search="appendBreakpointEvidence src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Retain at most 127 source conditions plus one truthful diagnostic from hostile CSSOM input.">
     <h3>appendBreakpointEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:104:1</code></p>
     <p>Retain at most 127 source conditions plus one truthful diagnostic from hostile CSSOM input.</p>
-    
-  </article><article class="item" data-search="hasBreakpointEvidenceCapacity src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Stop recursive CSSOM traversal once the bounded evidence buffer is full.">
+</article><article class="item" data-search="hasBreakpointEvidenceCapacity src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Stop recursive CSSOM traversal once the bounded evidence buffer is full.">
     <h3>hasBreakpointEvidenceCapacity</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:123:1</code></p>
     <p>Stop recursive CSSOM traversal once the bounded evidence buffer is full.</p>
-    
-  </article><article class="item" data-search="collectBreakpointEvidence src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Evaluate every document and adopted stylesheet and return deterministic unique responsive evidence.">
+</article><article class="item" data-search="collectBreakpointEvidence src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts Evaluate every document and adopted stylesheet and return deterministic unique responsive evidence.">
     <h3>collectBreakpointEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts:128:1</code></p>
     <p>Evaluate every document and adopted stylesheet and return deterministic unique responsive evidence.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-extractdefaultelements-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/extractDefaultElements.ts" hidden>
     <section class="panel">
@@ -2129,8 +2076,7 @@
     <h3>extractDefaultElements</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractDefaultElements.ts:4:14</code></p>
     <p>Extract the immutable default DOM state before dynamic viewport activation can mutate it.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-extractpageobservation-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts" hidden>
     <section class="panel">
@@ -2139,8 +2085,7 @@
     <h3>extractPageObservation</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts:15:14</code></p>
     <p>Combine browser facts already captured at their owning observation stages into one page result.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-installbrowseranimationevidence-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts" hidden>
     <section class="panel">
@@ -2149,18 +2094,15 @@
     <h3>installBrowserAnimationEvidence</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts:8:14</code></p>
     <p>Install browser-local animation serialization before page scripts can mutate candidate state.</p>
-    
-  </article><article class="item" data-search="property src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts ">
+</article><article class="item" data-search="property src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts ">
     <h3>property</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts:10:11</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="unavailableProperty src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts ">
+</article><article class="item" data-search="unavailableProperty src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts ">
     <h3>unavailableProperty</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts:14:11</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-installbrowserrelevantstate-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts" hidden>
     <section class="panel">
@@ -2169,18 +2111,15 @@
     <h3>installBrowserRelevantState</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts:6:14</code></p>
     <p>Install animation-state extraction that deliberately excludes viewport-relative scroll position.</p>
-    
-  </article><article class="item" data-search="pseudoState src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts ">
+</article><article class="item" data-search="pseudoState src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts ">
     <h3>pseudoState</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts:7:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="relevantElements src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts ">
+</article><article class="item" data-search="relevantElements src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts ">
     <h3>relevantElements</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts:11:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-puppeteer-proberesponsiveasync-ts" class="view" data-view="src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts" hidden>
     <section class="panel">
@@ -2189,28 +2128,23 @@
     <h3>probeResponsiveAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts:23:14</code></p>
     <p>Probe bounded responsive browser facts without collecting full page observations.</p>
-    
-  </article><article class="item" data-search="extractResponsiveProbe src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Extract raw viewport-sensitive navigation, layout, overflow, and CSS-condition facts.">
+</article><article class="item" data-search="extractResponsiveProbe src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Extract raw viewport-sensitive navigation, layout, overflow, and CSS-condition facts.">
     <h3>extractResponsiveProbe</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts:55:7</code></p>
     <p>Extract raw viewport-sensitive navigation, layout, overflow, and CSS-condition facts.</p>
-    
-  </article><article class="item" data-search="isVisible src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts ">
+</article><article class="item" data-search="isVisible src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts ">
     <h3>isVisible</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts:56:9</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="isBreakpointProbe src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Validate untrusted browser results before they cross into the application layer.">
+</article><article class="item" data-search="isBreakpointProbe src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Validate untrusted browser results before they cross into the application layer.">
     <h3>isBreakpointProbe</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts:80:7</code></p>
     <p>Validate untrusted browser results before they cross into the application layer.</p>
-    
-  </article><article class="item" data-search="isRecord src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Narrow an untrusted browser value to a plain record before reading its fields.">
+</article><article class="item" data-search="isRecord src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts Narrow an untrusted browser value to a plain record before reading its fields.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts:91:7</code></p>
     <p>Narrow an untrusted browser value to a plain record before reading its fields.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-adapters-robots-robotsport-ts" class="view" data-view="src/features/website-crawl/adapters/robots/robotsPort.ts" hidden>
     <section class="panel">
@@ -2219,23 +2153,19 @@
     <h3>createRobotsPort</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/robots/robotsPort.ts:5:14</code></p>
     <p>Create a robots.txt adapter that denies a page only when an explicit rule disallows it.</p>
-    
-  </article><article class="item" data-search="isAllowedByRobotsAsync src/features/website-crawl/adapters/robots/robotsPort.ts Fetch robots.txt only through individually validated, manually followed public redirects.">
+</article><article class="item" data-search="isAllowedByRobotsAsync src/features/website-crawl/adapters/robots/robotsPort.ts Fetch robots.txt only through individually validated, manually followed public redirects.">
     <h3>isAllowedByRobotsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/robots/robotsPort.ts:10:7</code></p>
     <p>Fetch robots.txt only through individually validated, manually followed public redirects.</p>
-    
-  </article><article class="item" data-search="fetchPublicAsync src/features/website-crawl/adapters/robots/robotsPort.ts Follow a bounded robots redirect chain while validating every next network target.">
+</article><article class="item" data-search="fetchPublicAsync src/features/website-crawl/adapters/robots/robotsPort.ts Follow a bounded robots redirect chain while validating every next network target.">
     <h3>fetchPublicAsync</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/robots/robotsPort.ts:21:7</code></p>
     <p>Follow a bounded robots redirect chain while validating every next network target.</p>
-    
-  </article><article class="item" data-search="isDisallowed src/features/website-crawl/adapters/robots/robotsPort.ts Match the user-agent-independent disallow rules applicable to this crawler.">
+</article><article class="item" data-search="isDisallowed src/features/website-crawl/adapters/robots/robotsPort.ts Match the user-agent-independent disallow rules applicable to this crawler.">
     <h3>isDisallowed</h3>
     <p class="muted"><code>src/features/website-crawl/adapters/robots/robotsPort.ts:35:7</code></p>
     <p>Match the user-agent-independent disallow rules applicable to this crawler.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-crawlwebsiteasync-test-ts" class="view" data-view="src/features/website-crawl/application/crawlWebsiteAsync.test.ts" hidden>
     <section class="panel">
@@ -2244,33 +2174,27 @@
     <h3>testRobotsExclusionAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:26:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testPageLimitAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
+</article><article class="item" data-search="testPageLimitAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
     <h3>testPageLimitAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:59:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testCanonicalCaptureIdentityAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
+</article><article class="item" data-search="testCanonicalCaptureIdentityAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
     <h3>testCanonicalCaptureIdentityAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:100:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testRedirectRequestLimitAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
+</article><article class="item" data-search="testRedirectRequestLimitAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
     <h3>testRedirectRequestLimitAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:151:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="canonicalCaptureAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
+</article><article class="item" data-search="canonicalCaptureAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
     <h3>canonicalCaptureAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:191:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testConflictingCanonicalCaptureAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
+</article><article class="item" data-search="testConflictingCanonicalCaptureAsync src/features/website-crawl/application/crawlWebsiteAsync.test.ts ">
     <h3>testConflictingCanonicalCaptureAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.test.ts:224:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-crawlwebsiteasync-ts" class="view" data-view="src/features/website-crawl/application/crawlWebsiteAsync.ts" hidden>
     <section class="panel">
@@ -2279,58 +2203,47 @@
     <h3>crawlWebsiteAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:47:14</code></p>
     <p>Crawl a bounded same-origin website and return raw browser observations without assessing them.</p>
-    
-  </article><article class="item" data-search="crawlNextEntryAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Crawl the next requested URL and retain only its unique final canonical captures.">
+</article><article class="item" data-search="crawlNextEntryAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Crawl the next requested URL and retain only its unique final canonical captures.">
     <h3>crawlNextEntryAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:88:7</code></p>
     <p>Crawl the next requested URL and retain only its unique final canonical captures.</p>
-    
-  </article><article class="item" data-search="captureEntryAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Capture one requested URL at every viewport while enforcing canonical capture uniqueness.">
+</article><article class="item" data-search="captureEntryAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Capture one requested URL at every viewport while enforcing canonical capture uniqueness.">
     <h3>captureEntryAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:115:7</code></p>
     <p>Capture one requested URL at every viewport while enforcing canonical capture uniqueness.</p>
-    
-  </article><article class="item" data-search="resolveViewportsAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Discover, probe, and select each page&#39;s responsive states unless callers supplied an override.">
+</article><article class="item" data-search="resolveViewportsAsync src/features/website-crawl/application/crawlWebsiteAsync.ts Discover, probe, and select each page&#39;s responsive states unless callers supplied an override.">
     <h3>resolveViewportsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:153:7</code></p>
     <p>Discover, probe, and select each page&#39;s responsive states unless callers supplied an override.</p>
-    
-  </article><article class="item" data-search="retainCanonicalCapture src/features/website-crawl/application/crawlWebsiteAsync.ts Retain only the first deterministic capture for each final URL, viewport, and default state.">
+</article><article class="item" data-search="retainCanonicalCapture src/features/website-crawl/application/crawlWebsiteAsync.ts Retain only the first deterministic capture for each final URL, viewport, and default state.">
     <h3>retainCanonicalCapture</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:196:7</code></p>
     <p>Retain only the first deterministic capture for each final URL, viewport, and default state.</p>
-    
-  </article><article class="item" data-search="duplicateCaptureDiagnostic src/features/website-crawl/application/crawlWebsiteAsync.ts Describe either an exact duplicate or a material conflict without merging browser evidence.">
+</article><article class="item" data-search="duplicateCaptureDiagnostic src/features/website-crawl/application/crawlWebsiteAsync.ts Describe either an exact duplicate or a material conflict without merging browser evidence.">
     <h3>duplicateCaptureDiagnostic</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:238:7</code></p>
     <p>Describe either an exact duplicate or a material conflict without merging browser evidence.</p>
-    
-  </article><article class="item" data-search="recordRedirect src/features/website-crawl/application/crawlWebsiteAsync.ts Record each requested-to-final URL redirect once while retaining the crawl source evidence.">
+</article><article class="item" data-search="recordRedirect src/features/website-crawl/application/crawlWebsiteAsync.ts Record each requested-to-final URL redirect once while retaining the crawl source evidence.">
     <h3>recordRedirect</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:258:7</code></p>
     <p>Record each requested-to-final URL redirect once while retaining the crawl source evidence.</p>
-    
-  </article><article class="item" data-search="fingerprint src/features/website-crawl/application/crawlWebsiteAsync.ts Fingerprint every material browser fact so canonical capture conflicts are never silently merged.">
+</article><article class="item" data-search="fingerprint src/features/website-crawl/application/crawlWebsiteAsync.ts Fingerprint every material browser fact so canonical capture conflicts are never silently merged.">
     <h3>fingerprint</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:271:7</code></p>
     <p>Fingerprint every material browser fact so canonical capture conflicts are never silently merged.</p>
-    
-  </article><article class="item" data-search="createCrawlState src/features/website-crawl/application/crawlWebsiteAsync.ts Initialize the mutable queue and uniqueness boundaries for one normalized crawl origin.">
+</article><article class="item" data-search="createCrawlState src/features/website-crawl/application/crawlWebsiteAsync.ts Initialize the mutable queue and uniqueness boundaries for one normalized crawl origin.">
     <h3>createCrawlState</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:275:7</code></p>
     <p>Initialize the mutable queue and uniqueness boundaries for one normalized crawl origin.</p>
-    
-  </article><article class="item" data-search="enqueueLinks src/features/website-crawl/application/crawlWebsiteAsync.ts ">
+</article><article class="item" data-search="enqueueLinks src/features/website-crawl/application/crawlWebsiteAsync.ts ">
     <h3>enqueueLinks</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:287:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="limitDiagnostic src/features/website-crawl/application/crawlWebsiteAsync.ts Identify the next request that was not navigated because the request budget was exhausted.">
+</article><article class="item" data-search="limitDiagnostic src/features/website-crawl/application/crawlWebsiteAsync.ts Identify the next request that was not navigated because the request budget was exhausted.">
     <h3>limitDiagnostic</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAsync.ts:313:7</code></p>
     <p>Identify the next request that was not navigated because the request budget was exhausted.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-crawlwebsiteautomaticviewports-test-ts" class="view" data-view="src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts" hidden>
     <section class="panel">
@@ -2339,33 +2252,27 @@
     <h3>automaticDependencies</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:79:7</code></p>
     <p>Provide deterministic page-local stylesheet evidence without a browser dependency.</p>
-    
-  </article><article class="item" data-search="crowdedResponsiveDependencies src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Provide crowded authored thresholds whose structural browser states span three responsive regimes.">
+</article><article class="item" data-search="crowdedResponsiveDependencies src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Provide crowded authored thresholds whose structural browser states span three responsive regimes.">
     <h3>crowdedResponsiveDependencies</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:90:7</code></p>
     <p>Provide crowded authored thresholds whose structural browser states span three responsive regimes.</p>
-    
-  </article><article class="item" data-search="fluidGridDependencies src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Model fluid computed Grid widths that retain one structural responsive state.">
+</article><article class="item" data-search="fluidGridDependencies src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Model fluid computed Grid widths that retain one structural responsive state.">
     <h3>fluidGridDependencies</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:135:7</code></p>
     <p>Model fluid computed Grid widths that retain one structural responsive state.</p>
-    
-  </article><article class="item" data-search="capturePageAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Record deterministic captures while reproducing one responsive page-local link.">
+</article><article class="item" data-search="capturePageAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Record deterministic captures while reproducing one responsive page-local link.">
     <h3>capturePageAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:180:7</code></p>
     <p>Record deterministic captures while reproducing one responsive page-local link.</p>
-    
-  </article><article class="item" data-search="discoverBreakpointsAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Return the responsive CSS condition associated with each deterministic fixture page.">
+</article><article class="item" data-search="discoverBreakpointsAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Return the responsive CSS condition associated with each deterministic fixture page.">
     <h3>discoverBreakpointsAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:196:7</code></p>
     <p>Return the responsive CSS condition associated with each deterministic fixture page.</p>
-    
-  </article><article class="item" data-search="probeResponsiveAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Model distinct browser layout signatures on either side of the page-local breakpoint.">
+</article><article class="item" data-search="probeResponsiveAsync src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts Model distinct browser layout signatures on either side of the page-local breakpoint.">
     <h3>probeResponsiveAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts:207:7</code></p>
     <p>Model distinct browser layout signatures on either side of the page-local breakpoint.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-crawlwebsitetiming-test-ts" class="view" data-view="src/features/website-crawl/application/crawlWebsiteTiming.test.ts" hidden>
     <section class="panel">
@@ -2374,13 +2281,11 @@
     <h3>testTimingFailureAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteTiming.test.ts:12:1</code></p>
     <p>Verify a failed robots phase still closes the browser boundary and exposes no error content.</p>
-    
-  </article><article class="item" data-search="assertFailureTimings src/features/website-crawl/application/crawlWebsiteTiming.test.ts Assert failure categories and cleanup ordering without collecting page, URL, or error payloads.">
+</article><article class="item" data-search="assertFailureTimings src/features/website-crawl/application/crawlWebsiteTiming.test.ts Assert failure categories and cleanup ordering without collecting page, URL, or error payloads.">
     <h3>assertFailureTimings</h3>
     <p class="muted"><code>src/features/website-crawl/application/crawlWebsiteTiming.test.ts:40:1</code></p>
     <p>Assert failure categories and cleanup ordering without collecting page, URL, or error payloads.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-createcrawlplan-ts" class="view" data-view="src/features/website-crawl/application/createCrawlPlan.ts" hidden>
     <section class="panel">
@@ -2389,8 +2294,7 @@
     <h3>createCrawlPlan</h3>
     <p class="muted"><code>src/features/website-crawl/application/createCrawlPlan.ts:14:14</code></p>
     <p>Apply the explicit resource bounds used for every crawl invocation.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-tobreakpointdiagnostics-ts" class="view" data-view="src/features/website-crawl/application/toBreakpointDiagnostics.ts" hidden>
     <section class="panel">
@@ -2399,8 +2303,7 @@
     <h3>toBreakpointDiagnostics</h3>
     <p class="muted"><code>src/features/website-crawl/application/toBreakpointDiagnostics.ts:4:14</code></p>
     <p>Surface unsupported CSSOM evidence without conflating container conditions with viewport rules.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-towebsiteobservationdocument-ts" class="view" data-view="src/features/website-crawl/application/toWebsiteObservationDocument.ts" hidden>
     <section class="panel">
@@ -2409,83 +2312,67 @@
     <h3>toWebsiteObservationDocument</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:14:14</code></p>
     <p>Convert browser facts into the published portable website observation document.</p>
-    
-  </article><article class="item" data-search="groupPages src/features/website-crawl/application/toWebsiteObservationDocument.ts Group one capture per viewport into a single canonical page record.">
+</article><article class="item" data-search="groupPages src/features/website-crawl/application/toWebsiteObservationDocument.ts Group one capture per viewport into a single canonical page record.">
     <h3>groupPages</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:36:7</code></p>
     <p>Group one capture per viewport into a single canonical page record.</p>
-    
-  </article><article class="item" data-search="groupCapturesByUrl src/features/website-crawl/application/toWebsiteObservationDocument.ts Group captures by canonical URL without allowing viewport order to duplicate page records.">
+</article><article class="item" data-search="groupCapturesByUrl src/features/website-crawl/application/toWebsiteObservationDocument.ts Group captures by canonical URL without allowing viewport order to duplicate page records.">
     <h3>groupCapturesByUrl</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:54:7</code></p>
     <p>Group captures by canonical URL without allowing viewport order to duplicate page records.</p>
-    
-  </article><article class="item" data-search="collectNodes src/features/website-crawl/application/toWebsiteObservationDocument.ts Retain every stable DOM node once and append its viewport-specific observations.">
+</article><article class="item" data-search="collectNodes src/features/website-crawl/application/toWebsiteObservationDocument.ts Retain every stable DOM node once and append its viewport-specific observations.">
     <h3>collectNodes</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:65:7</code></p>
     <p>Retain every stable DOM node once and append its viewport-specific observations.</p>
-    
-  </article><article class="item" data-search="collectElementObservations src/features/website-crawl/application/toWebsiteObservationDocument.ts Map one stable DOM node across default and retained dynamic browser states.">
+</article><article class="item" data-search="collectElementObservations src/features/website-crawl/application/toWebsiteObservationDocument.ts Map one stable DOM node across default and retained dynamic browser states.">
     <h3>collectElementObservations</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:103:7</code></p>
     <p>Map one stable DOM node across default and retained dynamic browser states.</p>
-    
-  </article><article class="item" data-search="defaultNodeObservation src/features/website-crawl/application/toWebsiteObservationDocument.ts Map the ordinary page extraction into the canonical default state.">
+</article><article class="item" data-search="defaultNodeObservation src/features/website-crawl/application/toWebsiteObservationDocument.ts Map the ordinary page extraction into the canonical default state.">
     <h3>defaultNodeObservation</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:124:7</code></p>
     <p>Map the ordinary page extraction into the canonical default state.</p>
-    
-  </article><article class="item" data-search="dynamicNodeObservations src/features/website-crawl/application/toWebsiteObservationDocument.ts Retain the dynamic browser evidence as canonical state-specific node observations.">
+</article><article class="item" data-search="dynamicNodeObservations src/features/website-crawl/application/toWebsiteObservationDocument.ts Retain the dynamic browser evidence as canonical state-specific node observations.">
     <h3>dynamicNodeObservations</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:139:7</code></p>
     <p>Retain the dynamic browser evidence as canonical state-specific node observations.</p>
-    
-  </article><article class="item" data-search="dynamicObservation src/features/website-crawl/application/toWebsiteObservationDocument.ts Convert one timestamped browser snapshot into a portable node observation.">
+</article><article class="item" data-search="dynamicObservation src/features/website-crawl/application/toWebsiteObservationDocument.ts Convert one timestamped browser snapshot into a portable node observation.">
     <h3>dynamicObservation</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:171:7</code></p>
     <p>Convert one timestamped browser snapshot into a portable node observation.</p>
-    
-  </article><article class="item" data-search="observeSemanticAttributes src/features/website-crawl/application/toWebsiteObservationDocument.ts Only publish state-specific semantic values directly observed on this browser element.">
+</article><article class="item" data-search="observeSemanticAttributes src/features/website-crawl/application/toWebsiteObservationDocument.ts Only publish state-specific semantic values directly observed on this browser element.">
     <h3>observeSemanticAttributes</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:187:7</code></p>
     <p>Only publish state-specific semantic values directly observed on this browser element.</p>
-    
-  </article><article class="item" data-search="collectStates src/features/website-crawl/application/toWebsiteObservationDocument.ts Declare only the browser states actually retained across the page&#39;s viewport captures.">
+</article><article class="item" data-search="collectStates src/features/website-crawl/application/toWebsiteObservationDocument.ts Declare only the browser states actually retained across the page&#39;s viewport captures.">
     <h3>collectStates</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:205:7</code></p>
     <p>Declare only the browser states actually retained across the page&#39;s viewport captures.</p>
-    
-  </article><article class="item" data-search="collectNavigation src/features/website-crawl/application/toWebsiteObservationDocument.ts Deduplicate source-linked navigation observations while preserving DOM order.">
+</article><article class="item" data-search="collectNavigation src/features/website-crawl/application/toWebsiteObservationDocument.ts Deduplicate source-linked navigation observations while preserving DOM order.">
     <h3>collectNavigation</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:231:7</code></p>
     <p>Deduplicate source-linked navigation observations while preserving DOM order.</p>
-    
-  </article><article class="item" data-search="collectAssets src/features/website-crawl/application/toWebsiteObservationDocument.ts Deduplicate media assets while retaining the exact observed source references.">
+</article><article class="item" data-search="collectAssets src/features/website-crawl/application/toWebsiteObservationDocument.ts Deduplicate media assets while retaining the exact observed source references.">
     <h3>collectAssets</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:241:7</code></p>
     <p>Deduplicate media assets while retaining the exact observed source references.</p>
-    
-  </article><article class="item" data-search="ancestors src/features/website-crawl/application/toWebsiteObservationDocument.ts Derive a portable ancestry list from a stable DOM path.">
+</article><article class="item" data-search="ancestors src/features/website-crawl/application/toWebsiteObservationDocument.ts Derive a portable ancestry list from a stable DOM path.">
     <h3>ancestors</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:254:7</code></p>
     <p>Derive a portable ancestry list from a stable DOM path.</p>
-    
-  </article><article class="item" data-search="childIndex src/features/website-crawl/application/toWebsiteObservationDocument.ts Read the child index from the final stable DOM path segment.">
+</article><article class="item" data-search="childIndex src/features/website-crawl/application/toWebsiteObservationDocument.ts Read the child index from the final stable DOM path segment.">
     <h3>childIndex</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:261:7</code></p>
     <p>Read the child index from the final stable DOM path segment.</p>
-    
-  </article><article class="item" data-search="mediaKind src/features/website-crawl/application/toWebsiteObservationDocument.ts Preserve media kind without semantic component recognition.">
+</article><article class="item" data-search="mediaKind src/features/website-crawl/application/toWebsiteObservationDocument.ts Preserve media kind without semantic component recognition.">
     <h3>mediaKind</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:264:7</code></p>
     <p>Preserve media kind without semantic component recognition.</p>
-    
-  </article><article class="item" data-search="hash src/features/website-crawl/application/toWebsiteObservationDocument.ts Create a stable short identifier without exporting raw source content.">
+</article><article class="item" data-search="hash src/features/website-crawl/application/toWebsiteObservationDocument.ts Create a stable short identifier without exporting raw source content.">
     <h3>hash</h3>
     <p class="muted"><code>src/features/website-crawl/application/toWebsiteObservationDocument.ts:274:7</code></p>
     <p>Create a stable short identifier without exporting raw source content.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-application-verifyresponsivecoverageasync-ts" class="view" data-view="src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts" hidden>
     <section class="panel">
@@ -2494,108 +2381,88 @@
     <h3>verifyResponsiveCoverageAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:30:14</code></p>
     <p>Verify responsive candidates in the browser and report bounded coverage truthfully.</p>
-    
-  </article><article class="item" data-search="boundProbeCandidates src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Bound lightweight probes while distributing samples across the discovered responsive range.">
+</article><article class="item" data-search="boundProbeCandidates src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Bound lightweight probes while distributing samples across the discovered responsive range.">
     <h3>boundProbeCandidates</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:55:7</code></p>
     <p>Bound lightweight probes while distributing samples across the discovered responsive range.</p>
-    
-  </article><article class="item" data-search="evenlyDistributedCandidates src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Select ordered candidate quantiles so neighbouring thresholds cannot exhaust the probe budget.">
+</article><article class="item" data-search="evenlyDistributedCandidates src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Select ordered candidate quantiles so neighbouring thresholds cannot exhaust the probe budget.">
     <h3>evenlyDistributedCandidates</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:73:7</code></p>
     <p>Select ordered candidate quantiles so neighbouring thresholds cannot exhaust the probe budget.</p>
-    
-  </article><article class="item" data-search="verifiedCoverageAsync src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Use browser probes to select one full observation for every meaningfully distinct state.">
+</article><article class="item" data-search="verifiedCoverageAsync src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Use browser probes to select one full observation for every meaningfully distinct state.">
     <h3>verifiedCoverageAsync</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:83:7</code></p>
     <p>Use browser probes to select one full observation for every meaningfully distinct state.</p>
-    
-  </article><article class="item" data-search="selectVerifiedMeasurements src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Retain the first ascending probe from each distinct semantic responsive state.">
+</article><article class="item" data-search="selectVerifiedMeasurements src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Retain the first ascending probe from each distinct semantic responsive state.">
     <h3>selectVerifiedMeasurements</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:132:7</code></p>
     <p>Retain the first ascending probe from each distinct semantic responsive state.</p>
-    
-  </article><article class="item" data-search="responsiveLayoutSignature src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Normalize fluid Grid measurements only while comparing responsive probe states.">
+</article><article class="item" data-search="responsiveLayoutSignature src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Normalize fluid Grid measurements only while comparing responsive probe states.">
     <h3>responsiveLayoutSignature</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:157:7</code></p>
     <p>Normalize fluid Grid measurements only while comparing responsive probe states.</p>
-    
-  </article><article class="item" data-search="gridTrackCount src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Count measured Grid tracks without retaining their fluid pixel widths in selection policy.">
+</article><article class="item" data-search="gridTrackCount src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Count measured Grid tracks without retaining their fluid pixel widths in selection policy.">
     <h3>gridTrackCount</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:169:7</code></p>
     <p>Count measured Grid tracks without retaining their fluid pixel widths in selection policy.</p>
-    
-  </article><article class="item" data-search="unverifiedCoverage src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Report conservative bounded captures when the adapter cannot supply responsive probes.">
+</article><article class="item" data-search="unverifiedCoverage src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Report conservative bounded captures when the adapter cannot supply responsive probes.">
     <h3>unverifiedCoverage</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:175:7</code></p>
     <p>Report conservative bounded captures when the adapter cannot supply responsive probes.</p>
-    
-  </article><article class="item" data-search="coverageDiagnostics src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Convert explicit coverage omissions and uncertainties into crawler diagnostics.">
+</article><article class="item" data-search="coverageDiagnostics src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts Convert explicit coverage omissions and uncertainties into crawler diagnostics.">
     <h3>coverageDiagnostics</h3>
     <p class="muted"><code>src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts:205:7</code></p>
     <p>Convert explicit coverage omissions and uncertainties into crawler diagnostics.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-composition-createwebsitecrawler-acceptance-test-ts" class="view" data-view="src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts" hidden>
     <section class="panel">
       <h2>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts</h2>
       <article class="item" data-search="testCrawlerAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>testCrawlerAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:46:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:45:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testRedirectCanonicalizationAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="testRedirectCanonicalizationAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>testRedirectCanonicalizationAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:82:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:81:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testResponsiveCanonicalLinksAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="testResponsiveCanonicalLinksAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>testResponsiveCanonicalLinksAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:125:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:124:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testAutomaticBreakpointDiscoveryAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="testAutomaticBreakpointDiscoveryAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>testAutomaticBreakpointDiscoveryAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:152:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:151:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="testJavaScriptResponsiveNavigationAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="testJavaScriptResponsiveNavigationAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>testJavaScriptResponsiveNavigationAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:166:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:165:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="assertAutomaticBreakpointDiscovery src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="assertAutomaticBreakpointDiscovery src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>assertAutomaticBreakpointDiscovery</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:187:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:186:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="assertAutomaticGridCaptures src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts Assert the selected automatic captures retain distinct one-, two-, and three-column layouts.">
+</article><article class="item" data-search="assertAutomaticGridCaptures src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts Assert the selected automatic captures retain distinct one-, two-, and three-column layouts.">
     <h3>assertAutomaticGridCaptures</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:238:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:237:7</code></p>
     <p>Assert the selected automatic captures retain distinct one-, two-, and three-column layouts.</p>
-    
-  </article><article class="item" data-search="createFixtureServer src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="createFixtureServer src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>createFixtureServer</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:251:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:250:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="listenAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="listenAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>listenAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:288:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:287:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="closeAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="closeAsync src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>closeAsync</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:295:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:294:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="automaticPage src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
+</article><article class="item" data-search="automaticPage src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts ">
     <h3>automaticPage</h3>
-    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:317:7</code></p>
+    <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts:316:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-composition-createwebsitecrawler-timing-acceptance-test-ts" class="view" data-view="src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts" hidden>
     <section class="panel">
@@ -2604,28 +2471,23 @@
     <h3>testCrawlTimingAsync</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts:28:1</code></p>
     <p>Validate phase ordering and the one-settling-budget-per-viewport invariant at the public edge.</p>
-    
-  </article><article class="item" data-search="assertSettlingBudget src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Prove inactive dynamic candidates settle once per requested viewport rather than consuming retries.">
+</article><article class="item" data-search="assertSettlingBudget src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Prove inactive dynamic candidates settle once per requested viewport rather than consuming retries.">
     <h3>assertSettlingBudget</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts:61:1</code></p>
     <p>Prove inactive dynamic candidates settle once per requested viewport rather than consuming retries.</p>
-    
-  </article><article class="item" data-search="hasOnlyTimingFields src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Keep the public timing payload restricted to monotonic metadata and explicit viewport identities.">
+</article><article class="item" data-search="hasOnlyTimingFields src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Keep the public timing payload restricted to monotonic metadata and explicit viewport identities.">
     <h3>hasOnlyTimingFields</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts:68:1</code></p>
     <p>Keep the public timing payload restricted to monotonic metadata and explicit viewport identities.</p>
-    
-  </article><article class="item" data-search="listenAsync src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Bind the deterministic Chromium fixture to an ephemeral loopback port.">
+</article><article class="item" data-search="listenAsync src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Bind the deterministic Chromium fixture to an ephemeral loopback port.">
     <h3>listenAsync</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts:75:1</code></p>
     <p>Bind the deterministic Chromium fixture to an ephemeral loopback port.</p>
-    
-  </article><article class="item" data-search="closeAsync src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Close the deterministic fixture after the public browser acceptance completes.">
+</article><article class="item" data-search="closeAsync src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts Close the deterministic fixture after the public browser acceptance completes.">
     <h3>closeAsync</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts:83:1</code></p>
     <p>Close the deterministic fixture after the public browser acceptance completes.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-composition-createwebsitecrawler-ts" class="view" data-view="src/features/website-crawl/composition/createWebsiteCrawler.ts" hidden>
     <section class="panel">
@@ -2634,13 +2496,24 @@
     <h3>createWebsiteCrawler</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.ts:13:14</code></p>
     <p>Create the public, safe website-recognition crawler.</p>
-    
-  </article><article class="item" data-search="crawlWebsiteWithBrowserAsync src/features/website-crawl/composition/createWebsiteCrawler.ts Start the browser at the public boundary so opt-in timings include its complete lifecycle.">
+</article><article class="item" data-search="crawlWebsiteWithBrowserAsync src/features/website-crawl/composition/createWebsiteCrawler.ts Start the browser at the public boundary so opt-in timings include its complete lifecycle.">
     <h3>crawlWebsiteWithBrowserAsync</h3>
     <p class="muted"><code>src/features/website-crawl/composition/createWebsiteCrawler.ts:22:7</code></p>
     <p>Start the browser at the public boundary so opt-in timings include its complete lifecycle.</p>
-    
-  </article>
+</article>
+    </section>
+  </section><section id="view-src-features-website-crawl-composition-wordpressrecognitionhandoff-test-ts" class="view" data-view="src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts</h2>
+      <article class="item" data-search="assertWordPressRecognitionHandoff src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts Verify the released recognizer emits canonical UiNodes while retaining browser evidence separately.">
+    <h3>assertWordPressRecognitionHandoff</h3>
+    <p class="muted"><code>src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts:6:14</code></p>
+    <p>Verify the released recognizer emits canonical UiNodes while retaining browser evidence separately.</p>
+</article><article class="item" data-search="flattenUiNodes src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts Flatten the emitted recursive UiNode tree without interpreting component meaning in Scraper.">
+    <h3>flattenUiNodes</h3>
+    <p class="muted"><code>src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts:32:7</code></p>
+    <p>Flatten the emitted recursive UiNode tree without interpreting component meaning in Scraper.</p>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-domain-isprivateaddress-ts" class="view" data-view="src/features/website-crawl/domain/isPrivateAddress.ts" hidden>
     <section class="panel">
@@ -2649,18 +2522,15 @@
     <h3>isPrivateAddress</h3>
     <p class="muted"><code>src/features/website-crawl/domain/isPrivateAddress.ts:2:14</code></p>
     <p>Identify loopback, link-local, and private literal IP addresses.</p>
-    
-  </article><article class="item" data-search="isPrivateIpv6 src/features/website-crawl/domain/isPrivateAddress.ts Check private and link-local IPv6 address prefixes.">
+</article><article class="item" data-search="isPrivateIpv6 src/features/website-crawl/domain/isPrivateAddress.ts Check private and link-local IPv6 address prefixes.">
     <h3>isPrivateIpv6</h3>
     <p class="muted"><code>src/features/website-crawl/domain/isPrivateAddress.ts:13:7</code></p>
     <p>Check private and link-local IPv6 address prefixes.</p>
-    
-  </article><article class="item" data-search="isPrivateIpv4 src/features/website-crawl/domain/isPrivateAddress.ts Check the private IPv4 ranges that must never be crawler targets.">
+</article><article class="item" data-search="isPrivateIpv4 src/features/website-crawl/domain/isPrivateAddress.ts Check the private IPv4 ranges that must never be crawler targets.">
     <h3>isPrivateIpv4</h3>
     <p class="muted"><code>src/features/website-crawl/domain/isPrivateAddress.ts:21:7</code></p>
     <p>Check the private IPv4 ranges that must never be crawler targets.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-domain-issameorigin-ts" class="view" data-view="src/features/website-crawl/domain/isSameOrigin.ts" hidden>
     <section class="panel">
@@ -2669,8 +2539,7 @@
     <h3>isSameOrigin</h3>
     <p class="muted"><code>src/features/website-crawl/domain/isSameOrigin.ts:2:14</code></p>
     <p>Check whether a discovered link remains inside the original website boundary.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-domain-normalizeurl-ts" class="view" data-view="src/features/website-crawl/domain/normalizeUrl.ts" hidden>
     <section class="panel">
@@ -2679,8 +2548,7 @@
     <h3>normalizeUrl</h3>
     <p class="muted"><code>src/features/website-crawl/domain/normalizeUrl.ts:2:14</code></p>
     <p>Normalize a browser URL for deterministic queueing and observation identifiers.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-domain-selectresponsiveviewports-ts" class="view" data-view="src/features/website-crawl/domain/selectResponsiveViewports.ts" hidden>
     <section class="panel">
@@ -2689,68 +2557,55 @@
     <h3>createResponsiveProbePlan</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:11:14</code></p>
     <p>Derive integer viewport candidates from authored width thresholds without claiming coverage.</p>
-    
-  </article><article class="item" data-search="selectResponsiveViewports src/features/website-crawl/domain/selectResponsiveViewports.ts Preserve the planning helper while returning every candidate state for browser verification.">
+</article><article class="item" data-search="selectResponsiveViewports src/features/website-crawl/domain/selectResponsiveViewports.ts Preserve the planning helper while returning every candidate state for browser verification.">
     <h3>selectResponsiveViewports</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:25:14</code></p>
     <p>Preserve the planning helper while returning every candidate state for browser verification.</p>
-    
-  </article><article class="item" data-search="parseCondition src/features/website-crawl/domain/selectResponsiveViewports.ts Extract every measurable width transition from one authored CSS media condition.">
+</article><article class="item" data-search="parseCondition src/features/website-crawl/domain/selectResponsiveViewports.ts Extract every measurable width transition from one authored CSS media condition.">
     <h3>parseCondition</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:35:7</code></p>
     <p>Extract every measurable width transition from one authored CSS media condition.</p>
-    
-  </article><article class="item" data-search="isUniversalCondition src/features/website-crawl/domain/selectResponsiveViewports.ts Ignore universal media metadata because it carries no viewport transition to verify.">
+</article><article class="item" data-search="isUniversalCondition src/features/website-crawl/domain/selectResponsiveViewports.ts Ignore universal media metadata because it carries no viewport transition to verify.">
     <h3>isUniversalCondition</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:62:7</code></p>
     <p>Ignore universal media metadata because it carries no viewport transition to verify.</p>
-    
-  </article><article class="item" data-search="containsNonWidthFeature src/features/website-crawl/domain/selectResponsiveViewports.ts Identify media-feature clauses that width-only probes cannot independently exercise.">
+</article><article class="item" data-search="containsNonWidthFeature src/features/website-crawl/domain/selectResponsiveViewports.ts Identify media-feature clauses that width-only probes cannot independently exercise.">
     <h3>containsNonWidthFeature</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:65:7</code></p>
     <p>Identify media-feature clauses that width-only probes cannot independently exercise.</p>
-    
-  </article><article class="item" data-search="transitionWidths src/features/website-crawl/domain/selectResponsiveViewports.ts Convert one CSS width comparison into the first integer width of each adjacent regime.">
+</article><article class="item" data-search="transitionWidths src/features/website-crawl/domain/selectResponsiveViewports.ts Convert one CSS width comparison into the first integer width of each adjacent regime.">
     <h3>transitionWidths</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:75:7</code></p>
     <p>Convert one CSS width comparison into the first integer width of each adjacent regime.</p>
-    
-  </article><article class="item" data-search="firstMatchedPart src/features/website-crawl/domain/selectResponsiveViewports.ts Return the first defined capture group from equivalent media-syntax alternatives.">
+</article><article class="item" data-search="firstMatchedPart src/features/website-crawl/domain/selectResponsiveViewports.ts Return the first defined capture group from equivalent media-syntax alternatives.">
     <h3>firstMatchedPart</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:91:7</code></p>
     <p>Return the first defined capture group from equivalent media-syntax alternatives.</p>
-    
-  </article><article class="item" data-search="legacyOperator src/features/website-crawl/domain/selectResponsiveViewports.ts Normalize the legacy min-width and max-width feature names to comparison operators.">
+</article><article class="item" data-search="legacyOperator src/features/website-crawl/domain/selectResponsiveViewports.ts Normalize the legacy min-width and max-width feature names to comparison operators.">
     <h3>legacyOperator</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:95:7</code></p>
     <p>Normalize the legacy min-width and max-width feature names to comparison operators.</p>
-    
-  </article><article class="item" data-search="adjacentIntegerWidths src/features/website-crawl/domain/selectResponsiveViewports.ts Map a comparison to integer samples immediately on both sides of its boundary.">
+</article><article class="item" data-search="adjacentIntegerWidths src/features/website-crawl/domain/selectResponsiveViewports.ts Map a comparison to integer samples immediately on both sides of its boundary.">
     <h3>adjacentIntegerWidths</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:99:7</code></p>
     <p>Map a comparison to integer samples immediately on both sides of its boundary.</p>
-    
-  </article><article class="item" data-search="toPixels src/features/website-crawl/domain/selectResponsiveViewports.ts Convert CSS media-query lengths using the specified initial font-size basis.">
+</article><article class="item" data-search="toPixels src/features/website-crawl/domain/selectResponsiveViewports.ts Convert CSS media-query lengths using the specified initial font-size basis.">
     <h3>toPixels</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:110:7</code></p>
     <p>Convert CSS media-query lengths using the specified initial font-size basis.</p>
-    
-  </article><article class="item" data-search="reverseComparison src/features/website-crawl/domain/selectResponsiveViewports.ts Reverse a comparison whose numeric value appears before `width`.">
+</article><article class="item" data-search="reverseComparison src/features/website-crawl/domain/selectResponsiveViewports.ts Reverse a comparison whose numeric value appears before `width`.">
     <h3>reverseComparison</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:117:7</code></p>
     <p>Reverse a comparison whose numeric value appears before `width`.</p>
-    
-  </article><article class="item" data-search="uniqueSorted src/features/website-crawl/domain/selectResponsiveViewports.ts Sort and deduplicate finite candidate widths before browser probing.">
+</article><article class="item" data-search="uniqueSorted src/features/website-crawl/domain/selectResponsiveViewports.ts Sort and deduplicate finite candidate widths before browser probing.">
     <h3>uniqueSorted</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:129:7</code></p>
     <p>Sort and deduplicate finite candidate widths before browser probing.</p>
-    
-  </article><article class="item" data-search="uniqueStrings src/features/website-crawl/domain/selectResponsiveViewports.ts Preserve one explanation for repeated authored conditions without losing raw evidence provenance.">
+</article><article class="item" data-search="uniqueStrings src/features/website-crawl/domain/selectResponsiveViewports.ts Preserve one explanation for repeated authored conditions without losing raw evidence provenance.">
     <h3>uniqueStrings</h3>
     <p class="muted"><code>src/features/website-crawl/domain/selectResponsiveViewports.ts:133:7</code></p>
     <p>Preserve one explanation for repeated authored conditions without losing raw evidence provenance.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-crawl-utils-measurecrawlphaseasync-ts" class="view" data-view="src/features/website-crawl/utils/measureCrawlPhaseAsync.ts" hidden>
     <section class="panel">
@@ -2759,18 +2614,15 @@
     <h3>measureCrawlPhaseAsync</h3>
     <p class="muted"><code>src/features/website-crawl/utils/measureCrawlPhaseAsync.ts:6:14</code></p>
     <p>Measure one crawl phase with the monotonic runtime clock and safely stream its bounded result.</p>
-    
-  </article><article class="item" data-search="emitCrawlTiming src/features/website-crawl/utils/measureCrawlPhaseAsync.ts Stream one terminal crawl result without allowing consumer observability to alter crawling.">
+</article><article class="item" data-search="emitCrawlTiming src/features/website-crawl/utils/measureCrawlPhaseAsync.ts Stream one terminal crawl result without allowing consumer observability to alter crawling.">
     <h3>emitCrawlTiming</h3>
     <p class="muted"><code>src/features/website-crawl/utils/measureCrawlPhaseAsync.ts:35:7</code></p>
     <p>Stream one terminal crawl result without allowing consumer observability to alter crawling.</p>
-    
-  </article><article class="item" data-search="classifyTimingFailure src/features/website-crawl/utils/measureCrawlPhaseAsync.ts Reduce runtime failures to a bounded category without exposing error content to consumers.">
+</article><article class="item" data-search="classifyTimingFailure src/features/website-crawl/utils/measureCrawlPhaseAsync.ts Reduce runtime failures to a bounded category without exposing error content to consumers.">
     <h3>classifyTimingFailure</h3>
     <p class="muted"><code>src/features/website-crawl/utils/measureCrawlPhaseAsync.ts:44:7</code></p>
     <p>Reduce runtime failures to a bounded category without exposing error content to consumers.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-website-recognition-application-recognizewebsitedocumentasync-ts" class="view" data-view="src/features/website-recognition/application/recognizeWebsiteDocumentAsync.ts" hidden>
     <section class="panel">
@@ -2779,13 +2631,11 @@
     <h3>recognizeWebsiteDocumentAsync</h3>
     <p class="muted"><code>src/features/website-recognition/application/recognizeWebsiteDocumentAsync.ts:7:14</code></p>
     <p>Invoke the published Rules Design recognition entrypoint without duplicating its classification policy.</p>
-    
-  </article><article class="item" data-search="isRulesDesignModule src/features/website-recognition/application/recognizeWebsiteDocumentAsync.ts Validate the required published recognition function at the package boundary.">
+</article><article class="item" data-search="isRulesDesignModule src/features/website-recognition/application/recognizeWebsiteDocumentAsync.ts Validate the required published recognition function at the package boundary.">
     <h3>isRulesDesignModule</h3>
     <p class="muted"><code>src/features/website-recognition/application/recognizeWebsiteDocumentAsync.ts:18:7</code></p>
     <p>Validate the required published recognition function at the package boundary.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-standalone-test-ts" class="view" data-view="src/standalone.test.ts" hidden>
     <section class="panel">
@@ -2794,28 +2644,23 @@
     <h3>testPackedConsumerAsync</h3>
     <p class="muted"><code>src/standalone.test.ts:21:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="readPackageManifestAsync src/standalone.test.ts ">
+</article><article class="item" data-search="readPackageManifestAsync src/standalone.test.ts ">
     <h3>readPackageManifestAsync</h3>
     <p class="muted"><code>src/standalone.test.ts:43:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="createArchiveName src/standalone.test.ts ">
+</article><article class="item" data-search="createArchiveName src/standalone.test.ts ">
     <h3>createArchiveName</h3>
     <p class="muted"><code>src/standalone.test.ts:46:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="writeConsumerAsync src/standalone.test.ts ">
+</article><article class="item" data-search="writeConsumerAsync src/standalone.test.ts ">
     <h3>writeConsumerAsync</h3>
     <p class="muted"><code>src/standalone.test.ts:49:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="runCommandAsync src/standalone.test.ts ">
+</article><article class="item" data-search="runCommandAsync src/standalone.test.ts ">
     <h3>runCommandAsync</h3>
     <p class="muted"><code>src/standalone.test.ts:92:7</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section>
       </main>
