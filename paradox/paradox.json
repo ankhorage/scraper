@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.3",
+      "value": "v0.6.4",
       "color": "cb3837"
     },
     {
@@ -228,6 +228,7 @@
         "src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
         "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
         "src/features/website-crawl/ports/CapturePagePort.ts",
         "src/features/website-crawl/utils/measureCrawlPhaseAsync.ts",
@@ -300,6 +301,16 @@
       "dependencies": [],
       "exports": [
         "installBrowserRelevantState"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "installBrowserTextRuns"
       ]
     },
     {
@@ -589,6 +600,7 @@
         "CrawlTimingPhase",
         "CrawlViewport",
         "CssObservation",
+        "DirectTextRunObservation",
         "DynamicCaptureOptions",
         "DynamicElementEvidence",
         "DynamicElementSnapshot",
@@ -743,7 +755,7 @@
       "modulePath": "src/types/public.ts",
       "sourceLocation": {
         "filePath": "src/types/public.ts",
-        "line": 164,
+        "line": 175,
         "column": 1
       },
       "exportPaths": [
@@ -1686,7 +1698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 34,
+        "line": 35,
         "column": 14
       }
     },
@@ -1697,7 +1709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 68,
+        "line": 69,
         "column": 7
       }
     },
@@ -1708,7 +1720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 115,
+        "line": 116,
         "column": 7
       }
     },
@@ -1719,7 +1731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 126,
+        "line": 128,
         "column": 7
       }
     },
@@ -1730,7 +1742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 134,
+        "line": 136,
         "column": 7
       }
     },
@@ -1741,7 +1753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 149,
+        "line": 151,
         "column": 7
       }
     },
@@ -1752,7 +1764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 155,
+        "line": 157,
         "column": 7
       }
     },
@@ -1763,7 +1775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 163,
+        "line": 165,
         "column": 7
       }
     },
@@ -1774,7 +1786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 184,
+        "line": 186,
         "column": 7
       }
     },
@@ -1785,7 +1797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 222,
+        "line": 224,
         "column": 7
       }
     },
@@ -1796,7 +1808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 251,
+        "line": 253,
         "column": 7
       }
     },
@@ -1807,7 +1819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 271,
+        "line": 273,
         "column": 7
       }
     },
@@ -2021,6 +2033,17 @@
       }
     },
     {
+      "name": "installBrowserTextRuns",
+      "description": "Install browser extraction of separate direct text nodes without normalizing their whitespace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
       "name": "probeResponsiveAsync",
       "description": "Probe bounded responsive browser facts without collecting full page observations.",
       "see": [],
@@ -2181,7 +2204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 224,
+        "line": 226,
         "column": 7
       }
     },
@@ -2478,7 +2501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 104,
+        "line": 103,
         "column": 7
       }
     },
@@ -2489,7 +2512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 125,
+        "line": 124,
         "column": 7
       }
     },
@@ -2500,7 +2523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 140,
+        "line": 139,
         "column": 7
       }
     },
@@ -2511,7 +2534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 172,
+        "line": 171,
         "column": 7
       }
     },
@@ -2522,7 +2545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 188,
+        "line": 187,
         "column": 7
       }
     },
@@ -2533,7 +2556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 206,
+        "line": 205,
         "column": 7
       }
     },
@@ -2544,7 +2567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 232,
+        "line": 231,
         "column": 7
       }
     },
@@ -2555,7 +2578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 242,
+        "line": 241,
         "column": 7
       }
     },
@@ -2566,7 +2589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 246,
+        "line": 245,
         "column": 7
       }
     },
@@ -2577,7 +2600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 263,
+        "line": 262,
         "column": 7
       }
     },
@@ -2588,7 +2611,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 270,
+        "line": 269,
         "column": 7
       }
     },
@@ -2599,7 +2622,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 273,
+        "line": 272,
         "column": 7
       }
     },
@@ -2610,7 +2633,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 286,
+        "line": 285,
         "column": 7
       }
     },
@@ -2929,7 +2952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
-        "line": 32,
+        "line": 37,
         "column": 7
       }
     },
@@ -3626,6 +3649,11 @@
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
@@ -3653,6 +3681,11 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
@@ -5559,6 +5592,12 @@
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toSymbol": "__ankhorageScraperExtractVisualCss",
         "callExpression": "globalThis.__ankhorageScraperExtractVisualCss",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toSymbol": "__ankhorageScraperExtractDirectTextRuns",
+        "callExpression": "globalThis.__ankhorageScraperExtractDirectTextRuns",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {

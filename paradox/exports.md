@@ -38,7 +38,7 @@ Source: `src/types/public.ts:7:1`
 
 Kind: `type`
 Module: `src/types/public.ts`
-Source: `src/types/public.ts:164:1`
+Source: `src/types/public.ts:175:1`
 
 ### Members
 

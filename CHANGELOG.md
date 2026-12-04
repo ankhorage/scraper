@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.4
+
+### Patch Changes
+
+- 78e906e: Preserve direct text-node and element positions when capturing mixed DOM content.
+
 ## 0.6.3
 
 ### Patch Changes
