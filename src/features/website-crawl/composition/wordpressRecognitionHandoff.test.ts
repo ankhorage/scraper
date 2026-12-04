@@ -18,7 +18,12 @@ export const assertWordPressRecognitionHandoff = (
   expect(nodes.some((node) => node.type === 'RichText' && node.props?.html === 'red')).toBe(true);
   expect(media).toBeDefined();
   const image = nodes.find((node) => node.type === 'Image');
-  expect(image?.props).toEqual({ alt: 'Fixture hero', source: media?.asset });
+  expect(image?.props).toEqual({
+    alt: 'Fixture hero',
+    height: 18,
+    source: media?.asset,
+    width: 474.65625,
+  });
   expect(home.nodes.some((node) => node.sourceRefs.length > 0)).toBe(true);
   expect(home.nodes.some((node) => node.responsive.length > 0)).toBe(true);
   expect(home.nodes.some((node) => node.unresolved !== null)).toBe(true);
