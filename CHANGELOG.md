@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.3
+
+### Patch Changes
+
+- e83666e: Updated `@ankhorage/rules-design` to `^0.12.0`.
+
 ## 0.6.2
 
 ### Patch Changes
