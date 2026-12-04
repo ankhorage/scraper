@@ -14,6 +14,7 @@ import { discoverBreakpointsAsync } from './discoverBreakpointsAsync.js';
 import { extractDefaultElements } from './extractDefaultElements.js';
 import { extractPageObservation } from './extractPageObservation.js';
 import { installBrowserAnimationEvidence } from './installBrowserAnimationEvidence.js';
+import { installBrowserObservedAttribute } from './installBrowserObservedAttribute.js';
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
 import { probeResponsiveAsync } from './probeResponsiveAsync.js';
 interface PuppeteerOptions {
@@ -27,6 +28,7 @@ declare global {
   var __ankhorageScraperExtractVisualCss: (style: CSSStyleDeclaration) => VisualCss;
   var __ankhorageScraperExtractCss: (style: CSSStyleDeclaration) => CssObservation;
   var __ankhorageScraperExtractElement: (element: Element) => ElementObservation;
+  var __ankhorageScraperIsObservedAttribute: (name: string) => boolean;
 }
 /*** Create the Puppeteer edge adapter used to collect serializable browser evidence. */
 export const createPuppeteerCapturePage = async (
@@ -116,6 +118,7 @@ const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserVisualCss);
   await page.evaluateOnNewDocument(installBrowserCss);
   await page.evaluateOnNewDocument(installBrowserAnimationEvidence);
+  await page.evaluateOnNewDocument(installBrowserObservedAttribute);
   await page.evaluateOnNewDocument(installBrowserRelevantState);
   await page.evaluateOnNewDocument(installBrowserElement);
 };
@@ -269,17 +272,9 @@ const installBrowserElement = (): void => {
   globalThis.__ankhorageScraperExtractElement = (element) => {
     const style = getComputedStyle(element);
     const rect = element.getBoundingClientRect();
-    const observedNames =
-      'alt aria-label aria-valuemax aria-valuemin aria-valuenow aria-valuetext class href id role src target type value'.split(
-        ' ',
-      );
-    const attributes = [...observedNames, ...element.getAttributeNames()]
+    const attributes = [...element.getAttributeNames()]
       .filter((name, index, names) => names.indexOf(name) === index)
-      .filter(
-        (name) =>
-          observedNames.includes(name) ||
-          /^data-(animation|count|progress|state|value)$/i.test(name),
-      )
+      .filter(globalThis.__ankhorageScraperIsObservedAttribute)
       .reduce(
         (result, name) => {
           const value = element.getAttribute(name);

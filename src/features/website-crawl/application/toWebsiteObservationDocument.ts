@@ -67,6 +67,7 @@ const collectNodes = (
   collectedAt: string,
 ): WebsiteObservedNode[] => {
   const elements = pages.flatMap((page) => page.elements.map((element) => ({ element, page })));
+  const tagNames = new Map(elements.map(({ element }) => [element.id, element.tagName]));
   return [...new Map(elements.map(({ element }) => [element.id, element])).values()].map(
     (element) => ({
       ancestorSourceRefs: ancestors(element.id),
@@ -83,7 +84,7 @@ const collectNodes = (
             {
               alt: element.attributes.alt ?? null,
               assetId: hash(element.attributes.src),
-              kind: mediaKind(element.tagName),
+              kind: mediaKind(element.tagName, tagNames.get(element.parentId ?? '')),
               sourceRef: element.id,
               url: element.attributes.src,
             },
@@ -239,16 +240,24 @@ const collectNavigation = (pages: readonly PageObservation[]) => {
 
 /*** Deduplicate media assets while retaining the exact observed source references. */
 const collectAssets = (pages: readonly PageObservation[]) =>
-  [...new Set(pages.flatMap((page) => page.assets))].sort().map((url) => ({
+  [...new Set(pages.flatMap((page) => page.assets))].sort().map((url) => assetFor(url, pages));
+
+/*** Retain the browser-observed media kind instead of labeling every asset as an image. */
+const assetFor = (url: string, pages: readonly PageObservation[]) => {
+  const elements = pages.flatMap((page) => page.elements);
+  const tagNames = new Map(elements.map((element) => [element.id, element.tagName]));
+  const sourceElements = elements.filter((element) => element.attributes.src === url);
+  return {
     contentType: null,
     id: hash(url),
-    kind: 'image' as const,
-    sourceRefs: pages
-      .flatMap((page) => page.elements)
-      .filter((element) => element.attributes.src === url)
-      .map((element) => element.id),
+    kind: mediaKind(
+      sourceElements[0]?.tagName ?? 'img',
+      tagNames.get(sourceElements[0]?.parentId ?? ''),
+    ),
+    sourceRefs: sourceElements.map((element) => element.id),
     url,
-  }));
+  };
+};
 
 /*** Derive a portable ancestry list from a stable DOM path. */
 const ancestors = (sourceRef: string): string[] =>
@@ -261,10 +270,13 @@ const ancestors = (sourceRef: string): string[] =>
 const childIndex = (sourceRef: string): number => Number(sourceRef.split(':').at(-1));
 
 /*** Preserve media kind without semantic component recognition. */
-const mediaKind = (tagName: string): 'audio' | 'document' | 'embed' | 'image' | 'video' =>
-  tagName === 'audio'
+const mediaKind = (
+  tagName: string,
+  parentTagName: string | undefined,
+): 'audio' | 'document' | 'embed' | 'image' | 'video' =>
+  tagName === 'audio' || (tagName === 'source' && parentTagName === 'audio')
     ? 'audio'
-    : tagName === 'video'
+    : tagName === 'video' || (tagName === 'source' && parentTagName === 'video')
       ? 'video'
       : tagName === 'iframe'
         ? 'embed'
