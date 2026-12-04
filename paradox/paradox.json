@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.1",
+      "value": "v0.6.2",
       "color": "cb3837"
     },
     {
@@ -226,6 +226,7 @@
         "src/features/website-crawl/adapters/puppeteer/extractDefaultElements.ts",
         "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts",
         "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
         "src/features/website-crawl/ports/CapturePagePort.ts",
@@ -283,6 +284,14 @@
       "dependencies": [],
       "exports": [
         "installBrowserAnimationEvidence"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "installBrowserObservedAttribute"
       ]
     },
     {
@@ -388,6 +397,15 @@
       "exports": [
         "toBreakpointDiagnostics"
       ]
+    },
+    {
+      "path": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "src/types/public.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
@@ -1668,7 +1686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 32,
+        "line": 34,
         "column": 14
       }
     },
@@ -1679,7 +1697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 66,
+        "line": 68,
         "column": 7
       }
     },
@@ -1690,7 +1708,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 113,
+        "line": 115,
         "column": 7
       }
     },
@@ -1701,7 +1719,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 123,
+        "line": 126,
         "column": 7
       }
     },
@@ -1712,7 +1730,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 131,
+        "line": 134,
         "column": 7
       }
     },
@@ -1723,7 +1741,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 146,
+        "line": 149,
         "column": 7
       }
     },
@@ -1734,7 +1752,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 152,
+        "line": 155,
         "column": 7
       }
     },
@@ -1745,7 +1763,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 160,
+        "line": 163,
         "column": 7
       }
     },
@@ -1756,7 +1774,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 181,
+        "line": 184,
         "column": 7
       }
     },
@@ -1767,7 +1785,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 219,
+        "line": 222,
         "column": 7
       }
     },
@@ -1778,7 +1796,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 248,
+        "line": 251,
         "column": 7
       }
     },
@@ -1789,7 +1807,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 268,
+        "line": 271,
         "column": 7
       }
     },
@@ -1956,6 +1974,17 @@
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts",
         "line": 14,
         "column": 11
+      }
+    },
+    {
+      "name": "installBrowserObservedAttribute",
+      "description": "Install bounded semantic, structural, and media attribute selection in the browser context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
+        "line": 2,
+        "column": 14
       }
     },
     {
@@ -2388,6 +2417,17 @@
       }
     },
     {
+      "name": "element",
+      "description": "Create the minimum browser fact needed by this document-conversion unit test.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
       "name": "toWebsiteObservationDocument",
       "description": "Convert browser facts into the published portable website observation document.",
       "see": [],
@@ -2438,7 +2478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 103,
+        "line": 104,
         "column": 7
       }
     },
@@ -2449,7 +2489,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 124,
+        "line": 125,
         "column": 7
       }
     },
@@ -2460,7 +2500,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 139,
+        "line": 140,
         "column": 7
       }
     },
@@ -2471,7 +2511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 171,
+        "line": 172,
         "column": 7
       }
     },
@@ -2482,7 +2522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 187,
+        "line": 188,
         "column": 7
       }
     },
@@ -2493,7 +2533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 205,
+        "line": 206,
         "column": 7
       }
     },
@@ -2504,7 +2544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 231,
+        "line": 232,
         "column": 7
       }
     },
@@ -2515,7 +2555,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 241,
+        "line": 242,
+        "column": 7
+      }
+    },
+    {
+      "name": "assetFor",
+      "description": "Retain the browser-observed media kind instead of labeling every asset as an image.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "line": 246,
         "column": 7
       }
     },
@@ -2526,7 +2577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 254,
+        "line": 263,
         "column": 7
       }
     },
@@ -2537,7 +2588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 261,
+        "line": 270,
         "column": 7
       }
     },
@@ -2548,7 +2599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 264,
+        "line": 273,
         "column": 7
       }
     },
@@ -2559,7 +2610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 274,
+        "line": 286,
         "column": 7
       }
     },
@@ -3369,6 +3420,16 @@
         "sourcePath": "src/features/website-crawl/application/toBreakpointDiagnostics.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
@@ -3551,6 +3612,11 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -4446,6 +4512,30 @@
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteZeroDepth.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toSymbol": "toWebsiteObservationDocument",
+        "callExpression": "toWebsiteObservationDocument",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toSymbol": "element",
+        "callExpression": "element",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
         "fromSymbol": "toWebsiteObservationDocument",
         "toSymbol": "hash",
         "callExpression": "hash",
@@ -4545,6 +4635,24 @@
         "fromSymbol": "dynamicObservation",
         "toSymbol": "observeSemanticAttributes",
         "callExpression": "observeSemanticAttributes",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toSymbol": "assetFor",
+        "callExpression": "assetFor",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "assetFor",
+        "toSymbol": "hash",
+        "callExpression": "hash",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "assetFor",
+        "toSymbol": "mediaKind",
+        "callExpression": "mediaKind",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {

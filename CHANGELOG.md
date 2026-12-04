@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.2
+
+### Patch Changes
+
+- 8d1a168: Capture complete safe semantic, structural, and media observation evidence for downstream component recognition.
+
 ## 0.6.1
 
 ### Patch Changes
