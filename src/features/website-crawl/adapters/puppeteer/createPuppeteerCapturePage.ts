@@ -16,6 +16,7 @@ import { extractPageObservation } from './extractPageObservation.js';
 import { installBrowserAnimationEvidence } from './installBrowserAnimationEvidence.js';
 import { installBrowserObservedAttribute } from './installBrowserObservedAttribute.js';
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
+import { installBrowserTextRuns } from './installBrowserTextRuns.js';
 import { probeResponsiveAsync } from './probeResponsiveAsync.js';
 interface PuppeteerOptions {
   readonly allowPrivateHostsForTests?: boolean;
@@ -114,6 +115,7 @@ const capturePageAsync = async (
 /*** Install the browser-only helper functions before every navigation or redirect can replace them. */
 const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserPath);
+  await page.evaluateOnNewDocument(installBrowserTextRuns);
   await page.evaluateOnNewDocument(installBrowserLayoutCss);
   await page.evaluateOnNewDocument(installBrowserVisualCss);
   await page.evaluateOnNewDocument(installBrowserCss);
@@ -272,6 +274,9 @@ const installBrowserElement = (): void => {
   globalThis.__ankhorageScraperExtractElement = (element) => {
     const style = getComputedStyle(element);
     const rect = element.getBoundingClientRect();
+    const textRuns = globalThis.__ankhorageScraperExtractDirectTextRuns(element);
+    const parent = element.parentNode;
+    if (!parent) throw new Error('Observed element has no parent node.');
     const attributes = [...element.getAttributeNames()]
       .filter((name, index, names) => names.indexOf(name) === index)
       .filter(globalThis.__ankhorageScraperIsObservedAttribute)
@@ -290,16 +295,15 @@ const installBrowserElement = (): void => {
     return {
       attributes,
       css: globalThis.__ankhorageScraperExtractCss(style),
+      domChildIndex: [...parent.childNodes].indexOf(element),
       id: globalThis.__ankhorageScraperElementPath(element),
       ...(element.parentElement
         ? { parentId: globalThis.__ankhorageScraperElementPath(element.parentElement) }
         : {}),
       rect: { height: rect.height, width: rect.width, x: rect.x, y: rect.y },
       tagName: element.tagName.toLowerCase(),
-      text: [...element.childNodes]
-        .filter((node) => node.nodeType === Node.TEXT_NODE)
-        .map((node) => node.textContent)
-        .join(''),
+      text: textRuns.map((run) => run.text).join(''),
+      textRuns,
       visible:
         style.display !== 'none' &&
         style.visibility !== 'hidden' &&

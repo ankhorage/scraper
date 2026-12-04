@@ -98,9 +98,19 @@ import type {
 
 export type CssObservation = WebsiteComputedCss;
 
+/** One direct browser text node with its exact parent childNodes position and local text offsets. */
+export interface DirectTextRunObservation {
+  readonly domChildIndex: number;
+  readonly end: number;
+  readonly start: number;
+  readonly text: string;
+}
+
 export interface ElementObservation {
   readonly attributes: Readonly<Record<string, string>>;
   readonly css: CssObservation;
+  /** Zero-based index in the parent's complete browser childNodes sequence. */
+  readonly domChildIndex: number;
   readonly id: string;
   readonly parentId?: string;
   readonly rect: {
@@ -111,6 +121,7 @@ export interface ElementObservation {
   };
   readonly tagName: string;
   readonly text: string;
+  readonly textRuns: readonly DirectTextRunObservation[];
   readonly visible: boolean;
 }
 
