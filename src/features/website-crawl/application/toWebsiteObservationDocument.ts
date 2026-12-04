@@ -74,6 +74,7 @@ const collectNodes = (
       dom: {
         attributes: element.attributes,
         childIndex: childIndex(element.id),
+        domChildIndex: element.domChildIndex,
         tagName: element.tagName,
       },
       links: element.attributes.href
@@ -93,9 +94,7 @@ const collectNodes = (
       observations: collectElementObservations(elements, element.id, collectedAt),
       parentSourceRef: element.parentId ?? null,
       sourceRef: element.id,
-      textRuns: element.text
-        ? [{ end: element.text.length, sourceRef: element.id, start: 0, text: element.text }]
-        : [],
+      textRuns: element.textRuns.map((textRun) => ({ ...textRun, sourceRef: element.id })),
     }),
   );
 };

@@ -131,11 +131,13 @@ function element({
   return {
     attributes,
     css: emptyCss,
+    domChildIndex: 0,
     id,
     ...(parentId === undefined ? {} : { parentId }),
     rect: { height: 10, width: 10, x: 0, y: 0 },
     tagName,
     text: '',
+    textRuns: [],
     visible: true,
   };
 }

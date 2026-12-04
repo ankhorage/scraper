@@ -203,11 +203,13 @@ const canonicalCaptureAsync = ({
       {
         attributes: { href: 'https://example.test/kontakt/' },
         css: emptyCss,
+        domChildIndex: 0,
         id: 'html:0/body:1/a:0',
         parentId: 'html:0/body:1',
         rect: { height: 20, width: 100, x: 0, y: 0 },
         tagName: 'a',
         text: 'Kontakt',
+        textRuns: [{ domChildIndex: 0, end: 7, start: 0, text: 'Kontakt' }],
         visible: true,
       },
     ],
