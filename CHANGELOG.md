@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.5
+
+### Patch Changes
+
+- 29ca278: Consume the released canonical recognition corrections from Rules-Design.
+
 ## 0.6.4
 
 ### Patch Changes
