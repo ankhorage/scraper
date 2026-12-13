@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.6
+
+### Patch Changes
+
+- c2bdb83: Avoid repeated responsive browser work for verified redirect aliases.
+
 ## 0.6.5
 
 ### Patch Changes

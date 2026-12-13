@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.5",
+      "value": "v0.6.6",
       "color": "cb3837"
     },
     {
@@ -173,6 +173,34 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerBoundedDocumentAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "assertPuppeteerBoundedDocumentAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts"
+      ],
+      "exports": [
+        "assertPuppeteerPublicUrlAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts"
+      ],
+      "exports": [
+        "blockPuppeteerUnsafeRequestsAsync"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/puppeteer/browserExtractionTypes.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -219,7 +247,9 @@
       "path": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/assertPuppeteerBoundedDocumentAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/browserExtractionTypes.ts",
         "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
@@ -230,6 +260,7 @@
         "src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
         "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
         "src/features/website-crawl/ports/CapturePagePort.ts",
         "src/features/website-crawl/utils/measureCrawlPhaseAsync.ts",
         "src/types/public.ts"
@@ -324,6 +355,16 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/ports/CapturePagePort.ts"
+      ],
+      "exports": [
+        "resolvePuppeteerPageAsync"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/robots/robotsPort.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -348,9 +389,12 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-crawl/application/createCrawlPlan.ts",
-        "src/features/website-crawl/application/toBreakpointDiagnostics.ts",
+        "src/features/website-crawl/application/fingerprintPageObservation.ts",
+        "src/features/website-crawl/application/limitDiagnostic.ts",
+        "src/features/website-crawl/application/recordRedirectDiagnostic.ts",
+        "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
         "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
         "src/features/website-crawl/domain/isSameOrigin.ts",
         "src/features/website-crawl/domain/normalizeUrl.ts",
         "src/features/website-crawl/ports/CapturePagePort.ts",
@@ -368,6 +412,15 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "src/types/public.ts"
       ],
       "exports": []
     },
@@ -397,6 +450,63 @@
       "exports": [
         "CrawlPlan",
         "createCrawlPlan"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/application/fingerprintPageObservation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "fingerprintPageObservation"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/application/limitDiagnostic.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "limitDiagnostic"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/application/recordRedirectDiagnostic.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "recordRedirectDiagnostic"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/domain/isSameOrigin.ts",
+        "src/features/website-crawl/ports/CapturePagePort.ts",
+        "src/features/website-crawl/ports/RobotsPort.ts",
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "prepareCanonicalCaptureAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/application/toBreakpointDiagnostics.ts",
+        "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
+        "src/features/website-crawl/ports/CapturePagePort.ts",
+        "src/features/website-crawl/ports/RobotsPort.ts",
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "resolveResponsiveViewportsAsync"
       ]
     },
     {
@@ -447,6 +557,14 @@
         "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
         "src/index.ts",
         "src/types/public.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
       ],
       "exports": []
     },
@@ -533,7 +651,8 @@
       ],
       "exports": [
         "CapturePageInput",
-        "CapturePagePort"
+        "CapturePagePort",
+        "ResolvePageInput"
       ]
     },
     {
@@ -1406,6 +1525,50 @@
       }
     },
     {
+      "name": "assertPuppeteerBoundedDocumentAsync",
+      "description": "Enforce the configured HTML-byte limit in the rendered browser document.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerBoundedDocumentAsync.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "assertPuppeteerPublicUrlAsync",
+      "description": "Validate a browser URL unless an explicit deterministic local fixture bypass is active.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "blockPuppeteerUnsafeRequestsAsync",
+      "description": "Block browser navigation outside the crawl origin and all unsafe public-network requests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "continuePuppeteerPublicRequestAsync",
+      "description": "Continue an individually validated browser request or abort it before network I/O.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
+        "line": 19,
+        "column": 7
+      }
+    },
+    {
       "name": "captureDynamicElementsAsync",
       "description": "Capture bounded viewport-activation evidence without treating a timeout as a settled value.",
       "see": [],
@@ -1610,7 +1773,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 102,
+        "line": 104,
         "column": 7
       }
     },
@@ -1621,7 +1784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 104,
+        "line": 106,
         "column": 9
       }
     },
@@ -1632,7 +1795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 114,
+        "line": 116,
         "column": 7
       }
     },
@@ -1643,7 +1806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 128,
+        "line": 130,
         "column": 7
       }
     },
@@ -1654,7 +1817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 141,
+        "line": 143,
         "column": 7
       }
     },
@@ -1665,7 +1828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 166,
+        "line": 168,
         "column": 7
       }
     },
@@ -1676,7 +1839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 169,
+        "line": 171,
         "column": 9
       }
     },
@@ -1687,7 +1850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 171,
+        "line": 173,
         "column": 9
       }
     },
@@ -1698,7 +1861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 35,
+        "line": 38,
         "column": 14
       }
     },
@@ -1709,7 +1872,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 69,
+        "line": 81,
+        "column": 7
+      }
+    },
+    {
+      "name": "configurePuppeteerCaptureNavigationAsync",
+      "description": "Install the request boundary that authorizes each browser document navigation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "line": 128,
         "column": 7
       }
     },
@@ -1720,51 +1894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 116,
-        "column": 7
-      }
-    },
-    {
-      "name": "blockUnsafeRequestsAsync",
-      "description": "Reject browser requests and redirects that resolve to non-public network targets.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 128,
-        "column": 7
-      }
-    },
-    {
-      "name": "continuePublicRequestAsync",
-      "description": "Continue an individually DNS-validated browser request or abort it before network I/O.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "line": 136,
-        "column": 7
-      }
-    },
-    {
-      "name": "assertPublicUrlAsync",
-      "description": "Keep private-host bypasses confined to deterministic local Chromium acceptance fixtures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 151,
-        "column": 7
-      }
-    },
-    {
-      "name": "assertBoundedDocumentAsync",
-      "description": "Enforce the configured HTML-byte limit in the rendered browser document.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 157,
         "column": 7
       }
     },
@@ -1775,7 +1905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 165,
+        "line": 149,
         "column": 7
       }
     },
@@ -1786,7 +1916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 186,
+        "line": 170,
         "column": 7
       }
     },
@@ -1797,7 +1927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 224,
+        "line": 208,
         "column": 7
       }
     },
@@ -1808,7 +1938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 253,
+        "line": 237,
         "column": 7
       }
     },
@@ -1819,7 +1949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 273,
+        "line": 257,
         "column": 7
       }
     },
@@ -1830,7 +1960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 22,
+        "line": 30,
         "column": 14
       }
     },
@@ -1841,7 +1971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 48,
+        "line": 56,
         "column": 7
       }
     },
@@ -1852,7 +1982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 60,
+        "line": 68,
         "column": 7
       }
     },
@@ -2050,7 +2180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
-        "line": 23,
+        "line": 31,
         "column": 14
       }
     },
@@ -2061,7 +2191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
-        "line": 55,
+        "line": 63,
         "column": 7
       }
     },
@@ -2072,7 +2202,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
-        "line": 56,
+        "line": 64,
         "column": 9
       }
     },
@@ -2083,7 +2213,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
-        "line": 80,
+        "line": 88,
         "column": 7
       }
     },
@@ -2094,8 +2224,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
-        "line": 91,
+        "line": 99,
         "column": 7
+      }
+    },
+    {
+      "name": "resolvePuppeteerPageAsync",
+      "description": "Resolve one bounded browser navigation before responsive work establishes page identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
+        "line": 18,
+        "column": 14
       }
     },
     {
@@ -2215,7 +2356,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 47,
+        "line": 44,
         "column": 14
       }
     },
@@ -2226,7 +2367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 88,
+        "line": 84,
         "column": 7
       }
     },
@@ -2237,18 +2378,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 115,
+        "line": 118,
         "column": 7
       }
     },
     {
-      "name": "resolveViewportsAsync",
-      "description": "Discover, probe, and select each page's responsive states unless callers supplied an override.",
+      "name": "captureViewportsAsync",
+      "description": "Capture every selected viewport and retain each successfully observed final identity.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 153,
+        "line": 166,
         "column": 7
       }
     },
@@ -2259,7 +2400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 196,
+        "line": 210,
         "column": 7
       }
     },
@@ -2270,7 +2411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 238,
+        "line": 251,
         "column": 7
       }
     },
@@ -2281,18 +2422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 258,
-        "column": 7
-      }
-    },
-    {
-      "name": "fingerprint",
-      "description": "Fingerprint every material browser fact so canonical capture conflicts are never silently merged.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 271,
+        "line": 270,
         "column": 7
       }
     },
@@ -2303,7 +2433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 275,
+        "line": 281,
         "column": 7
       }
     },
@@ -2314,18 +2444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 287,
-        "column": 7
-      }
-    },
-    {
-      "name": "limitDiagnostic",
-      "description": "Identify the next request that was not navigated because the request budget was exhausted.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 313,
+        "line": 293,
         "column": 7
       }
     },
@@ -2396,6 +2515,28 @@
       }
     },
     {
+      "name": "canonical",
+      "description": "Model only server-proven redirects; no path normalization is used as identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "line": 212,
+        "column": 7
+      }
+    },
+    {
+      "name": "observation",
+      "description": "Return the minimum complete browser observation required by crawler orchestration tests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "line": 216,
+        "column": 7
+      }
+    },
+    {
       "name": "testTimingFailureAsync",
       "description": "Verify a failed robots phase still closes the browser boundary and exposes no error content.",
       "see": [],
@@ -2425,6 +2566,138 @@
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/createCrawlPlan.ts",
         "line": 14,
+        "column": 14
+      }
+    },
+    {
+      "name": "fingerprintPageObservation",
+      "description": "Fingerprint every material browser fact so canonical capture conflicts are never silently merged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/fingerprintPageObservation.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "limitDiagnostic",
+      "description": "Identify the next request that was not navigated because the request budget was exhausted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/limitDiagnostic.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "recordRedirectDiagnostic",
+      "description": "Record one proven requested-to-final mapping without inferring URL equivalence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/recordRedirectDiagnostic.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "resolveCanonicalAliasAsync",
+      "description": "Resolve final URL identity and skip only aliases verified at every captured viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 26,
+        "column": 7
+      }
+    },
+    {
+      "name": "prepareCanonicalCaptureAsync",
+      "description": "Record resolution provenance and return a canonical URL only when capture work remains.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 78,
+        "column": 14
+      }
+    },
+    {
+      "name": "recordFallback",
+      "description": "Preserve the regular capture pipeline when optional identity navigation is transiently unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 117,
+        "column": 7
+      }
+    },
+    {
+      "name": "recordRobotsBlocked",
+      "description": "Refuse an alias whose resolved canonical target is disallowed by robots before capture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 133,
+        "column": 7
+      }
+    },
+    {
+      "name": "recordBlocked",
+      "description": "Record a final target outside the permitted crawl origin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 150,
+        "column": 7
+      }
+    },
+    {
+      "name": "recordRedirect",
+      "description": "Record each proven alias mapping once without inferring path equivalence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 167,
+        "column": 7
+      }
+    },
+    {
+      "name": "recordSkippedAlias",
+      "description": "Explain that verified identity avoided every expensive responsive phase.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 186,
+        "column": 7
+      }
+    },
+    {
+      "name": "isIdentityViewport",
+      "description": "Reuse the identity navigation when a full capture needs exactly the same viewport dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "line": 203,
+        "column": 7
+      }
+    },
+    {
+      "name": "resolveResponsiveViewportsAsync",
+      "description": "Discover, probe, and select page-local responsive states unless callers supplied an override.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "line": 29,
         "column": 14
       }
     },
@@ -2644,7 +2917,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 30,
+        "line": 45,
         "column": 14
       }
     },
@@ -2655,7 +2928,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 55,
+        "line": 77,
         "column": 7
       }
     },
@@ -2666,7 +2939,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 73,
+        "line": 95,
         "column": 7
       }
     },
@@ -2677,7 +2950,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 83,
+        "line": 105,
         "column": 7
       }
     },
@@ -2688,7 +2961,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 132,
+        "line": 149,
         "column": 7
       }
     },
@@ -2699,7 +2972,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 157,
+        "line": 174,
         "column": 7
       }
     },
@@ -2710,7 +2983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 169,
+        "line": 186,
         "column": 7
       }
     },
@@ -2721,7 +2994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 175,
+        "line": 192,
         "column": 7
       }
     },
@@ -2732,7 +3005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "line": 205,
+        "line": 222,
         "column": 7
       }
     },
@@ -2854,6 +3127,28 @@
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
         "line": 316,
+        "column": 7
+      }
+    },
+    {
+      "name": "listenAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "line": 49,
+        "column": 7
+      }
+    },
+    {
+      "name": "closeAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "line": 56,
         "column": 7
       }
     },
@@ -3399,7 +3694,27 @@
       },
       {
         "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "toPath": "src/features/website-crawl/application/toBreakpointDiagnostics.ts",
+        "toPath": "src/features/website-crawl/application/fingerprintPageObservation.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "toPath": "src/features/website-crawl/application/limitDiagnostic.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "toPath": "src/features/website-crawl/application/recordRedirectDiagnostic.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "toPath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "toPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
@@ -3408,14 +3723,19 @@
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
-        "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "toPath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
-        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
-      },
-      {
         "fromPath": "src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts",
         "toPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "toPath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
       },
       {
         "fromPath": "src/features/website-crawl/application/crawlWebsiteTiming.test.ts",
@@ -3436,6 +3756,66 @@
         "fromPath": "src/features/website-crawl/application/createCrawlPlan.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/application/createCrawlPlan.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/fingerprintPageObservation.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/fingerprintPageObservation.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/limitDiagnostic.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/limitDiagnostic.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/recordRedirectDiagnostic.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/recordRedirectDiagnostic.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toPath": "src/features/website-crawl/domain/isSameOrigin.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toPath": "src/features/website-crawl/ports/CapturePagePort.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toPath": "src/features/website-crawl/ports/RobotsPort.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "toPath": "src/features/website-crawl/ports/CapturePagePort.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "toPath": "src/features/website-crawl/ports/RobotsPort.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "toPath": "src/features/website-crawl/application/toBreakpointDiagnostics.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
+        "toPath": "src/features/website-crawl/application/verifyResponsiveCoverageAsync.ts",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
       },
       {
         "fromPath": "src/features/website-crawl/application/toBreakpointDiagnostics.ts",
@@ -3486,6 +3866,11 @@
         "fromPath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
         "toPath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
       },
       {
         "fromPath": "src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts",
@@ -3548,6 +3933,16 @@
         "sourcePath": "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/browserExtractionTypes.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/browserExtractionTypes.ts"
@@ -3604,7 +3999,17 @@
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "toPath": "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerBoundedDocumentAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -3658,6 +4063,11 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts"
@@ -3691,6 +4101,11 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
+        "toPath": "src/features/website-crawl/ports/CapturePagePort.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/robots/robotsPort.ts",
@@ -4366,12 +4781,24 @@
       },
       {
         "fromSymbol": "captureEntryAsync",
-        "toSymbol": "resolveViewportsAsync",
-        "callExpression": "resolveViewportsAsync",
+        "toSymbol": "prepareCanonicalCaptureAsync",
+        "callExpression": "prepareCanonicalCaptureAsync",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
         "fromSymbol": "captureEntryAsync",
+        "toSymbol": "resolveResponsiveViewportsAsync",
+        "callExpression": "resolveResponsiveViewportsAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromSymbol": "captureEntryAsync",
+        "toSymbol": "captureViewportsAsync",
+        "callExpression": "captureViewportsAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
+      },
+      {
+        "fromSymbol": "captureViewportsAsync",
         "toSymbol": "measureCrawlPhaseAsync",
         "callExpression": "measureCrawlPhaseAsync",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
@@ -4383,27 +4810,9 @@
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
-        "fromSymbol": "captureEntryAsync",
+        "fromSymbol": "captureViewportsAsync",
         "toSymbol": "retainCanonicalCapture",
         "callExpression": "retainCanonicalCapture",
-        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
-      },
-      {
-        "fromSymbol": "resolveViewportsAsync",
-        "toSymbol": "discoverBreakpointsAsync",
-        "callExpression": "capturePage.discoverBreakpointsAsync",
-        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
-      },
-      {
-        "fromSymbol": "resolveViewportsAsync",
-        "toSymbol": "toBreakpointDiagnostics",
-        "callExpression": "toBreakpointDiagnostics",
-        "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
-      },
-      {
-        "fromSymbol": "resolveViewportsAsync",
-        "toSymbol": "verifyResponsiveCoverageAsync",
-        "callExpression": "verifyResponsiveCoverageAsync",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
@@ -4420,8 +4829,8 @@
       },
       {
         "fromSymbol": "retainCanonicalCapture",
-        "toSymbol": "fingerprint",
-        "callExpression": "fingerprint",
+        "toSymbol": "fingerprintPageObservation",
+        "callExpression": "fingerprintPageObservation",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
@@ -4437,9 +4846,9 @@
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
-        "fromSymbol": "fingerprint",
-        "toSymbol": "createHash",
-        "callExpression": "createHash",
+        "fromSymbol": "recordRedirect",
+        "toSymbol": "recordRedirectDiagnostic",
+        "callExpression": "recordRedirectDiagnostic",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts"
       },
       {
@@ -4497,6 +4906,66 @@
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAutomaticViewports.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "toSymbol": "crawlWebsiteAsync",
+        "callExpression": "crawlWebsiteAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "capturePageAsync",
+        "toSymbol": "observation",
+        "callExpression": "observation",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "capturePageAsync",
+        "toSymbol": "canonical",
+        "callExpression": "canonical",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "resolvePageAsync",
+        "toSymbol": "canonical",
+        "callExpression": "canonical",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "capturePageAsync",
+        "toSymbol": "isNavigationAllowedAsync",
+        "callExpression": "isNavigationAllowedAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "resolvePageAsync",
+        "toSymbol": "isNavigationAllowedAsync",
+        "callExpression": "isNavigationAllowedAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "discoverBreakpointsAsync",
+        "toSymbol": "isNavigationAllowedAsync",
+        "callExpression": "isNavigationAllowedAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
+        "fromSymbol": "probeResponsiveAsync",
+        "toSymbol": "isNavigationAllowedAsync",
+        "callExpression": "isNavigationAllowedAsync",
+        "sourcePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/application/crawlWebsiteTiming.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -4543,6 +5012,96 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteZeroDepth.test.ts"
+      },
+      {
+        "fromSymbol": "fingerprintPageObservation",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/website-crawl/application/fingerprintPageObservation.ts"
+      },
+      {
+        "fromSymbol": "resolveCanonicalAliasAsync",
+        "toSymbol": "resolvePageAsync",
+        "callExpression": "resolvePageAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveCanonicalAliasAsync",
+        "toSymbol": "isSameOrigin",
+        "callExpression": "isSameOrigin",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toSymbol": "isIdentityViewport",
+        "callExpression": "isIdentityViewport",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts",
+        "toSymbol": "resolvePageAsync",
+        "callExpression": "resolvePageAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "resolveCanonicalAliasAsync",
+        "callExpression": "resolveCanonicalAliasAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "recordFallback",
+        "callExpression": "recordFallback",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "recordBlocked",
+        "callExpression": "recordBlocked",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "isAllowedAsync",
+        "callExpression": "robots.isAllowedAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "recordRobotsBlocked",
+        "callExpression": "recordRobotsBlocked",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "recordRedirect",
+        "callExpression": "recordRedirect",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareCanonicalCaptureAsync",
+        "toSymbol": "recordSkippedAlias",
+        "callExpression": "recordSkippedAlias",
+        "sourcePath": "src/features/website-crawl/application/resolveCanonicalAliasAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveResponsiveViewportsAsync",
+        "toSymbol": "discoverBreakpointsAsync",
+        "callExpression": "capturePage.discoverBreakpointsAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveResponsiveViewportsAsync",
+        "toSymbol": "toBreakpointDiagnostics",
+        "callExpression": "toBreakpointDiagnostics",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveResponsiveViewportsAsync",
+        "toSymbol": "verifyResponsiveCoverageAsync",
+        "callExpression": "verifyResponsiveCoverageAsync",
+        "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
@@ -4929,6 +5488,72 @@
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "beforeAll",
+        "callExpression": "beforeAll",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "createServer",
+        "callExpression": "createServer",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "listenAsync",
+        "callExpression": "listenAsync",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "closeAsync",
+        "callExpression": "closeAsync",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "createWebsiteCrawler",
+        "callExpression": "createWebsiteCrawler",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "crawlWebsiteAsync",
+        "callExpression": "crawler.crawlWebsiteAsync",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "reject",
+        "callExpression": "reject",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.redirectSecurity.acceptance.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/composition/createWebsiteCrawler.timing.acceptance.test.ts",
         "toSymbol": "beforeAll",
         "callExpression": "beforeAll",
@@ -5203,6 +5828,30 @@
         "toSymbol": "isPrivateAddress",
         "callExpression": "isPrivateAddress",
         "sourcePath": "src/features/website-crawl/adapters/network/assertPublicUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPuppeteerPublicUrlAsync",
+        "toSymbol": "assertPublicNetworkUrlAsync",
+        "callExpression": "assertPublicNetworkUrlAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/assertPuppeteerPublicUrlAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
+        "toSymbol": "continuePuppeteerPublicRequestAsync",
+        "callExpression": "continuePuppeteerPublicRequestAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts"
+      },
+      {
+        "fromSymbol": "continuePuppeteerPublicRequestAsync",
+        "toSymbol": "isNavigationAllowedAsync",
+        "callExpression": "isNavigationAllowedAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts"
+      },
+      {
+        "fromSymbol": "continuePuppeteerPublicRequestAsync",
+        "toSymbol": "assertPuppeteerPublicUrlAsync",
+        "callExpression": "assertPuppeteerPublicUrlAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts"
       },
       {
         "fromSymbol": "captureDynamicElementsAsync",
@@ -5517,6 +6166,24 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
+        "fromSymbol": "resolvePageAsync",
+        "toSymbol": "resolvePuppeteerPageAsync",
+        "callExpression": "resolvePuppeteerPageAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "assertPublicUrlAsync",
+        "toSymbol": "assertPuppeteerPublicUrlAsync",
+        "callExpression": "assertPuppeteerPublicUrlAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "blockUnsafeRequestsAsync",
+        "toSymbol": "blockPuppeteerUnsafeRequestsAsync",
+        "callExpression": "blockPuppeteerUnsafeRequestsAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
         "fromSymbol": "discoverBreakpointsAsync",
         "toSymbol": "discoverBreakpointsAsync",
         "callExpression": "discoverBreakpointsAsync",
@@ -5530,8 +6197,8 @@
       },
       {
         "fromSymbol": "capturePageAsync",
-        "toSymbol": "assertPublicUrlAsync",
-        "callExpression": "assertPublicUrlAsync",
+        "toSymbol": "assertPuppeteerPublicUrlAsync",
+        "callExpression": "assertPuppeteerPublicUrlAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -5542,8 +6209,8 @@
       },
       {
         "fromSymbol": "capturePageAsync",
-        "toSymbol": "blockUnsafeRequestsAsync",
-        "callExpression": "blockUnsafeRequestsAsync",
+        "toSymbol": "configurePuppeteerCaptureNavigationAsync",
+        "callExpression": "configurePuppeteerCaptureNavigationAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -5554,8 +6221,8 @@
       },
       {
         "fromSymbol": "capturePageAsync",
-        "toSymbol": "assertBoundedDocumentAsync",
-        "callExpression": "assertBoundedDocumentAsync",
+        "toSymbol": "assertPuppeteerBoundedDocumentAsync",
+        "callExpression": "assertPuppeteerBoundedDocumentAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -5565,21 +6232,9 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "toSymbol": "continuePublicRequestAsync",
-        "callExpression": "continuePublicRequestAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
-      },
-      {
-        "fromSymbol": "continuePublicRequestAsync",
-        "toSymbol": "assertPublicUrlAsync",
-        "callExpression": "assertPublicUrlAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
-      },
-      {
-        "fromSymbol": "assertPublicUrlAsync",
-        "toSymbol": "assertPublicNetworkUrlAsync",
-        "callExpression": "assertPublicNetworkUrlAsync",
+        "fromSymbol": "configurePuppeteerCaptureNavigationAsync",
+        "toSymbol": "blockPuppeteerUnsafeRequestsAsync",
+        "callExpression": "blockPuppeteerUnsafeRequestsAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -5773,6 +6428,24 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/probeResponsiveAsync.ts"
+      },
+      {
+        "fromSymbol": "resolvePuppeteerPageAsync",
+        "toSymbol": "assertPublicUrlAsync",
+        "callExpression": "assertPublicUrlAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
+      },
+      {
+        "fromSymbol": "resolvePuppeteerPageAsync",
+        "toSymbol": "blockUnsafeRequestsAsync",
+        "callExpression": "blockUnsafeRequestsAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
+      },
+      {
+        "fromSymbol": "resolvePuppeteerPageAsync",
+        "toSymbol": "assertBoundedDocumentAsync",
+        "callExpression": "assertBoundedDocumentAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
       },
       {
         "fromSymbol": "isAllowedAsync",
