@@ -9,6 +9,7 @@ import type {
 
 export interface CapturePageInput {
   readonly dynamicCapture?: DynamicCaptureOptions;
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
   readonly origin: string;
   readonly timeoutMs: number;
@@ -18,6 +19,7 @@ export interface CapturePageInput {
 }
 
 export interface ResolvePageInput {
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
   readonly origin: string;
   readonly timeoutMs: number;
@@ -30,6 +32,7 @@ export interface CapturePagePort {
   /** Resolve a browser navigation without collecting CSSOM, probe, or full-page evidence. */
   readonly resolvePageAsync?: (input: ResolvePageInput) => Promise<{ readonly url: string }>;
   readonly discoverBreakpointsAsync?: (input: {
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
     readonly maxBytes: number;
     readonly origin: string;
     readonly timeoutMs: number;
@@ -37,6 +40,7 @@ export interface CapturePagePort {
   }) => Promise<readonly BreakpointEvidence[]>;
   readonly probeResponsiveAsync?: (input: {
     readonly conditions: readonly string[];
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
     readonly maxBytes: number;
     readonly origin: string;
     readonly timeoutMs: number;

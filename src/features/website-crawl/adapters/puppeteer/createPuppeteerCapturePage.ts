@@ -49,8 +49,8 @@ export const createPuppeteerCapturePage = async (
       resolvePuppeteerPageAsync({
         assertBoundedDocumentAsync: assertPuppeteerBoundedDocumentAsync,
         assertPublicUrlAsync: (url) => assertPuppeteerPublicUrlAsync(url, options),
-        blockUnsafeRequestsAsync: (page, origin) =>
-          blockPuppeteerUnsafeRequestsAsync(page, options, origin),
+        blockUnsafeRequestsAsync: (page, origin, isNavigationAllowedAsync) =>
+          blockPuppeteerUnsafeRequestsAsync(page, options, origin, isNavigationAllowedAsync),
         browser,
         input,
       }),
@@ -88,7 +88,7 @@ const capturePageAsync = async (
   try {
     await page.setViewport({ height: input.viewport.height, width: input.viewport.width });
     await installBrowserExtractionAsync(page);
-    await blockPuppeteerUnsafeRequestsAsync(page, options, input.origin);
+    await configurePuppeteerCaptureNavigationAsync(page, input, options);
     const response = await measureCrawlPhaseAsync(
       input.timing,
       'navigation',
@@ -124,6 +124,14 @@ const capturePageAsync = async (
     await page.close();
   }
 };
+/*** Install the request boundary that authorizes each browser document navigation. */
+const configurePuppeteerCaptureNavigationAsync = async (
+  page: Page,
+  input: CapturePageInput,
+  options: PuppeteerOptions,
+): Promise<void> =>
+  blockPuppeteerUnsafeRequestsAsync(page, options, input.origin, input.isNavigationAllowedAsync);
+
 /*** Install the browser-only helper functions before every navigation or redirect can replace them. */
 const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserPath);

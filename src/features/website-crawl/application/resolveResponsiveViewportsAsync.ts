@@ -5,6 +5,7 @@ import type {
   CrawlOptions,
 } from '../../../types/public.js';
 import type { CapturePagePort } from '../ports/CapturePagePort.js';
+import type { RobotsPort } from '../ports/RobotsPort.js';
 import { toBreakpointDiagnostics } from './toBreakpointDiagnostics.js';
 import { verifyResponsiveCoverageAsync } from './verifyResponsiveCoverageAsync.js';
 
@@ -16,6 +17,7 @@ interface ResolveResponsiveViewportsInput {
     readonly timeoutMs: number;
     readonly viewports?: CrawlOptions['viewports'];
   };
+  readonly robots: RobotsPort;
   readonly state: {
     readonly breakpointCoverage: BreakpointCoverage[];
     readonly breakpointEvidence: BreakpointEvidence[];
@@ -28,6 +30,7 @@ export const resolveResponsiveViewportsAsync = async ({
   capturePage,
   entry,
   plan,
+  robots,
   state,
 }: ResolveResponsiveViewportsInput): Promise<
   readonly NonNullable<CrawlOptions['viewports']>[number][]
@@ -37,6 +40,7 @@ export const resolveResponsiveViewportsAsync = async ({
   try {
     const evidence = await capturePage.discoverBreakpointsAsync({
       maxBytes: plan.maxBytes,
+      isNavigationAllowedAsync: robots.isAllowedAsync,
       origin: new URL(entry.sourceUrl).origin,
       timeoutMs: plan.timeoutMs,
       url: entry.url,
@@ -46,6 +50,7 @@ export const resolveResponsiveViewportsAsync = async ({
     const responsiveCoverage = await verifyResponsiveCoverageAsync({
       capturePage,
       evidence,
+      isNavigationAllowedAsync: robots.isAllowedAsync,
       maxBytes: plan.maxBytes,
       origin: new URL(entry.sourceUrl).origin,
       sourceUrl: entry.sourceUrl,

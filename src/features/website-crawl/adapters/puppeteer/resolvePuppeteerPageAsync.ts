@@ -5,7 +5,11 @@ import type { ResolvePageInput } from '../../ports/CapturePagePort.js';
 interface ResolvePuppeteerPageInput {
   readonly assertBoundedDocumentAsync: (page: Page, maxBytes: number) => Promise<void>;
   readonly assertPublicUrlAsync: (url: string) => Promise<void>;
-  readonly blockUnsafeRequestsAsync: (page: Page, origin: string) => Promise<void>;
+  readonly blockUnsafeRequestsAsync: (
+    page: Page,
+    origin: string,
+    isNavigationAllowedAsync: (url: string) => Promise<boolean>,
+  ) => Promise<void>;
   readonly browser: Browser;
   readonly input: ResolvePageInput;
 }
@@ -22,7 +26,7 @@ export const resolvePuppeteerPageAsync = async ({
   const page = await browser.newPage();
   try {
     await page.setViewport({ height: input.viewport.height, width: input.viewport.width });
-    await blockUnsafeRequestsAsync(page, input.origin);
+    await blockUnsafeRequestsAsync(page, input.origin, input.isNavigationAllowedAsync);
     await page.goto(input.url, { timeout: input.timeoutMs, waitUntil: 'networkidle2' });
     await assertPublicUrlAsync(page.url());
     await assertBoundedDocumentAsync(page, input.maxBytes);

@@ -27,13 +27,17 @@ const resolveCanonicalAliasAsync = async ({
   canonicalViewportPlans,
   capturePage,
   entry,
+  isNavigationAllowedAsync,
   maxBytes,
   timeoutMs,
-}: ResolveCanonicalAliasInput): Promise<CanonicalAliasResolution> => {
+}: ResolveCanonicalAliasInput & {
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
+}): Promise<CanonicalAliasResolution> => {
   const { resolvePageAsync } = capturePage;
   if (!resolvePageAsync) return { finalUrl: entry.url, kind: 'capture' };
   try {
     const identity = await resolvePageAsync({
+      isNavigationAllowedAsync,
       maxBytes,
       origin: new URL(entry.sourceUrl).origin,
       timeoutMs,
@@ -50,6 +54,7 @@ const resolveCanonicalAliasAsync = async ({
         isIdentityViewport(viewport)
           ? Promise.resolve(identity)
           : resolvePageAsync({
+              isNavigationAllowedAsync,
               maxBytes,
               origin: new URL(entry.sourceUrl).origin,
               timeoutMs,
@@ -88,6 +93,7 @@ export const prepareCanonicalCaptureAsync = async ({
     canonicalViewportPlans,
     capturePage,
     entry,
+    isNavigationAllowedAsync: robots.isAllowedAsync,
     maxBytes,
     timeoutMs,
   });

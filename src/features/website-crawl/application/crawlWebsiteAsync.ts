@@ -4,6 +4,7 @@ import type {
   CrawlDiagnostic,
   CrawlOptions,
   CrawlResult,
+  CrawlViewport,
   PageObservation,
 } from '../../../types/public.js';
 import { recognizeWebsiteDocumentAsync } from '../../website-recognition/application/recognizeWebsiteDocumentAsync.js';
@@ -20,21 +21,12 @@ import { prepareCanonicalCaptureAsync } from './resolveCanonicalAliasAsync.js';
 import { resolveResponsiveViewportsAsync } from './resolveResponsiveViewportsAsync.js';
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
 
-interface CrawlDependencies {
-  readonly capturePage: CapturePagePort;
-  readonly robots: RobotsPort;
-}
-
 interface CrawlState {
   readonly breakpointCoverage: BreakpointCoverage[];
   readonly breakpointEvidence: BreakpointEvidence[];
   readonly diagnostics: CrawlDiagnostic[];
   readonly captureFingerprints: Map<string, string>;
-  readonly canonicalUrls: Set<string>;
-  readonly canonicalViewportPlans: Map<
-    string,
-    readonly NonNullable<CrawlOptions['viewports']>[number][]
-  >;
+  readonly canonicalViewportPlans: Map<string, readonly CrawlViewport[]>;
   readonly pages: PageObservation[];
   readonly queue: CrawlEntry[];
   readonly requestedUrls: Set<string>;
@@ -51,7 +43,7 @@ interface CrawlEntry {
 /*** Crawl a bounded same-origin website and return raw browser observations without assessing them. */
 export const crawlWebsiteAsync = async (
   options: CrawlOptions,
-  dependencies: CrawlDependencies,
+  dependencies: { readonly capturePage: CapturePagePort; readonly robots: RobotsPort },
 ): Promise<CrawlResult> => {
   const startedAt = performance.now();
   try {
@@ -93,7 +85,7 @@ const crawlNextEntryAsync = async (
   state: CrawlState,
   plan: CrawlPlan,
   sourceUrl: string,
-  dependencies: CrawlDependencies,
+  dependencies: { readonly capturePage: CapturePagePort; readonly robots: RobotsPort },
 ): Promise<void> => {
   const entry = state.queue.shift();
   if (!entry || state.visited.has(entry.url)) return;
@@ -142,13 +134,20 @@ const captureEntryAsync = async (
     timeoutMs: plan.timeoutMs,
   });
   if (!finalUrl) return;
-  const viewports = await resolveResponsiveViewportsAsync({ capturePage, entry, plan, state });
+  const viewports = await resolveResponsiveViewportsAsync({
+    capturePage,
+    entry,
+    plan,
+    robots,
+    state,
+  });
   const capturedFinalUrls = await captureViewportsAsync(
     state,
     plan,
     sourceUrl,
     entry,
     capturePage,
+    robots,
     viewports,
   );
   if (
@@ -170,6 +169,7 @@ const captureViewportsAsync = async (
   sourceUrl: string,
   entry: CrawlEntry,
   capturePage: CapturePagePort,
+  robots: RobotsPort,
   viewports: readonly NonNullable<CrawlOptions['viewports']>[number][],
 ): Promise<Set<string>> => {
   const capturedFinalUrls = new Set<string>();
@@ -185,6 +185,7 @@ const captureViewportsAsync = async (
             origin: new URL(sourceUrl).origin,
             timeoutMs: plan.timeoutMs,
             ...(plan.timing ? { timing: plan.timing } : {}),
+            isNavigationAllowedAsync: robots.isAllowedAsync,
             url: entry.url,
             viewport,
           }),
@@ -235,7 +236,6 @@ const retainCanonicalCapture = (
     return;
   }
   state.captureFingerprints.set(captureKey, captureFingerprint);
-  state.canonicalUrls.add(page.url);
   state.pages.push(page);
   enqueueLinks(
     state.queue,
@@ -283,7 +283,6 @@ const createCrawlState = (sourceUrl: string): CrawlState => ({
   breakpointEvidence: [],
   diagnostics: [],
   captureFingerprints: new Map<string, string>(),
-  canonicalUrls: new Set<string>(),
   canonicalViewportPlans: new Map(),
   pages: [],
   queue: [{ depth: 0, sourceUrl, url: sourceUrl }],

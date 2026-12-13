@@ -126,6 +126,84 @@ test('does not capture a redirect target disallowed by robots', async () => {
   ).toBe(true);
 });
 
+test('does not let an identity-navigation fallback bypass robots on the redirected target', async () => {
+  const navigations: string[] = [];
+  const captured: string[] = [];
+  const result = await crawlWebsiteAsync(
+    { maxDepth: 0, maxPages: 1, url: 'https://example.test/alias', viewports: [desktop] },
+    {
+      capturePage: {
+        capturePageAsync: async ({ isNavigationAllowedAsync, url }) => {
+          captured.push(url);
+          if (!(await isNavigationAllowedAsync('https://example.test/private')))
+            throw new Error('robots.txt disallowed this URL');
+          return observation(url, desktop, []);
+        },
+        closeAsync: () => Promise.resolve(),
+        resolvePageAsync: async ({ isNavigationAllowedAsync }) => {
+          if (!(await isNavigationAllowedAsync('https://example.test/private')))
+            throw new Error('robots.txt disallowed this URL');
+          return { url: 'https://example.test/private' };
+        },
+      },
+      robots: {
+        isAllowedAsync: (url) => {
+          navigations.push(url);
+          return Promise.resolve(url !== 'https://example.test/private');
+        },
+      },
+    },
+  );
+
+  expect(captured).toEqual(['https://example.test/alias']);
+  expect(navigations.filter((url) => url === 'https://example.test/private')).toHaveLength(2);
+  expect(result.document.pages).toEqual([]);
+});
+
+test('passes robots authorization through breakpoint discovery, responsive probes, and captures', async () => {
+  const navigations: string[] = [];
+  await crawlWebsiteAsync(
+    { maxDepth: 0, maxPages: 1, url: 'https://example.test/' },
+    {
+      capturePage: {
+        capturePageAsync: async ({ isNavigationAllowedAsync, url, viewport }) => {
+          await isNavigationAllowedAsync('https://example.test/capture-target');
+          return observation(url, viewport, []);
+        },
+        closeAsync: () => Promise.resolve(),
+        discoverBreakpointsAsync: async ({ isNavigationAllowedAsync }) => {
+          await isNavigationAllowedAsync('https://example.test/discovery-target');
+          return [];
+        },
+        probeResponsiveAsync: async ({ isNavigationAllowedAsync, widths }) => {
+          await isNavigationAllowedAsync('https://example.test/probe-target');
+          return widths.map((width) => ({
+            conditionMatches: [],
+            hasHorizontalOverflow: false,
+            layout: [],
+            navigation: [],
+            width,
+          }));
+        },
+        resolvePageAsync: async ({ isNavigationAllowedAsync, url }) => {
+          await isNavigationAllowedAsync(url);
+          return { url };
+        },
+      },
+      robots: {
+        isAllowedAsync: (url) => {
+          navigations.push(url);
+          return Promise.resolve(true);
+        },
+      },
+    },
+  );
+
+  expect(navigations).toContain('https://example.test/discovery-target');
+  expect(navigations).toContain('https://example.test/probe-target');
+  expect(navigations).toContain('https://example.test/capture-target');
+});
+
 const desktop: CrawlViewport = { height: 900, id: 'desktop', width: 1440 };
 const aliases = ['https://example.test/about', 'https://example.test/about/'];
 const slashResources = ['https://example.test/test', 'https://example.test/test/'];

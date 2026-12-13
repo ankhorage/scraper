@@ -88,6 +88,7 @@ const captureFixtureAsync = async (
   try {
     return await capture.capturePageAsync({
       ...(dynamicCapture ? { dynamicCapture } : {}),
+      isNavigationAllowedAsync: () => Promise.resolve(true),
       maxBytes: 100_000,
       origin,
       timeoutMs,
@@ -207,6 +208,7 @@ test('retains exact computed Grid tracks in raw responsive probes', async () => 
   try {
     const probes = await capture.probeResponsiveAsync?.({
       conditions: [],
+      isNavigationAllowedAsync: () => Promise.resolve(true),
       maxBytes: 100_000,
       origin,
       timeoutMs: 10_000,
