@@ -12,7 +12,9 @@ import type { CapturePagePort } from '../ports/CapturePagePort.js';
 interface VerifyResponsiveCoverageInput {
   readonly capturePage: CapturePagePort;
   readonly evidence: readonly BreakpointEvidence[];
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
+  readonly origin: string;
   readonly sourceUrl: string;
   readonly timeoutMs: number;
   readonly url: string;
@@ -23,6 +25,19 @@ interface ResponsiveCoverageResult {
   readonly diagnostics: readonly CrawlDiagnostic[];
 }
 
+interface VerifiedCoverageInput {
+  readonly capturePage: CapturePagePort;
+  readonly evidence: readonly BreakpointEvidence[];
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
+  readonly maxBytes: number;
+  readonly origin: string;
+  readonly omitted: readonly BreakpointOmission[];
+  readonly probePlan: ReturnType<typeof createResponsiveProbePlan>;
+  readonly selected: readonly number[];
+  readonly timeoutMs: number;
+  readonly url: string;
+}
+
 const maximumAutomaticCaptures = 8;
 const maximumAutomaticProbes = 16;
 
@@ -30,21 +45,28 @@ const maximumAutomaticProbes = 16;
 export const verifyResponsiveCoverageAsync = async ({
   capturePage,
   evidence,
+  isNavigationAllowedAsync,
   maxBytes,
+  origin,
   sourceUrl,
   timeoutMs,
   url,
 }: VerifyResponsiveCoverageInput): Promise<ResponsiveCoverageResult> => {
   const probePlan = createResponsiveProbePlan(evidence);
   const bounded = boundProbeCandidates(probePlan.candidates.map((candidate) => candidate.width));
+  const navigation = {
+    capturePage,
+    evidence,
+    isNavigationAllowedAsync,
+    maxBytes,
+    origin,
+    timeoutMs,
+    url,
+  };
   const coverage = capturePage.probeResponsiveAsync
     ? await verifiedCoverageAsync({
-        capturePage,
-        evidence,
-        maxBytes,
+        ...navigation,
         probePlan,
-        timeoutMs,
-        url,
         ...bounded,
       })
     : unverifiedCoverage(url, evidence, bounded.selected, bounded.omitted, probePlan.uncertainty);
@@ -83,28 +105,23 @@ const evenlyDistributedCandidates = (
 const verifiedCoverageAsync = async ({
   capturePage,
   evidence,
+  isNavigationAllowedAsync,
   maxBytes,
+  origin,
   omitted,
   probePlan,
   selected,
   timeoutMs,
   url,
-}: {
-  readonly capturePage: CapturePagePort;
-  readonly evidence: readonly BreakpointEvidence[];
-  readonly maxBytes: number;
-  readonly omitted: readonly BreakpointOmission[];
-  readonly probePlan: ReturnType<typeof createResponsiveProbePlan>;
-  readonly selected: readonly number[];
-  readonly timeoutMs: number;
-  readonly url: string;
-}): Promise<BreakpointCoverage> => {
+}: VerifiedCoverageInput): Promise<BreakpointCoverage> => {
   const conditions = evidence
     .filter((item) => item.kind === 'viewport')
     .map((item) => item.condition);
   const probes = await capturePage.probeResponsiveAsync?.({
     conditions,
+    isNavigationAllowedAsync,
     maxBytes,
+    origin,
     timeoutMs,
     url,
     widths: selected,
