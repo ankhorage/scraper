@@ -1,17 +1,15 @@
-import puppeteer, { type Browser, type HTTPRequest, type Page } from 'puppeteer';
+import puppeteer, { type Browser, type Page } from 'puppeteer';
 
 import type {
   CssObservation,
   ElementObservation,
   PageObservation,
 } from '../../../../types/public.js';
-import type {
-  CapturePageInput,
-  CapturePagePort,
-  ResolvePageInput,
-} from '../../ports/CapturePagePort.js';
+import type { CapturePageInput, CapturePagePort } from '../../ports/CapturePagePort.js';
 import { measureCrawlPhaseAsync } from '../../utils/measureCrawlPhaseAsync.js';
-import { assertPublicUrlAsync as assertPublicNetworkUrlAsync } from '../network/assertPublicUrlAsync.js';
+import { assertPuppeteerBoundedDocumentAsync } from './assertPuppeteerBoundedDocumentAsync.js';
+import { assertPuppeteerPublicUrlAsync } from './assertPuppeteerPublicUrlAsync.js';
+import { blockPuppeteerUnsafeRequestsAsync } from './blockPuppeteerUnsafeRequestsAsync.js';
 import type { LayoutCss, VisualCss } from './browserExtractionTypes.js';
 import { captureDynamicElementsAsync } from './captureDynamicElementsAsync.js';
 import { discoverBreakpointsAsync } from './discoverBreakpointsAsync.js';
@@ -22,6 +20,7 @@ import { installBrowserObservedAttribute } from './installBrowserObservedAttribu
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
 import { installBrowserTextRuns } from './installBrowserTextRuns.js';
 import { probeResponsiveAsync } from './probeResponsiveAsync.js';
+import { resolvePuppeteerPageAsync } from './resolvePuppeteerPageAsync.js';
 interface PuppeteerOptions {
   readonly allowPrivateHostsForTests?: boolean;
   readonly launchArguments?: readonly string[];
@@ -46,21 +45,29 @@ export const createPuppeteerCapturePage = async (
 
   return {
     capturePageAsync: async (input) => capturePageAsync(browser, input, options),
-    resolvePageAsync: async (input) => resolvePageAsync(browser, input, options),
+    resolvePageAsync: async (input) =>
+      resolvePuppeteerPageAsync({
+        assertBoundedDocumentAsync: assertPuppeteerBoundedDocumentAsync,
+        assertPublicUrlAsync: (url) => assertPuppeteerPublicUrlAsync(url, options),
+        blockUnsafeRequestsAsync: (page, origin) =>
+          blockPuppeteerUnsafeRequestsAsync(page, options, origin),
+        browser,
+        input,
+      }),
     discoverBreakpointsAsync: async (input) =>
       discoverBreakpointsAsync({
-        assertBoundedDocumentAsync,
-        assertPublicUrlAsync,
-        blockUnsafeRequestsAsync,
+        assertBoundedDocumentAsync: assertPuppeteerBoundedDocumentAsync,
+        assertPublicUrlAsync: assertPuppeteerPublicUrlAsync,
+        blockUnsafeRequestsAsync: blockPuppeteerUnsafeRequestsAsync,
         browser,
         input,
         options,
       }),
     probeResponsiveAsync: async ({ conditions, widths, ...input }) =>
       probeResponsiveAsync({
-        assertBoundedDocumentAsync,
-        assertPublicUrlAsync,
-        blockUnsafeRequestsAsync,
+        assertBoundedDocumentAsync: assertPuppeteerBoundedDocumentAsync,
+        assertPublicUrlAsync: assertPuppeteerPublicUrlAsync,
+        blockUnsafeRequestsAsync: blockPuppeteerUnsafeRequestsAsync,
         browser,
         conditions,
         input,
@@ -76,12 +83,12 @@ const capturePageAsync = async (
   input: CapturePageInput,
   options: PuppeteerOptions,
 ): Promise<PageObservation> => {
-  await assertPublicUrlAsync(input.url, options);
+  await assertPuppeteerPublicUrlAsync(input.url, options);
   const page = await browser.newPage();
   try {
     await page.setViewport({ height: input.viewport.height, width: input.viewport.width });
     await installBrowserExtractionAsync(page);
-    await blockUnsafeRequestsAsync(page, options, input.origin);
+    await blockPuppeteerUnsafeRequestsAsync(page, options, input.origin);
     const response = await measureCrawlPhaseAsync(
       input.timing,
       'navigation',
@@ -92,8 +99,8 @@ const capturePageAsync = async (
         }),
       input.viewport.id,
     );
-    await assertPublicUrlAsync(page.url(), options);
-    await assertBoundedDocumentAsync(page, input.maxBytes);
+    await assertPuppeteerPublicUrlAsync(page.url(), options);
+    await assertPuppeteerBoundedDocumentAsync(page, input.maxBytes);
     const elements = await measureCrawlPhaseAsync(
       input.timing,
       'dom-extraction',
@@ -117,25 +124,6 @@ const capturePageAsync = async (
     await page.close();
   }
 };
-/*** Resolve one bounded browser navigation before responsive work establishes page identity. */
-const resolvePageAsync = async (
-  browser: Browser,
-  input: ResolvePageInput,
-  options: PuppeteerOptions,
-): Promise<{ readonly url: string }> => {
-  await assertPublicUrlAsync(input.url, options);
-  const page = await browser.newPage();
-  try {
-    await page.setViewport({ height: input.viewport.height, width: input.viewport.width });
-    await blockUnsafeRequestsAsync(page, options, input.origin);
-    await page.goto(input.url, { timeout: input.timeoutMs, waitUntil: 'networkidle2' });
-    await assertPublicUrlAsync(page.url(), options);
-    await assertBoundedDocumentAsync(page, input.maxBytes);
-    return { url: page.url() };
-  } finally {
-    await page.close();
-  }
-};
 /*** Install the browser-only helper functions before every navigation or redirect can replace them. */
 const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserPath);
@@ -147,49 +135,6 @@ const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserObservedAttribute);
   await page.evaluateOnNewDocument(installBrowserRelevantState);
   await page.evaluateOnNewDocument(installBrowserElement);
-};
-/*** Reject browser requests and redirects that resolve to non-public network targets. */
-const blockUnsafeRequestsAsync = async (
-  page: Page,
-  options: PuppeteerOptions,
-  origin: string,
-): Promise<void> => {
-  await page.setRequestInterception(true);
-  page.on('request', (request) => {
-    void continuePublicRequestAsync(request, options, origin);
-  });
-};
-
-/*** Continue an individually DNS-validated browser request or abort it before network I/O. */
-const continuePublicRequestAsync = async (
-  request: HTTPRequest,
-  options: PuppeteerOptions,
-  origin: string,
-): Promise<void> => {
-  try {
-    const url = request.url();
-    if (url.startsWith('data:') || url.startsWith('blob:')) return request.continue();
-    if (request.isNavigationRequest() && new URL(url).origin !== origin)
-      throw new Error('Navigation left the permitted crawl origin');
-    await assertPublicUrlAsync(url, options);
-    return request.continue();
-  } catch {
-    return request.abort('blockedbyclient');
-  }
-};
-
-/*** Keep private-host bypasses confined to deterministic local Chromium acceptance fixtures. */
-const assertPublicUrlAsync = async (input: string, options: PuppeteerOptions): Promise<void> => {
-  if (options.allowPrivateHostsForTests) return;
-  await assertPublicNetworkUrlAsync(input);
-};
-
-/*** Enforce the configured HTML-byte limit in the rendered browser document. */
-const assertBoundedDocumentAsync = async (page: Page, maxBytes: number): Promise<void> => {
-  const bytes = await page.evaluate(
-    () => new TextEncoder().encode(document.documentElement.outerHTML).byteLength,
-  );
-  if (bytes > maxBytes) throw new Error('Page exceeds configured byte limit');
 };
 
 /*** Install stable DOM-path extraction in the browser context. */

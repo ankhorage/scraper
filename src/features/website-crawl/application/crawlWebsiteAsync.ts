@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto';
-
 import type {
   BreakpointCoverage,
   BreakpointEvidence,
@@ -15,11 +13,12 @@ import type { CapturePagePort } from '../ports/CapturePagePort.js';
 import type { RobotsPort } from '../ports/RobotsPort.js';
 import { measureCrawlPhaseAsync } from '../utils/measureCrawlPhaseAsync.js';
 import { type CrawlPlan, createCrawlPlan } from './createCrawlPlan.js';
+import { fingerprintPageObservation } from './fingerprintPageObservation.js';
+import { limitDiagnostic } from './limitDiagnostic.js';
+import { recordRedirectDiagnostic } from './recordRedirectDiagnostic.js';
 import { prepareCanonicalCaptureAsync } from './resolveCanonicalAliasAsync.js';
 import { resolveResponsiveViewportsAsync } from './resolveResponsiveViewportsAsync.js';
-import { toBreakpointDiagnostics } from './toBreakpointDiagnostics.js';
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
-import { verifyResponsiveCoverageAsync } from './verifyResponsiveCoverageAsync.js';
 
 interface CrawlDependencies {
   readonly capturePage: CapturePagePort;
@@ -89,7 +88,6 @@ export const crawlWebsiteAsync = async (
     );
   }
 };
-
 /*** Crawl the next requested URL and retain only its unique final canonical captures. */
 const crawlNextEntryAsync = async (
   state: CrawlState,
@@ -114,7 +112,14 @@ const crawlNextEntryAsync = async (
     return;
   }
   state.requestedUrls.add(entry.url);
-  await captureEntryAsync(state, plan, sourceUrl, entry, dependencies.capturePage);
+  await captureEntryAsync(
+    state,
+    plan,
+    sourceUrl,
+    entry,
+    dependencies.capturePage,
+    dependencies.robots,
+  );
 };
 
 /*** Capture one requested URL at every viewport while enforcing canonical capture uniqueness. */
@@ -124,6 +129,7 @@ const captureEntryAsync = async (
   sourceUrl: string,
   entry: CrawlEntry,
   capturePage: CapturePagePort,
+  robots: RobotsPort,
 ): Promise<void> => {
   const finalUrl = await prepareCanonicalCaptureAsync({
     canonicalViewportPlans: state.canonicalViewportPlans,
@@ -131,12 +137,41 @@ const captureEntryAsync = async (
     diagnostics: state.diagnostics,
     entry,
     maxBytes: plan.maxBytes,
-    robots: dependencies.robots,
+    robots,
     redirects: state.redirects,
     timeoutMs: plan.timeoutMs,
   });
   if (!finalUrl) return;
   const viewports = await resolveResponsiveViewportsAsync({ capturePage, entry, plan, state });
+  const capturedFinalUrls = await captureViewportsAsync(
+    state,
+    plan,
+    sourceUrl,
+    entry,
+    capturePage,
+    viewports,
+  );
+  if (
+    viewports.length > 0 &&
+    capturedFinalUrls.size === 1 &&
+    capturedFinalUrls.has(finalUrl) &&
+    viewports.every((viewport) =>
+      state.captureFingerprints.has(`${finalUrl}\u0000${viewport.id}\u0000default`),
+    )
+  ) {
+    state.canonicalViewportPlans.set(finalUrl, viewports);
+  }
+};
+
+/*** Capture every selected viewport and retain each successfully observed final identity. */
+const captureViewportsAsync = async (
+  state: CrawlState,
+  plan: CrawlPlan,
+  sourceUrl: string,
+  entry: CrawlEntry,
+  capturePage: CapturePagePort,
+  viewports: readonly NonNullable<CrawlOptions['viewports']>[number][],
+): Promise<Set<string>> => {
   const capturedFinalUrls = new Set<string>();
   for (const viewport of viewports) {
     try {
@@ -167,16 +202,7 @@ const captureEntryAsync = async (
       });
     }
   }
-  if (
-    viewports.length > 0 &&
-    capturedFinalUrls.size === 1 &&
-    capturedFinalUrls.has(finalUrl) &&
-    viewports.every((viewport) =>
-      state.captureFingerprints.has(`${finalUrl}\u0000${viewport.id}\u0000default`),
-    )
-  ) {
-    state.canonicalViewportPlans.set(finalUrl, viewports);
-  }
+  return capturedFinalUrls;
 };
 
 /*** Retain only the first deterministic capture for each final URL, viewport, and default state. */
@@ -200,7 +226,7 @@ const retainCanonicalCapture = (
   }
   recordRedirect(state, entry, page);
   const captureKey = `${page.url}\u0000${page.viewport.id}\u0000default`;
-  const captureFingerprint = fingerprint(page);
+  const captureFingerprint = fingerprintPageObservation(page);
   const existingCaptureFingerprint = state.captureFingerprints.get(captureKey);
   if (existingCaptureFingerprint) {
     state.diagnostics.push(
@@ -240,23 +266,16 @@ const duplicateCaptureDiagnostic = (
   url: entry.url,
   viewportId: page.viewport.id,
 });
-
 /*** Record each requested-to-final URL redirect once while retaining the crawl source evidence. */
 const recordRedirect = (state: CrawlState, entry: CrawlEntry, page: PageObservation): void => {
-  if (entry.url === page.url || state.redirects.has(`${entry.url}\u0000${page.url}`)) return;
-  state.redirects.add(`${entry.url}\u0000${page.url}`);
-  state.diagnostics.push({
-    code: 'redirect',
-    finalUrl: page.url,
-    message: 'The requested URL redirected to the canonical final URL.',
-    sourceUrl: entry.sourceUrl,
-    url: entry.url,
-  });
+  recordRedirectDiagnostic(
+    state.diagnostics,
+    state.redirects,
+    entry.sourceUrl,
+    entry.url,
+    page.url,
+  );
 };
-
-/*** Fingerprint every material browser fact so canonical capture conflicts are never silently merged. */
-const fingerprint = (page: PageObservation): string =>
-  createHash('sha256').update(JSON.stringify(page)).digest('hex');
 
 /*** Initialize the mutable queue and uniqueness boundaries for one normalized crawl origin. */
 const createCrawlState = (sourceUrl: string): CrawlState => ({
@@ -296,11 +315,3 @@ const enqueueLinks = (
     }
   }
 };
-
-/*** Identify the next request that was not navigated because the request budget was exhausted. */
-const limitDiagnostic = (entry: CrawlEntry): CrawlDiagnostic => ({
-  code: 'limit',
-  message: 'The configured requested URL limit was reached.',
-  sourceUrl: entry.sourceUrl,
-  url: entry.url,
-});

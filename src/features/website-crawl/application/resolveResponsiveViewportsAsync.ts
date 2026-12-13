@@ -1,4 +1,9 @@
-import type { BreakpointCoverage, CrawlDiagnostic, CrawlOptions } from '../../../types/public.js';
+import type {
+  BreakpointCoverage,
+  BreakpointEvidence,
+  CrawlDiagnostic,
+  CrawlOptions,
+} from '../../../types/public.js';
 import type { CapturePagePort } from '../ports/CapturePagePort.js';
 import { toBreakpointDiagnostics } from './toBreakpointDiagnostics.js';
 import { verifyResponsiveCoverageAsync } from './verifyResponsiveCoverageAsync.js';
@@ -64,4 +69,3 @@ export const resolveResponsiveViewportsAsync = async ({
     return [{ height: 900, id: 'auto-1440', width: 1440 }];
   }
 };
-

@@ -89,6 +89,7 @@ const captureFixtureAsync = async (
     return await capture.capturePageAsync({
       ...(dynamicCapture ? { dynamicCapture } : {}),
       maxBytes: 100_000,
+      origin,
       timeoutMs,
       url: `${origin}${path}`,
       viewport,
