@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { PageObservation } from '../../../types/public.js';
+
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
 
 test('preserves ARIA relationships, structured attributes, and source media kinds', () => {
@@ -123,10 +124,10 @@ function element({
   parentId,
   tagName,
 }: {
-  readonly attributes?: Readonly<Record<string, string>>;
   readonly id: string;
-  readonly parentId?: string;
   readonly tagName: string;
+  readonly attributes?: Readonly<Record<string, string>>;
+  readonly parentId?: string;
 }): PageObservation['elements'][number] {
   return {
     attributes,

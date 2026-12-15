@@ -12,12 +12,12 @@ import type { CapturePagePort } from '../ports/CapturePagePort.js';
 interface VerifyResponsiveCoverageInput {
   readonly capturePage: CapturePagePort;
   readonly evidence: readonly BreakpointEvidence[];
-  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
   readonly origin: string;
   readonly sourceUrl: string;
   readonly timeoutMs: number;
   readonly url: string;
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
 }
 
 interface ResponsiveCoverageResult {
@@ -28,14 +28,14 @@ interface ResponsiveCoverageResult {
 interface VerifiedCoverageInput {
   readonly capturePage: CapturePagePort;
   readonly evidence: readonly BreakpointEvidence[];
-  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
-  readonly origin: string;
   readonly omitted: readonly BreakpointOmission[];
+  readonly origin: string;
   readonly probePlan: ReturnType<typeof createResponsiveProbePlan>;
   readonly selected: readonly number[];
   readonly timeoutMs: number;
   readonly url: string;
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
 }
 
 const maximumAutomaticCaptures = 8;

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { CrawlTimingPhase } from '../../../types/public.js';
+
 import { crawlWebsiteAsync } from './crawlWebsiteAsync.js';
 
 test(

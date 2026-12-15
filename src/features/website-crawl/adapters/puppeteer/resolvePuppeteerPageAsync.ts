@@ -3,6 +3,8 @@ import type { Browser, Page } from 'puppeteer';
 import type { ResolvePageInput } from '../../ports/CapturePagePort.js';
 
 interface ResolvePuppeteerPageInput {
+  readonly browser: Browser;
+  readonly input: ResolvePageInput;
   readonly assertBoundedDocumentAsync: (page: Page, maxBytes: number) => Promise<void>;
   readonly assertPublicUrlAsync: (url: string) => Promise<void>;
   readonly blockUnsafeRequestsAsync: (
@@ -10,8 +12,6 @@ interface ResolvePuppeteerPageInput {
     origin: string,
     isNavigationAllowedAsync: (url: string) => Promise<boolean>,
   ) => Promise<void>;
-  readonly browser: Browser;
-  readonly input: ResolvePageInput;
 }
 
 /*** Resolve one bounded browser navigation before responsive work establishes page identity. */

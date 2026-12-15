@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { CrawlViewport } from '../../../types/public.js';
+
 import { crawlWebsiteAsync } from './crawlWebsiteAsync.js';
 
 describe('crawlWebsiteAsync', () => {
@@ -193,9 +194,9 @@ const canonicalCaptureAsync = ({
   url,
   viewport,
 }: {
-  readonly title?: string;
   readonly url: string;
   readonly viewport: CrawlViewport;
+  readonly title?: string;
 }) =>
   Promise.resolve({
     assets: ['https://example.test/asset.png'],

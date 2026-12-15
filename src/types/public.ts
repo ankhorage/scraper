@@ -1,19 +1,19 @@
 export interface CrawlViewport {
+  readonly height: number;
   readonly id: string;
   readonly width: number;
-  readonly height: number;
 }
 
 export interface CrawlOptions {
+  readonly url: string;
   /** Bounded browser sampling policy for viewport-triggered dynamic elements. */
   readonly dynamicCapture?: DynamicCaptureOptions;
-  /** Optional, data-minimizing crawl phase measurements delivered as they complete. */
-  readonly timing?: CrawlTimingOptions;
-  readonly url: string;
+  readonly maxBytesPerPage?: number;
   readonly maxDepth?: number;
   readonly maxPages?: number;
-  readonly maxBytesPerPage?: number;
   readonly navigationTimeoutMs?: number;
+  /** Optional, data-minimizing crawl phase measurements delivered as they complete. */
+  readonly timing?: CrawlTimingOptions;
   readonly viewports?: readonly CrawlViewport[];
 }
 
@@ -112,7 +112,6 @@ export interface ElementObservation {
   /** Zero-based index in the parent's complete browser childNodes sequence. */
   readonly domChildIndex: number;
   readonly id: string;
-  readonly parentId?: string;
   readonly rect: {
     readonly height: number;
     readonly width: number;
@@ -123,6 +122,7 @@ export interface ElementObservation {
   readonly text: string;
   readonly textRuns: readonly DirectTextRunObservation[];
   readonly visible: boolean;
+  readonly parentId?: string;
 }
 
 /** A timestamped browser measurement of one viewport-activated element. */
@@ -136,7 +136,7 @@ export interface DynamicElementSnapshot {
 export interface DynamicElementEvidence {
   readonly initial: DynamicElementSnapshot;
   readonly outcome: 'incomplete' | 'settled';
-  readonly reason: string | null;
+  readonly reason: null | string;
   readonly settled: DynamicElementSnapshot | null;
   readonly sourceRef: string;
   readonly triggered: DynamicElementSnapshot;
@@ -144,38 +144,38 @@ export interface DynamicElementEvidence {
 
 export interface PageObservation {
   readonly assets: readonly string[];
-  readonly dynamicElements?: readonly DynamicElementEvidence[];
   readonly elements: readonly ElementObservation[];
   readonly links: readonly string[];
   readonly statusCode: number;
   readonly title: string;
   readonly url: string;
   readonly viewport: CrawlViewport;
+  readonly dynamicElements?: readonly DynamicElementEvidence[];
 }
 
 export interface CrawlDiagnostic {
   readonly code:
     | 'blocked'
-    | 'robots'
-    | 'unreachable'
+    | 'breakpoint'
+    | 'conflict'
+    | 'duplicate'
     | 'limit'
     | 'redirect'
-    | 'duplicate'
-    | 'conflict'
-    | 'breakpoint';
-  readonly captureFingerprint?: string;
-  readonly existingCaptureFingerprint?: string;
-  readonly finalUrl?: string;
+    | 'robots'
+    | 'unreachable';
   readonly message: string;
   readonly sourceUrl: string;
   readonly url: string;
+  readonly captureFingerprint?: string;
+  readonly existingCaptureFingerprint?: string;
+  readonly finalUrl?: string;
   readonly viewportId?: string;
 }
 
 export interface CrawlResult {
   readonly breakpointCoverage: readonly BreakpointCoverage[];
   readonly breakpointEvidence: readonly BreakpointEvidence[];
+  readonly diagnostics: readonly CrawlDiagnostic[];
   readonly document: WebsiteObservationDocument;
   readonly recognition: WebsiteRecognitionDocument;
-  readonly diagnostics: readonly CrawlDiagnostic[];
 }

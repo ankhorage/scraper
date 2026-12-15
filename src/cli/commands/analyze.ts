@@ -52,7 +52,7 @@ const parseInput = (argv: readonly string[], cwd: string) => {
     if (
       !flag ||
       !value ||
-      !['--max-depth', '--max-pages', '--output', '--observation-output', '--viewport'].includes(
+      !['--max-depth', '--max-pages', '--observation-output', '--output', '--viewport'].includes(
         flag,
       )
     )

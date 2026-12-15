@@ -2,7 +2,6 @@
   "name": "@ankhorage/scraper",
   "version": "0.6.6",
   "description": "Safe, bounded browser observations for public websites.",
-  "license": "MIT",
   "keywords": [
     "ankhorage",
     "browser-observation",
@@ -11,23 +10,24 @@
     "recognition",
     "scraper"
   ],
-  "type": "module",
-  "sideEffects": false,
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/scraper#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/scraper.git"
   },
-  "homepage": "https://github.com/ankhorage/scraper#readme",
   "bugs": {
     "url": "https://github.com/ankhorage/scraper/issues"
   },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE",
-    "CHANGELOG.md",
-    "examples"
-  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -47,9 +47,13 @@
     },
     "./package.json": "./package.json"
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples"
+  ],
   "ankh": {
     "category": "scraper",
     "provider": "./dist/cli/index.js",
@@ -71,24 +75,21 @@
       }
     ]
   },
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "check-types": "tsc --noEmit -p tsconfig.json",
-    "typecheck": "bun run check-types",
-    "test": "bun test src",
-    "test:standalone": "bun run build && bun test src/standalone.test.ts",
-    "docs": "paradox",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "version-packages": "ankhorage-changeset version",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "check-types": "tsc --noEmit -p tsconfig.json",
+    "docs": "paradox",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip"
+    "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "test": "bun test src",
+    "test:standalone": "bun run build && bun test src/standalone.test.ts",
+    "typecheck": "bun run check-types",
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
     "@ankhorage/ankh": "^0.13.7",
@@ -103,6 +104,5 @@
     "@ankhorage/paradox": "^0.6.0",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

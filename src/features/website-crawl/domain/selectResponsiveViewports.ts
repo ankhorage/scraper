@@ -107,7 +107,7 @@ const adjacentIntegerWidths = (value: number, operator: string): readonly number
 };
 
 /*** Convert CSS media-query lengths using the specified initial font-size basis. */
-const toPixels = (numeric: string, unit: string): number | null => {
+const toPixels = (numeric: string, unit: string): null | number => {
   const multiplier = unit === 'px' ? 1 : unit === 'em' || unit === 'rem' ? 16 : null;
   const value = Number(numeric) * (multiplier ?? Number.NaN);
   return Number.isFinite(value) && value >= 0 ? value : null;

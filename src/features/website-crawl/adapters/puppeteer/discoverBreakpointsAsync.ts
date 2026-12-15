@@ -1,16 +1,17 @@
 import type { Browser, Page } from 'puppeteer';
 
 import type { BreakpointEvidence } from '../../../../types/public.js';
+
 import { extractBreakpointEvidence } from './extractBreakpointEvidence.js';
 
 interface DiscoverBreakpointsInput {
   readonly browser: Browser;
   readonly input: {
-    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
     readonly maxBytes: number;
     readonly origin: string;
     readonly timeoutMs: number;
     readonly url: string;
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   };
   readonly options: { readonly allowPrivateHostsForTests?: boolean };
   readonly assertBoundedDocumentAsync: (page: Page, maxBytes: number) => Promise<void>;

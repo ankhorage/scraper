@@ -1,11 +1,11 @@
 import type { CrawlOptions, DynamicCaptureOptions } from '../../../types/public.js';
 
 export interface CrawlPlan {
-  readonly dynamicCapture?: DynamicCaptureOptions;
   readonly maxBytes: number;
   readonly maxDepth: number;
   readonly maxPages: number;
   readonly timeoutMs: number;
+  readonly dynamicCapture?: DynamicCaptureOptions;
   readonly timing?: CrawlOptions['timing'];
   readonly viewports?: CrawlOptions['viewports'];
 }
