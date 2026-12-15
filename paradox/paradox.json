@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.6",
+      "value": "v0.6.7",
       "color": "cb3837"
     },
     {
@@ -1267,7 +1267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/crawl.test.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -1498,7 +1498,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -1509,7 +1509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -1575,7 +1575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 38,
+        "line": 39,
         "column": 14
       }
     },
@@ -1586,7 +1586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 64,
+        "line": 65,
         "column": 7
       }
     },
@@ -1597,7 +1597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 70,
+        "line": 71,
         "column": 7
       }
     },
@@ -1608,7 +1608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 75,
+        "line": 76,
         "column": 7
       }
     },
@@ -1619,7 +1619,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 118,
+        "line": 119,
         "column": 7
       }
     },
@@ -1630,7 +1630,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 126,
+        "line": 127,
         "column": 7
       }
     },
@@ -1641,7 +1641,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 132,
+        "line": 133,
         "column": 7
       }
     },
@@ -1652,7 +1652,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 166,
+        "line": 167,
         "column": 7
       }
     },
@@ -1663,7 +1663,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 171,
+        "line": 172,
         "column": 7
       }
     },
@@ -1674,7 +1674,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 179,
+        "line": 180,
         "column": 7
       }
     },
@@ -1685,7 +1685,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 211,
+        "line": 212,
         "column": 7
       }
     },
@@ -1696,7 +1696,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 262,
+        "line": 263,
         "column": 7
       }
     },
@@ -1707,7 +1707,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 272,
+        "line": 273,
         "column": 7
       }
     },
@@ -1718,7 +1718,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 295,
+        "line": 296,
         "column": 11
       }
     },
@@ -1751,7 +1751,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 15,
+        "line": 16,
         "column": 7
       }
     },
@@ -1762,7 +1762,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 72,
+        "line": 73,
         "column": 7
       }
     },
@@ -1773,7 +1773,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 104,
+        "line": 105,
         "column": 7
       }
     },
@@ -1784,7 +1784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 106,
+        "line": 107,
         "column": 9
       }
     },
@@ -1795,7 +1795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 116,
+        "line": 117,
         "column": 7
       }
     },
@@ -1806,7 +1806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 130,
+        "line": 131,
         "column": 7
       }
     },
@@ -1817,7 +1817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 143,
+        "line": 144,
         "column": 7
       }
     },
@@ -1828,7 +1828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 168,
+        "line": 169,
         "column": 7
       }
     },
@@ -1839,7 +1839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 171,
+        "line": 172,
         "column": 9
       }
     },
@@ -1850,7 +1850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 173,
+        "line": 174,
         "column": 9
       }
     },
@@ -1861,7 +1861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 38,
+        "line": 39,
         "column": 14
       }
     },
@@ -1872,7 +1872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 81,
+        "line": 82,
         "column": 7
       }
     },
@@ -1883,7 +1883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 128,
+        "line": 129,
         "column": 7
       }
     },
@@ -1894,7 +1894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 136,
+        "line": 137,
         "column": 7
       }
     },
@@ -1905,7 +1905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 149,
+        "line": 150,
         "column": 7
       }
     },
@@ -1916,7 +1916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 170,
+        "line": 171,
         "column": 7
       }
     },
@@ -1927,7 +1927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 208,
+        "line": 209,
         "column": 7
       }
     },
@@ -1938,7 +1938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 237,
+        "line": 238,
         "column": 7
       }
     },
@@ -1949,7 +1949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 257,
+        "line": 258,
         "column": 7
       }
     },
@@ -1960,7 +1960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 30,
+        "line": 31,
         "column": 14
       }
     },
@@ -1971,7 +1971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 56,
+        "line": 57,
         "column": 7
       }
     },
@@ -1982,7 +1982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
-        "line": 68,
+        "line": 69,
         "column": 7
       }
     },
@@ -2290,7 +2290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 26,
+        "line": 27,
         "column": 7
       }
     },
@@ -2301,7 +2301,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 59,
+        "line": 60,
         "column": 7
       }
     },
@@ -2312,7 +2312,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 100,
+        "line": 101,
         "column": 7
       }
     },
@@ -2323,7 +2323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 151,
+        "line": 152,
         "column": 7
       }
     },
@@ -2334,7 +2334,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 191,
+        "line": 192,
         "column": 7
       }
     },
@@ -2345,7 +2345,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 226,
+        "line": 227,
         "column": 7
       }
     },
@@ -2356,7 +2356,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 44,
+        "line": 45,
         "column": 14
       }
     },
@@ -2367,7 +2367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 84,
+        "line": 85,
         "column": 7
       }
     },
@@ -2378,7 +2378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 118,
+        "line": 119,
         "column": 7
       }
     },
@@ -2389,7 +2389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 166,
+        "line": 167,
         "column": 7
       }
     },
@@ -2400,7 +2400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 210,
+        "line": 211,
         "column": 7
       }
     },
@@ -2411,7 +2411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 251,
+        "line": 252,
         "column": 7
       }
     },
@@ -2422,7 +2422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 270,
+        "line": 271,
         "column": 7
       }
     },
@@ -2433,7 +2433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 281,
+        "line": 282,
         "column": 7
       }
     },
@@ -2444,7 +2444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.ts",
-        "line": 293,
+        "line": 294,
         "column": 7
       }
     },
@@ -2521,7 +2521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
-        "line": 212,
+        "line": 213,
         "column": 7
       }
     },
@@ -2532,7 +2532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteRedirectDedup.test.ts",
-        "line": 216,
+        "line": 217,
         "column": 7
       }
     },
@@ -2543,7 +2543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteTiming.test.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -2554,7 +2554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteTiming.test.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -2697,7 +2697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts",
-        "line": 29,
+        "line": 30,
         "column": 14
       }
     },
@@ -2719,7 +2719,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "line": 120,
+        "line": 121,
         "column": 1
       }
     },
@@ -3016,7 +3016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 45,
+        "line": 46,
         "column": 7
       }
     },
@@ -3027,7 +3027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 81,
+        "line": 82,
         "column": 7
       }
     },
@@ -3038,7 +3038,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 124,
+        "line": 125,
         "column": 7
       }
     },
@@ -3049,7 +3049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 151,
+        "line": 152,
         "column": 7
       }
     },
@@ -3060,7 +3060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 165,
+        "line": 166,
         "column": 7
       }
     },
@@ -3071,7 +3071,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 186,
+        "line": 187,
         "column": 7
       }
     },
@@ -3082,7 +3082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 237,
+        "line": 238,
         "column": 7
       }
     },
@@ -3093,7 +3093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 250,
+        "line": 251,
         "column": 7
       }
     },
@@ -3104,7 +3104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 287,
+        "line": 288,
         "column": 7
       }
     },
@@ -3115,7 +3115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 294,
+        "line": 295,
         "column": 7
       }
     },
@@ -3126,7 +3126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/createWebsiteCrawler.acceptance.test.ts",
-        "line": 316,
+        "line": 317,
         "column": 7
       }
     },
@@ -3236,7 +3236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
-        "line": 6,
+        "line": 7,
         "column": 14
       }
     },
@@ -3247,7 +3247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
-        "line": 37,
+        "line": 38,
         "column": 7
       }
     },
@@ -3511,7 +3511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/standalone.test.ts",
-        "line": 21,
+        "line": 20,
         "column": 7
       }
     },
@@ -3555,7 +3555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/standalone.test.ts",
-        "line": 92,
+        "line": 90,
         "column": 7
       }
     }

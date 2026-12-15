@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.6.7
+
+### Patch Changes
+
+- ad9f183: Declare `typescript` as a runtime dependency so packed consumers can bundle the CLI through `puppeteer` and `cosmiconfig` without installing TypeScript themselves.
+
 ## 0.6.6
 
 ### Patch Changes
