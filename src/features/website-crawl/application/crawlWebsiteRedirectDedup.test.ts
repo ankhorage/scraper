@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { CrawlViewport, PageObservation } from '../../../types/public.js';
+
 import { crawlWebsiteAsync } from './crawlWebsiteAsync.js';
 
 test('skips responsive work for a verified redirect alias after canonical capture', async () => {

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { expect, test } from 'bun:test';
 
 import type { CrawlResult } from '../../types/public.js';
+
 import { crawl } from './crawl.js';
 
 const invalidRequests = [
@@ -90,9 +91,9 @@ const responsiveCoverageResult: CrawlResult = {
     schemaVersion: 1,
     site: { id: 'example', url: 'https://example.test/' },
     source: {
-      crawlId: 'recognition-crawl:example',
       crawlerId: '@ankhorage/scraper',
       crawlerVersion: '0.1.0',
+      crawlId: 'recognition-crawl:example',
       revision: null,
     },
   },
@@ -103,9 +104,9 @@ const responsiveCoverageResult: CrawlResult = {
     schemaVersion: 1,
     site: { id: 'example', url: 'https://example.test/' },
     source: {
-      crawlId: 'crawl:example',
       crawlerId: '@ankhorage/scraper',
       crawlerVersion: 'test',
+      crawlId: 'crawl:example',
       revision: null,
     },
   },

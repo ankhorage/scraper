@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, test } from 'bun:test';
 
 import type { DynamicCaptureOptions, PageObservation } from '../../../../types/public.js';
 import { toWebsiteObservationDocument } from '../../application/toWebsiteObservationDocument.js';
+
 import { createPuppeteerCapturePage } from './createPuppeteerCapturePage.js';
 
 const transitionNoise = Array.from(

@@ -171,7 +171,7 @@ const dynamicNodeObservations = (page: PageObservation, sourceRef: string) =>
 const dynamicObservation = (
   page: PageObservation,
   snapshot: NonNullable<PageObservation['dynamicElements']>[number]['initial'],
-  stateId: 'initial' | 'triggered' | 'settled',
+  stateId: 'initial' | 'settled' | 'triggered',
 ) => ({
   availability: { missing: null, status: 'available' as const },
   animationEvidence: snapshot.animationEvidence,

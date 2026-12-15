@@ -7,6 +7,7 @@ import type {
 } from '../../../../types/public.js';
 import type { CapturePageInput, CapturePagePort } from '../../ports/CapturePagePort.js';
 import { measureCrawlPhaseAsync } from '../../utils/measureCrawlPhaseAsync.js';
+
 import { assertPuppeteerBoundedDocumentAsync } from './assertPuppeteerBoundedDocumentAsync.js';
 import { assertPuppeteerPublicUrlAsync } from './assertPuppeteerPublicUrlAsync.js';
 import { blockPuppeteerUnsafeRequestsAsync } from './blockPuppeteerUnsafeRequestsAsync.js';

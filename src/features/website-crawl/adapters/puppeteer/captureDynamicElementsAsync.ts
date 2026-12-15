@@ -6,6 +6,7 @@ import type {
   DynamicElementEvidence,
 } from '../../../../types/public.js';
 import { measureCrawlPhaseAsync } from '../../utils/measureCrawlPhaseAsync.js';
+
 import { captureDynamicSnapshotAsync } from './captureDynamicSnapshotAsync.js';
 
 interface DynamicCaptureBudget {

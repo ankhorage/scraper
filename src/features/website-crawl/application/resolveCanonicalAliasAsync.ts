@@ -8,16 +8,16 @@ interface ResolveCanonicalAliasInput {
     string,
     readonly NonNullable<CrawlOptions['viewports']>[number][]
   >;
+  readonly capturePage: CapturePagePort;
   readonly entry: { readonly sourceUrl: string; readonly url: string };
   readonly maxBytes: number;
   readonly timeoutMs: number;
-  readonly capturePage: CapturePagePort;
 }
 
 type CanonicalAliasResolution =
-  | { readonly kind: 'blocked'; readonly finalUrl: string }
-  | { readonly kind: 'capture'; readonly finalUrl: string }
-  | { readonly kind: 'skip'; readonly finalUrl: string }
+  | { readonly finalUrl: string; readonly kind: 'blocked' }
+  | { readonly finalUrl: string; readonly kind: 'capture' }
+  | { readonly finalUrl: string; readonly kind: 'skip' }
   | { readonly kind: 'fallback'; readonly message: string };
 
 const identityViewport = { height: 900, id: 'identity', width: 1440 } as const;

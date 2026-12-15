@@ -13,6 +13,7 @@ import { normalizeUrl } from '../domain/normalizeUrl.js';
 import type { CapturePagePort } from '../ports/CapturePagePort.js';
 import type { RobotsPort } from '../ports/RobotsPort.js';
 import { measureCrawlPhaseAsync } from '../utils/measureCrawlPhaseAsync.js';
+
 import { type CrawlPlan, createCrawlPlan } from './createCrawlPlan.js';
 import { fingerprintPageObservation } from './fingerprintPageObservation.js';
 import { limitDiagnostic } from './limitDiagnostic.js';
@@ -24,13 +25,13 @@ import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js'
 interface CrawlState {
   readonly breakpointCoverage: BreakpointCoverage[];
   readonly breakpointEvidence: BreakpointEvidence[];
-  readonly diagnostics: CrawlDiagnostic[];
-  readonly captureFingerprints: Map<string, string>;
   readonly canonicalViewportPlans: Map<string, readonly CrawlViewport[]>;
+  readonly captureFingerprints: Map<string, string>;
+  readonly diagnostics: CrawlDiagnostic[];
   readonly pages: PageObservation[];
   readonly queue: CrawlEntry[];
-  readonly requestedUrls: Set<string>;
   readonly redirects: Set<string>;
+  readonly requestedUrls: Set<string>;
   readonly visited: Set<string>;
 }
 

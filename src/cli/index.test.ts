@@ -1,8 +1,10 @@
-import { areCapabilitiesEqual, isCapability } from '@ankhorage/capability';
 import { expect, test } from 'bun:test';
+
+import { areCapabilitiesEqual, isCapability } from '@ankhorage/capability';
 
 import packageJson from '../../package.json' with { type: 'json' };
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import provider from './index.js';
 
 test('publishes the canonical Scraper capability and matching crawl handler', () => {

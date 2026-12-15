@@ -5,7 +5,6 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 
 interface PackageManifest {
-  readonly devDependencies: Readonly<Record<string, string>>;
   readonly name: string;
   readonly version: string;
 }
@@ -26,12 +25,13 @@ const testPackedConsumerAsync = async (): Promise<void> => {
 
   try {
     await runCommandAsync(['bun', 'pm', 'pack'], repositoryRoot, consumerDirectory);
-    await writeConsumerAsync(consumerDirectory, archivePath, manifest.devDependencies.typescript);
+    await writeConsumerAsync(consumerDirectory, archivePath);
     await runCommandAsync(
       ['bun', 'install', '--ignore-scripts'],
       consumerDirectory,
       consumerDirectory,
     );
+    await runCommandAsync(['bun', 'run', 'bundle'], consumerDirectory, consumerDirectory);
     await runCommandAsync(['bun', 'run', 'typecheck'], consumerDirectory, consumerDirectory);
     await runCommandAsync(['bun', 'run', 'runtime'], consumerDirectory, consumerDirectory);
   } finally {
@@ -46,23 +46,21 @@ const readPackageManifestAsync = async (path: string): Promise<PackageManifest> 
 const createArchiveName = (manifest: PackageManifest): string =>
   `${manifest.name.replace(/^@/u, '').replace('/', '-')}-${manifest.version}.tgz`;
 
-const writeConsumerAsync = async (
-  directory: string,
-  archivePath: string,
-  typescriptVersion: string | undefined,
-): Promise<void> => {
-  if (!typescriptVersion)
-    throw new Error('Expected the package to declare TypeScript for consumer validation.');
-
+const writeConsumerAsync = async (directory: string, archivePath: string): Promise<void> => {
   await Promise.all([
     writeFile(
       join(directory, 'package.json'),
       JSON.stringify({
         dependencies: { '@ankhorage/scraper': `file:${archivePath}` },
-        devDependencies: { typescript: typescriptVersion },
         name: 'scraper-packed-consumer',
         private: true,
-        scripts: { runtime: 'bun run runtime.ts', typecheck: 'tsc --noEmit' },
+        scripts: {
+          bundle:
+            'bun build node_modules/@ankhorage/scraper/dist/cli/index.js --target=bun --outdir bundle',
+          runtime: 'bun run runtime.ts',
+          // The consumer declares no TypeScript; the compiler must come from the packed install.
+          typecheck: 'node node_modules/typescript/bin/tsc --noEmit',
+        },
         type: 'module',
       }),
     ),
@@ -100,6 +98,7 @@ const runCommandAsync = async (
     env: {
       ...process.env,
       BUN_INSTALL_CACHE_DIR: join(temporaryDirectory, 'bun-cache'),
+      NODE_PATH: '',
       TMPDIR: join(temporaryDirectory, 'tmp'),
     },
     stderr: 'pipe',

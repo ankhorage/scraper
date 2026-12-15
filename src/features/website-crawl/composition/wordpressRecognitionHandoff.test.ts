@@ -1,6 +1,7 @@
+import { expect } from 'bun:test';
+
 import type { UiNode } from '@ankhorage/contracts';
 import type { WebsiteRecognitionDocument } from '@ankhorage/contracts/website';
-import { expect } from 'bun:test';
 
 /*** Verify the released recognizer emits canonical UiNodes while retaining browser evidence separately. */
 export const assertWordPressRecognitionHandoff = (

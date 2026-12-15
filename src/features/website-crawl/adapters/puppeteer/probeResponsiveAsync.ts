@@ -3,6 +3,17 @@ import type { Browser, Page } from 'puppeteer';
 import type { BreakpointProbe } from '../../../../types/public.js';
 
 interface ProbeResponsiveInput {
+  readonly browser: Browser;
+  readonly conditions: readonly string[];
+  readonly input: {
+    readonly maxBytes: number;
+    readonly origin: string;
+    readonly timeoutMs: number;
+    readonly url: string;
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
+  };
+  readonly options: { readonly allowPrivateHostsForTests?: boolean };
+  readonly widths: readonly number[];
   readonly assertBoundedDocumentAsync: (page: Page, maxBytes: number) => Promise<void>;
   readonly assertPublicUrlAsync: (
     input: string,
@@ -14,17 +25,6 @@ interface ProbeResponsiveInput {
     origin: string,
     isNavigationAllowedAsync: (url: string) => Promise<boolean>,
   ) => Promise<void>;
-  readonly browser: Browser;
-  readonly conditions: readonly string[];
-  readonly input: {
-    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
-    readonly maxBytes: number;
-    readonly origin: string;
-    readonly timeoutMs: number;
-    readonly url: string;
-  };
-  readonly options: { readonly allowPrivateHostsForTests?: boolean };
-  readonly widths: readonly number[];
 }
 
 /*** Probe bounded responsive browser facts without collecting full page observations. */

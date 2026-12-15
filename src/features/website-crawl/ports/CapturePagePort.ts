@@ -8,44 +8,44 @@ import type {
 } from '../../../types/public.js';
 
 export interface CapturePageInput {
-  readonly dynamicCapture?: DynamicCaptureOptions;
-  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
   readonly origin: string;
   readonly timeoutMs: number;
-  readonly timing?: CrawlTimingOptions;
   readonly url: string;
   readonly viewport: CrawlViewport;
+  readonly dynamicCapture?: DynamicCaptureOptions;
+  readonly timing?: CrawlTimingOptions;
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
 }
 
 export interface ResolvePageInput {
-  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   readonly maxBytes: number;
   readonly origin: string;
   readonly timeoutMs: number;
   readonly url: string;
   readonly viewport: CrawlViewport;
+  readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
 }
 
 export interface CapturePagePort {
   readonly capturePageAsync: (input: CapturePageInput) => Promise<PageObservation>;
-  /** Resolve a browser navigation without collecting CSSOM, probe, or full-page evidence. */
-  readonly resolvePageAsync?: (input: ResolvePageInput) => Promise<{ readonly url: string }>;
+  readonly closeAsync: () => Promise<void>;
   readonly discoverBreakpointsAsync?: (input: {
-    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
     readonly maxBytes: number;
     readonly origin: string;
     readonly timeoutMs: number;
     readonly url: string;
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   }) => Promise<readonly BreakpointEvidence[]>;
   readonly probeResponsiveAsync?: (input: {
     readonly conditions: readonly string[];
-    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
     readonly maxBytes: number;
     readonly origin: string;
     readonly timeoutMs: number;
     readonly url: string;
     readonly widths: readonly number[];
+    readonly isNavigationAllowedAsync: (url: string) => Promise<boolean>;
   }) => Promise<readonly BreakpointProbe[]>;
-  readonly closeAsync: () => Promise<void>;
+  /** Resolve a browser navigation without collecting CSSOM, probe, or full-page evidence. */
+  readonly resolvePageAsync?: (input: ResolvePageInput) => Promise<{ readonly url: string }>;
 }

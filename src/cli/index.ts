@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { analyze } from './commands/analyze.js';
 import { crawl } from './commands/crawl.js';
 
