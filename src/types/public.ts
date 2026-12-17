@@ -91,6 +91,7 @@ export interface BreakpointCoverage {
 
 import type {
   WebsiteAnimationEvidence,
+  WebsiteAuthoredStyle,
   WebsiteComputedCss,
   WebsiteObservationDocument,
   WebsiteRecognitionDocument,
@@ -108,6 +109,8 @@ export interface DirectTextRunObservation {
 
 export interface ElementObservation {
   readonly attributes: Readonly<Record<string, string>>;
+  /** Source-authored layout, background origin, and color-scheme evidence; never derived from rects. */
+  readonly authored: WebsiteAuthoredStyle;
   readonly css: CssObservation;
   /** Zero-based index in the parent's complete browser childNodes sequence. */
   readonly domChildIndex: number;

@@ -1,5 +1,6 @@
 import puppeteer, { type Browser, type Page } from 'puppeteer';
 
+import type { BrowserAuthoredIndex } from '../../../../types/browserAuthored.js';
 import type {
   CssObservation,
   ElementObservation,
@@ -17,6 +18,7 @@ import { discoverBreakpointsAsync } from './discoverBreakpointsAsync.js';
 import { extractDefaultElements } from './extractDefaultElements.js';
 import { extractPageObservation } from './extractPageObservation.js';
 import { installBrowserAnimationEvidence } from './installBrowserAnimationEvidence.js';
+import { installBrowserAuthoredEvidenceAsync } from './installBrowserAuthoredEvidenceAsync.js';
 import { installBrowserObservedAttribute } from './installBrowserObservedAttribute.js';
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
 import { installBrowserTextRuns } from './installBrowserTextRuns.js';
@@ -32,7 +34,10 @@ declare global {
   var __ankhorageScraperExtractLayoutCss: (style: CSSStyleDeclaration) => LayoutCss;
   var __ankhorageScraperExtractVisualCss: (style: CSSStyleDeclaration) => VisualCss;
   var __ankhorageScraperExtractCss: (style: CSSStyleDeclaration) => CssObservation;
-  var __ankhorageScraperExtractElement: (element: Element) => ElementObservation;
+  var __ankhorageScraperExtractElement: (
+    element: Element,
+    authoredIndex?: BrowserAuthoredIndex,
+  ) => ElementObservation;
   var __ankhorageScraperIsObservedAttribute: (name: string) => boolean;
 }
 /*** Create the Puppeteer edge adapter used to collect serializable browser evidence. */
@@ -141,6 +146,7 @@ const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserVisualCss);
   await page.evaluateOnNewDocument(installBrowserCss);
   await page.evaluateOnNewDocument(installBrowserAnimationEvidence);
+  await installBrowserAuthoredEvidenceAsync(page);
   await page.evaluateOnNewDocument(installBrowserObservedAttribute);
   await page.evaluateOnNewDocument(installBrowserRelevantState);
   await page.evaluateOnNewDocument(installBrowserElement);
@@ -256,7 +262,10 @@ const installBrowserCss = (): void => {
 
 /*** Install element extraction that retains direct text nodes and styled inline descendants. */
 const installBrowserElement = (): void => {
-  globalThis.__ankhorageScraperExtractElement = (element) => {
+  globalThis.__ankhorageScraperExtractElement = (
+    element,
+    authoredIndex = globalThis.__ankhorageScraperBuildAuthoredIndex(false),
+  ) => {
     const style = getComputedStyle(element);
     const rect = element.getBoundingClientRect();
     const textRuns = globalThis.__ankhorageScraperExtractDirectTextRuns(element);
@@ -279,6 +288,7 @@ const installBrowserElement = (): void => {
       );
     return {
       attributes,
+      authored: globalThis.__ankhorageScraperExtractAuthored(element, authoredIndex),
       css: globalThis.__ankhorageScraperExtractCss(style),
       domChildIndex: [...parent.childNodes].indexOf(element),
       id: globalThis.__ankhorageScraperElementPath(element),

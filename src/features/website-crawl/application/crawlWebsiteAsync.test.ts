@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import type { CrawlViewport } from '../../../types/public.js';
 
 import { crawlWebsiteAsync } from './crawlWebsiteAsync.js';
+import { unknownAuthored } from './unknownAuthored.js';
 
 describe('crawlWebsiteAsync', () => {
   test(
@@ -203,6 +204,7 @@ const canonicalCaptureAsync = ({
     elements: [
       {
         attributes: { href: 'https://example.test/kontakt/' },
+        authored: unknownAuthored,
         css: emptyCss,
         domChildIndex: 0,
         id: 'html:0/body:1/a:0',
