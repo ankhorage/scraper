@@ -126,6 +126,7 @@ const defaultNodeObservation = (
   element: PageObservation['elements'][number],
   collectedAt: string,
 ) => ({
+  authored: element.authored,
   availability: { missing: null, status: 'available' as const },
   css: element.css,
   provenance: { capturedAt: collectedAt, method: 'browser' as const, sourceUrl: page.url },
@@ -175,6 +176,7 @@ const dynamicObservation = (
 ) => ({
   availability: { missing: null, status: 'available' as const },
   animationEvidence: snapshot.animationEvidence,
+  authored: snapshot.element.authored,
   css: snapshot.element.css,
   provenance: { capturedAt: snapshot.capturedAt, method: 'browser' as const, sourceUrl: page.url },
   rect: snapshot.element.rect,

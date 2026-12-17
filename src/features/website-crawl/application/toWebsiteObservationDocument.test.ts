@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import type { PageObservation } from '../../../types/public.js';
 
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
+import { unknownAuthored } from './unknownAuthored.js';
 
 test('preserves ARIA relationships, structured attributes, and source media kinds', () => {
   const document = toWebsiteObservationDocument('https://example.test/', [pageObservation]);
@@ -22,6 +23,15 @@ test('preserves ARIA relationships, structured attributes, and source media kind
   expect(page?.assets).toEqual([
     expect.objectContaining({ kind: 'video', url: 'https://example.test/intro.mp4' }),
   ]);
+});
+
+test('publishes authored evidence on the node observation without deriving it from rects', () => {
+  const [page] = toWebsiteObservationDocument('https://example.test/', [pageObservation]).pages;
+  const observations = page?.nodes.flatMap((node) => node.observations) ?? [];
+  expect(observations.length).toBeGreaterThan(0);
+  observations.forEach((observation) => {
+    expect(observation.authored).toEqual(unknownAuthored);
+  });
 });
 
 const emptyCss = {
@@ -131,6 +141,7 @@ function element({
 }): PageObservation['elements'][number] {
   return {
     attributes,
+    authored: unknownAuthored,
     css: emptyCss,
     domChildIndex: 0,
     id,

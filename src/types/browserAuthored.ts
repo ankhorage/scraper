@@ -1,0 +1,105 @@
+/** CSS properties whose authored declarations are collected as layout and origin evidence. */
+export type AuthoredProperty =
+  | 'aspect-ratio'
+  | 'background-color'
+  | 'color-scheme'
+  | 'flex-basis'
+  | 'flex-grow'
+  | 'flex-shrink'
+  | 'gap'
+  | 'grid-template-columns'
+  | 'height'
+  | 'max-width'
+  | 'min-width'
+  | 'object-fit'
+  | 'object-position'
+  | 'width';
+
+/** Selector specificity encoded as `ids * 1_000_000 + classes * 1_000 + types` for direct comparison. */
+export type SelectorSpecificity = number;
+
+/** One declaration exactly as a rule or inline style block states it. */
+export interface BrowserAuthoredDeclaration {
+  readonly important: boolean;
+  readonly property: AuthoredProperty;
+  /** Null when only an unexpandable shorthand, such as one containing `var()`, states the property. */
+  readonly value: null | string;
+}
+
+/** One comma-separated selector alternative of a rule with its precomputed specificity. */
+interface BrowserAuthoredSelectorPart {
+  readonly selector: string;
+  readonly specificity: SelectorSpecificity;
+}
+
+/** One style rule with the context needed to decide whether and how it takes part in the cascade. */
+export interface BrowserAuthoredRule {
+  /** True or false when the surrounding conditions are decidable now; null when they are not. */
+  readonly applies: boolean | null;
+  /** Source-ordered at-rule conditions such as `@media (min-width: 40em)`. */
+  readonly conditions: readonly string[];
+  readonly declarations: readonly BrowserAuthoredDeclaration[];
+  /** Order of the rule's cascade layer; null when the rule is unlayered. */
+  readonly layer: null | number;
+  /** False when the layer ordering cannot be established, such as nested or anonymous layers. */
+  readonly layerResolvable: boolean;
+  readonly parts: readonly BrowserAuthoredSelectorPart[];
+}
+
+/** A selector alternative that matched an element, referencing its rule by position. */
+export interface BrowserAuthoredMatch {
+  readonly ruleIndex: number;
+  readonly specificity: SelectorSpecificity;
+}
+
+/** Browser-local snapshot of every inspectable author rule of the current document. */
+export interface BrowserAuthoredIndex {
+  readonly colorSchemeVariants: readonly ('dark' | 'light')[];
+  /** True when an applicable stylesheet could not be read, so hidden rules may exist. */
+  readonly hasInaccessibleSheet: boolean;
+  readonly layerCount: number;
+  /** Precomputed matches for a bulk sweep; null when elements are matched one at a time. */
+  readonly matches: null | WeakMap<Element, readonly BrowserAuthoredMatch[]>;
+  readonly rules: readonly BrowserAuthoredRule[];
+}
+
+/** The at-rule, layer, and nesting state inherited while walking a stylesheet. */
+export interface BrowserAuthoredContext {
+  readonly applies: boolean | null;
+  readonly conditions: readonly string[];
+  readonly layer: null | string;
+  readonly layerResolvable: boolean;
+  readonly parentSelector: null | string;
+}
+
+/** A rule recorded before layer names are mapped to their cascade order. */
+type BrowserAuthoredPendingRule = Omit<BrowserAuthoredRule, 'layer'> & {
+  readonly layerName: null | string;
+};
+
+/** One fact collected while walking stylesheets, in source order. */
+export type BrowserAuthoredEntry =
+  | { readonly kind: 'inaccessible' }
+  | { readonly kind: 'layer'; readonly name: string }
+  | { readonly kind: 'rule'; readonly rule: BrowserAuthoredPendingRule }
+  | { readonly kind: 'scheme'; readonly scheme: 'dark' | 'light' };
+
+/** One declaration competing for a property on one element. */
+export interface BrowserAuthoredCandidate {
+  readonly conditions: readonly string[];
+  /** True when the declaration is known to apply now; false when it merely might. */
+  readonly determinate: boolean;
+  readonly important: boolean;
+  readonly inline: boolean;
+  readonly layer: null | number;
+  readonly layerResolvable: boolean;
+  readonly order: number;
+  readonly specificity: SelectorSpecificity;
+  readonly value: null | string;
+}
+
+/** The outcome of resolving the cascade for one property of one element. */
+export type BrowserAuthoredResolution =
+  | { readonly condition: null | string; readonly kind: 'value'; readonly value: string }
+  | { readonly kind: 'none' }
+  | { readonly kind: 'unknown' };
