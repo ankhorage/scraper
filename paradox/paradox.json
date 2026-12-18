@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.0",
+      "value": "v0.9.0",
       "color": "cb3837"
     },
     {
@@ -429,6 +429,7 @@
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorList.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorSpecificity.ts",
@@ -536,6 +537,16 @@
       ],
       "exports": [
         "installBrowserAuthoredStyleRules"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredValue"
       ]
     },
     {
@@ -2671,7 +2682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 32,
+        "line": 31,
         "column": 9
       }
     },
@@ -2682,7 +2693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 35,
+        "line": 34,
         "column": 9
       }
     },
@@ -2693,7 +2704,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 46,
+        "line": 45,
         "column": 9
       }
     },
@@ -2704,7 +2715,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
-        "line": 25,
+        "line": 26,
         "column": 14
       }
     },
@@ -2886,7 +2897,7 @@
     },
     {
       "name": "installBrowserAuthoredStyle",
-      "description": "Install authored layout, background, and color-scheme extraction for one element.",
+      "description": "Install authored layout, divider, background, and color-scheme extraction for one element.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -2896,24 +2907,13 @@
       }
     },
     {
-      "name": "authored",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
-        "line": 15,
-        "column": 9
-      }
-    },
-    {
       "name": "rendered",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
-        "line": 32,
+        "line": 15,
         "column": 9
       }
     },
@@ -2947,6 +2947,28 @@
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts",
         "line": 29,
+        "column": 9
+      }
+    },
+    {
+      "name": "installBrowserAuthoredValue",
+      "description": "Install conversion from one proven authored declaration into portable authored-value evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "line": 18,
+        "column": 14
+      }
+    },
+    {
+      "name": "value",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "line": 20,
         "column": 9
       }
     },
@@ -3705,7 +3727,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "line": 131,
+        "line": 142,
         "column": 1
       }
     },
@@ -3754,13 +3776,24 @@
       }
     },
     {
+      "name": "nodeFor",
+      "description": "Convert one retained browser element into a source-linked portable website node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "line": 77,
+        "column": 7
+      }
+    },
+    {
       "name": "collectElementObservations",
       "description": "Map one stable DOM node across default and retained dynamic browser states.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 103,
+        "line": 117,
         "column": 7
       }
     },
@@ -3771,7 +3804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 124,
+        "line": 138,
         "column": 7
       }
     },
@@ -3782,7 +3815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 140,
+        "line": 154,
         "column": 7
       }
     },
@@ -3793,7 +3826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 172,
+        "line": 186,
         "column": 7
       }
     },
@@ -3804,7 +3837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 189,
+        "line": 203,
         "column": 7
       }
     },
@@ -3815,7 +3848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 207,
+        "line": 221,
         "column": 7
       }
     },
@@ -3826,7 +3859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 233,
+        "line": 247,
         "column": 7
       }
     },
@@ -3837,7 +3870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 243,
+        "line": 257,
         "column": 7
       }
     },
@@ -3848,7 +3881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 247,
+        "line": 261,
         "column": 7
       }
     },
@@ -3859,7 +3892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 264,
+        "line": 278,
         "column": 7
       }
     },
@@ -3870,7 +3903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 271,
+        "line": 285,
         "column": 7
       }
     },
@@ -3881,7 +3914,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 274,
+        "line": 288,
+        "column": 7
+      }
+    },
+    {
+      "name": "mediaSource",
+      "description": "Read a direct media source, including the SVG `use` source that defines an authored icon.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "line": 301,
         "column": 7
       }
     },
@@ -3892,7 +3936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 287,
+        "line": 308,
         "column": 7
       }
     },
@@ -5278,6 +5322,11 @@
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
       },
@@ -5345,6 +5394,11 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts",
         "toPath": "src/types/browserAuthored.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts",
@@ -6446,24 +6500,42 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toSymbol": "nodeFor",
+        "callExpression": "nodeFor",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "nodeFor",
+        "toSymbol": "mediaSource",
+        "callExpression": "mediaSource",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "nodeFor",
         "toSymbol": "ancestors",
         "callExpression": "ancestors",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "fromSymbol": "nodeFor",
         "toSymbol": "childIndex",
         "callExpression": "childIndex",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "fromSymbol": "nodeFor",
+        "toSymbol": "hash",
+        "callExpression": "hash",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "nodeFor",
         "toSymbol": "mediaKind",
         "callExpression": "mediaKind",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "fromSymbol": "nodeFor",
         "toSymbol": "collectElementObservations",
         "callExpression": "collectElementObservations",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
@@ -6502,6 +6574,12 @@
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
         "toSymbol": "assetFor",
         "callExpression": "assetFor",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toSymbol": "mediaSource",
+        "callExpression": "mediaSource",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
@@ -7922,6 +8000,12 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts",
+        "toSymbol": "__ankhorageScraperAuthoredValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts",
         "toSymbol": "reference",
         "callExpression": "reference",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts"
@@ -8161,18 +8245,6 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts"
       },
       {
-        "fromSymbol": "authored",
-        "toSymbol": "__ankhorageScraperResolveAuthored",
-        "callExpression": "globalThis.__ankhorageScraperResolveAuthored",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
-      },
-      {
-        "fromSymbol": "authored",
-        "toSymbol": "__ankhorageScraperAuthoredWithReferences",
-        "callExpression": "globalThis.__ankhorageScraperAuthoredWithReferences",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
-      },
-      {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
         "toSymbol": "__ankhorageScraperAuthoredBackground",
         "callExpression": "globalThis.__ankhorageScraperAuthoredBackground",
@@ -8180,8 +8252,8 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
-        "toSymbol": "authored",
-        "callExpression": "authored",
+        "toSymbol": "__ankhorageScraperAuthoredValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
       },
       {
@@ -8231,6 +8303,24 @@
         "toSymbol": "__ankhorageScraperWalkRules",
         "callExpression": "globalThis.__ankhorageScraperWalkRules",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts"
+      },
+      {
+        "fromSymbol": "value",
+        "toSymbol": "__ankhorageScraperAuthoredWithReferences",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredWithReferences",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "toSymbol": "__ankhorageScraperResolveAuthored",
+        "callExpression": "globalThis.__ankhorageScraperResolveAuthored",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "toSymbol": "value",
+        "callExpression": "value",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
       },
       {
         "fromSymbol": "walkSheet",

@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.9.0
+
+### Minor Changes
+
+- 2f17451: Retain authored theme-background declarations, flex layout, divider, and SVG icon-source evidence in website observations.
+
 ## 0.8.0
 
 ### Minor Changes
