@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.7.0",
+      "value": "v0.7.1",
       "color": "cb3837"
     },
     {
@@ -234,6 +234,16 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts"
+      ],
+      "exports": [
+        "clearUnreadableStyleSheetsAsync"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -261,6 +271,7 @@
         "src/features/website-crawl/adapters/puppeteer/blockPuppeteerUnsafeRequestsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/browserExtractionTypes.ts",
         "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/extractDefaultElements.ts",
         "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts",
@@ -779,6 +790,22 @@
       "dependencies": [],
       "exports": [
         "assertWordPressRecognitionHandoff"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isFontFaceOnlyStyleSheet"
       ]
     },
     {
@@ -1944,13 +1971,46 @@
       }
     },
     {
+      "name": "isFontOnlyHeaderAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "line": 17,
+        "column": 7
+      }
+    },
+    {
+      "name": "readHeadersAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "line": 29,
+        "column": 7
+      }
+    },
+    {
+      "name": "clearUnreadableStyleSheetsAsync",
+      "description": "Show from the browser's own stylesheet text that unreadable cross-origin sheets hold only font faces, then record their addresses so the cascade need not treat them as hidden style rules. Sheets that cannot be matched or verified stay unreadable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "line": 39,
+        "column": 14
+      }
+    },
+    {
       "name": "listenAsync",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 77,
+        "line": 80,
         "column": 7
       }
     },
@@ -1961,7 +2021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 81,
+        "line": 84,
         "column": 7
       }
     },
@@ -1972,7 +2032,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 97,
+        "line": 100,
         "column": 7
       }
     },
@@ -1983,7 +2043,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 124,
+        "line": 127,
         "column": 7
       }
     },
@@ -2104,7 +2164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 44,
+        "line": 45,
         "column": 14
       }
     },
@@ -2115,7 +2175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 87,
+        "line": 88,
         "column": 7
       }
     },
@@ -2126,7 +2186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 134,
+        "line": 138,
         "column": 7
       }
     },
@@ -2137,7 +2197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 142,
+        "line": 146,
         "column": 7
       }
     },
@@ -2148,7 +2208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 156,
+        "line": 160,
         "column": 7
       }
     },
@@ -2159,7 +2219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 177,
+        "line": 181,
         "column": 7
       }
     },
@@ -2170,7 +2230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 215,
+        "line": 219,
         "column": 7
       }
     },
@@ -2181,7 +2241,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 244,
+        "line": 248,
         "column": 7
       }
     },
@@ -2192,7 +2252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 264,
+        "line": 268,
         "column": 7
       }
     },
@@ -2489,7 +2549,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredIndex.ts",
-        "line": 12,
+        "line": 14,
         "column": 14
       }
     },
@@ -3935,6 +3995,39 @@
       }
     },
     {
+      "name": "face",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "line": 5,
+        "column": 7
+      }
+    },
+    {
+      "name": "advance",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
+        "line": 19,
+        "column": 7
+      }
+    },
+    {
+      "name": "isFontFaceOnlyStyleSheet",
+      "description": "Decide from stylesheet source text that it consists only of `@font-face` blocks, which declare font resources and can never style an element. Any other construct, such as a style rule, `@import`, an unterminated token, or an escape, makes the answer false.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
+        "line": 32,
+        "column": 14
+      }
+    },
+    {
       "name": "isPrivateAddress",
       "description": "Identify loopback, link-local, and private literal IP addresses.",
       "see": [],
@@ -4601,6 +4694,11 @@
         "sourcePath": "src/features/website-crawl/composition/createWebsiteCrawler.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "toPath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
+        "sourcePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/domain/selectResponsiveViewports.test.ts",
         "toPath": "src/features/website-crawl/domain/selectResponsiveViewports.ts",
         "sourcePath": "src/features/website-crawl/domain/selectResponsiveViewports.test.ts"
@@ -4659,6 +4757,11 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "toPath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
@@ -4728,6 +4831,11 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -6522,6 +6630,30 @@
         "sourcePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "toSymbol": "isFontFaceOnlyStyleSheet",
+        "callExpression": "isFontFaceOnlyStyleSheet",
+        "sourcePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts",
+        "toSymbol": "face",
+        "callExpression": "face",
+        "sourcePath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.test.ts"
+      },
+      {
         "fromSymbol": "isPrivateAddress",
         "toSymbol": "isPrivateIpv6",
         "callExpression": "isPrivateIpv6",
@@ -6820,6 +6952,30 @@
         "toSymbol": "__ankhorageScraperExtractElement",
         "callExpression": "globalThis.__ankhorageScraperExtractElement",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+      },
+      {
+        "fromSymbol": "isFontOnlyHeaderAsync",
+        "toSymbol": "isFontFaceOnlyStyleSheet",
+        "callExpression": "isFontFaceOnlyStyleSheet",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "toSymbol": "__ankhorageScraperBuildAuthoredIndex",
+        "callExpression": "globalThis.__ankhorageScraperBuildAuthoredIndex",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
+      },
+      {
+        "fromSymbol": "clearUnreadableStyleSheetsAsync",
+        "toSymbol": "readHeadersAsync",
+        "callExpression": "readHeadersAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
+        "toSymbol": "isFontOnlyHeaderAsync",
+        "callExpression": "isFontOnlyHeaderAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
@@ -7161,6 +7317,12 @@
         "fromSymbol": "capturePageAsync",
         "toSymbol": "assertPuppeteerBoundedDocumentAsync",
         "callExpression": "assertPuppeteerBoundedDocumentAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toSymbol": "clearUnreadableStyleSheetsAsync",
+        "callExpression": "clearUnreadableStyleSheetsAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
