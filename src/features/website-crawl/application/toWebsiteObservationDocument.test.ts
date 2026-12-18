@@ -5,11 +5,12 @@ import type { PageObservation } from '../../../types/public.js';
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
 import { unknownAuthored } from './unknownAuthored.js';
 
-test('preserves ARIA relationships, structured attributes, and source media kinds', () => {
+test('preserves ARIA relationships, structured attributes, media kinds, and SVG icon sources', () => {
   const document = toWebsiteObservationDocument('https://example.test/', [pageObservation]);
   const [page] = document.pages;
   const tab = page?.nodes.find((node) => node.dom.attributes.id === 'account-tab');
   const video = page?.nodes.find((node) => node.dom.tagName === 'source');
+  const icon = page?.nodes.find((node) => node.dom.tagName === 'use');
 
   expect(tab?.dom.attributes).toMatchObject({
     'aria-controls': 'account-panel',
@@ -20,8 +21,12 @@ test('preserves ARIA relationships, structured attributes, and source media kind
   expect(video?.media).toEqual([
     expect.objectContaining({ kind: 'video', url: 'https://example.test/intro.mp4' }),
   ]);
-  expect(page?.assets).toEqual([
-    expect.objectContaining({ kind: 'video', url: 'https://example.test/intro.mp4' }),
+  expect(page?.assets.map((asset) => asset.url)).toEqual([
+    'https://example.test/icons.svg#account',
+    'https://example.test/intro.mp4',
+  ]);
+  expect(icon?.media).toEqual([
+    expect.objectContaining({ kind: 'image', url: 'https://example.test/icons.svg#account' }),
   ]);
 });
 
@@ -92,7 +97,7 @@ const emptyCss = {
 };
 
 const pageObservation: PageObservation = {
-  assets: ['https://example.test/intro.mp4'],
+  assets: ['https://example.test/icons.svg#account', 'https://example.test/intro.mp4'],
   elements: [
     element({ id: 'html:0', tagName: 'html' }),
     element({ id: 'html:0/body:0', parentId: 'html:0', tagName: 'body' }),
@@ -118,6 +123,12 @@ const pageObservation: PageObservation = {
       id: 'html:0/body:0/video:1/source:0',
       parentId: 'html:0/body:0/video:1',
       tagName: 'source',
+    }),
+    element({
+      attributes: { href: 'https://example.test/icons.svg#account' },
+      id: 'html:0/body:0/svg:2/use:0',
+      parentId: 'html:0/body:0/svg:2',
+      tagName: 'use',
     }),
   ],
   links: [],

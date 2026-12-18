@@ -69,34 +69,48 @@ const collectNodes = (
   const elements = pages.flatMap((page) => page.elements.map((element) => ({ element, page })));
   const tagNames = new Map(elements.map(({ element }) => [element.id, element.tagName]));
   return [...new Map(elements.map(({ element }) => [element.id, element])).values()].map(
-    (element) => ({
-      ancestorSourceRefs: ancestors(element.id),
-      dom: {
-        attributes: element.attributes,
-        childIndex: childIndex(element.id),
-        domChildIndex: element.domChildIndex,
-        tagName: element.tagName,
-      },
-      links: element.attributes.href
-        ? [{ label: element.text || null, sourceRef: element.id, url: element.attributes.href }]
-        : [],
-      media: element.attributes.src
-        ? [
-            {
-              alt: element.attributes.alt ?? null,
-              assetId: hash(element.attributes.src),
-              kind: mediaKind(element.tagName, tagNames.get(element.parentId ?? '')),
-              sourceRef: element.id,
-              url: element.attributes.src,
-            },
-          ]
-        : [],
-      observations: collectElementObservations(elements, element.id, collectedAt),
-      parentSourceRef: element.parentId ?? null,
-      sourceRef: element.id,
-      textRuns: element.textRuns.map((textRun) => ({ ...textRun, sourceRef: element.id })),
-    }),
+    (element) => nodeFor(element, elements, tagNames, collectedAt),
   );
+};
+
+/*** Convert one retained browser element into a source-linked portable website node. */
+const nodeFor = (
+  element: PageObservation['elements'][number],
+  elements: readonly {
+    readonly element: PageObservation['elements'][number];
+    readonly page: PageObservation;
+  }[],
+  tagNames: ReadonlyMap<string, string>,
+  collectedAt: string,
+): WebsiteObservedNode => {
+  const source = mediaSource(element);
+  return {
+    ancestorSourceRefs: ancestors(element.id),
+    dom: {
+      attributes: element.attributes,
+      childIndex: childIndex(element.id),
+      domChildIndex: element.domChildIndex,
+      tagName: element.tagName,
+    },
+    links: element.attributes.href
+      ? [{ label: element.text || null, sourceRef: element.id, url: element.attributes.href }]
+      : [],
+    media: source
+      ? [
+          {
+            alt: element.attributes.alt ?? null,
+            assetId: hash(source),
+            kind: mediaKind(element.tagName, tagNames.get(element.parentId ?? '')),
+            sourceRef: element.id,
+            url: source,
+          },
+        ]
+      : [],
+    observations: collectElementObservations(elements, element.id, collectedAt),
+    parentSourceRef: element.parentId ?? null,
+    sourceRef: element.id,
+    textRuns: element.textRuns.map((textRun) => ({ ...textRun, sourceRef: element.id })),
+  };
 };
 
 /*** Map one stable DOM node across default and retained dynamic browser states. */
@@ -247,7 +261,7 @@ const collectAssets = (pages: readonly PageObservation[]) =>
 const assetFor = (url: string, pages: readonly PageObservation[]) => {
   const elements = pages.flatMap((page) => page.elements);
   const tagNames = new Map(elements.map((element) => [element.id, element.tagName]));
-  const sourceElements = elements.filter((element) => element.attributes.src === url);
+  const sourceElements = elements.filter((element) => mediaSource(element) === url);
   return {
     contentType: null,
     id: hash(url),
@@ -282,6 +296,13 @@ const mediaKind = (
       : tagName === 'iframe'
         ? 'embed'
         : 'image';
+
+/*** Read a direct media source, including the SVG `use` source that defines an authored icon. */
+const mediaSource = (element: PageObservation['elements'][number]): string | undefined =>
+  element.attributes.src ??
+  (element.tagName === 'use'
+    ? (element.attributes.href ?? element.attributes['xlink:href'])
+    : undefined);
 
 /*** Create a stable short identifier without exporting raw source content. */
 const hash = (value: string): string =>

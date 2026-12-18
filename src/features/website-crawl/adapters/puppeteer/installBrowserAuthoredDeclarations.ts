@@ -12,23 +12,22 @@ declare global {
 
 /*** Install the reader that lists the tracked declarations a CSS declaration block states. */
 export const installBrowserAuthoredDeclarations = (): void => {
-  /** Tracked longhand paired with shorthands that can state it where no expandable longhand exists. */
-  const tracked: readonly (readonly [AuthoredProperty, readonly string[]])[] = [
-    ['aspect-ratio', []],
+  /** Tracked longhands paired with shorthands that can state them where no longhand exists. */
+  const tracked =
+    'align-items aspect-ratio background-color border-color border-style border-width color-scheme flex-basis flex-direction flex-grow flex-shrink flex-wrap gap grid-template-columns height justify-content max-width min-width object-fit object-position width'
+      .split(' ')
+      .map((property) => property as AuthoredProperty);
+  const shorthands = new Map<AuthoredProperty, readonly string[]>([
     ['background-color', ['background']],
-    ['color-scheme', []],
+    ['border-color', ['border']],
+    ['border-style', ['border']],
+    ['border-width', ['border']],
     ['flex-basis', ['flex']],
     ['flex-grow', ['flex']],
     ['flex-shrink', ['flex']],
     ['gap', ['column-gap', 'row-gap']],
     ['grid-template-columns', ['grid', 'grid-template']],
-    ['height', []],
-    ['max-width', []],
-    ['min-width', []],
-    ['object-fit', []],
-    ['object-position', []],
-    ['width', []],
-  ];
+  ]);
   const priority = (style: CSSStyleDeclaration, name: string): boolean =>
     style.getPropertyPriority(name) === 'important';
   /** Every custom property the block declares, verbatim, so `var()` references can be resolved. */
@@ -50,10 +49,12 @@ export const installBrowserAuthoredDeclarations = (): void => {
     return tokens.length === 3 ? (tokens.at(flexOrder.indexOf(property)) ?? null) : null;
   };
   globalThis.__ankhorageScraperReadAuthoredDeclarations = (style) => [
-    ...tracked.flatMap(([property, shorthands]): BrowserAuthoredDeclaration[] => {
+    ...tracked.flatMap((property): BrowserAuthoredDeclaration[] => {
       const value = style.getPropertyValue(property).trim();
       if (value !== '') return [{ important: priority(style, property), property, value }];
-      const shorthand = shorthands.find((name) => style.getPropertyValue(name).trim() !== '');
+      const shorthand = shorthands
+        .get(property)
+        ?.find((name) => style.getPropertyValue(name).trim() !== '');
       if (shorthand === undefined) return [];
       const token = shorthand === 'flex' ? flexToken(style, property) : null;
       return [{ important: priority(style, shorthand), property, value: token }];
