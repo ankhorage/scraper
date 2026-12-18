@@ -42,6 +42,9 @@ export const installBrowserAuthoredIndex = (): void => {
       hasInaccessibleSheet: unreadable.some((href) => href === null || !cleared.includes(href)),
       layerCount: order.length,
       matches: bulk ? globalThis.__ankhorageScraperMatchAuthoredInBulk(rules) : null,
+      registeredProperties: entries.flatMap((entry) =>
+        entry.kind === 'registered' ? [entry.name] : [],
+      ),
       rules,
       unreadableSheets: unreadable,
     };

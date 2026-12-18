@@ -1,14 +1,14 @@
 import type {
-  AuthoredProperty,
   BrowserAuthoredCandidate,
   BrowserAuthoredIndex,
+  CascadeProperty,
 } from '../../../../types/browserAuthored.js';
 
 declare global {
   var __ankhorageScraperAuthoredCandidates: (
     element: Element,
     index: BrowserAuthoredIndex,
-    property: AuthoredProperty,
+    property: CascadeProperty,
   ) => BrowserAuthoredCandidate[];
 }
 
@@ -17,7 +17,7 @@ export const installBrowserAuthoredCandidates = (): void => {
   const fromRules = (
     element: Element,
     index: BrowserAuthoredIndex,
-    property: AuthoredProperty,
+    property: CascadeProperty,
   ): BrowserAuthoredCandidate[] =>
     globalThis.__ankhorageScraperAuthoredMatches(element, index).flatMap((match) => {
       const rule = index.rules.at(match.ruleIndex);
@@ -34,7 +34,7 @@ export const installBrowserAuthoredCandidates = (): void => {
         },
       ];
     });
-  const fromInline = (element: Element, property: AuthoredProperty) => {
+  const fromInline = (element: Element, property: CascadeProperty) => {
     const isStyled = element instanceof HTMLElement || element instanceof SVGElement;
     const declarations = isStyled
       ? globalThis.__ankhorageScraperReadAuthoredDeclarations(element.style)

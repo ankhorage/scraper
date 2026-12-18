@@ -148,7 +148,12 @@ test('resolves the effective cascade for authored widths, flex, aspect, fit, and
   });
   expect(at('wide').layout).toMatchObject({ flexBasis: authored('0%'), flexGrow: authored('2') });
   expect(at('col').layout.gap).toEqual({ status: 'unknown' });
-  expect(at('fixed').layout.flexBasis).toEqual(authored('var(--basis)'));
+  expect(at('fixed').layout.flexBasis).toEqual({
+    condition: null,
+    resolved: { status: 'unknown' },
+    status: 'authored',
+    value: 'var(--basis)',
+  });
 
   // Gap and grid tracks are authored on their container, not on the items.
   expect(at('row').layout.gap).toEqual(authored('12px'));

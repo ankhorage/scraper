@@ -15,13 +15,19 @@ export type AuthoredProperty =
   | 'object-position'
   | 'width';
 
+/** A custom property name such as `--width`; custom properties inherit and may reference each other. */
+export type CustomPropertyName = `--${string}`;
+
+/** Any property the cascade resolver can decide: a tracked property or a custom property. */
+export type CascadeProperty = AuthoredProperty | CustomPropertyName;
+
 /** Selector specificity encoded as `ids * 1_000_000 + classes * 1_000 + types` for direct comparison. */
 export type SelectorSpecificity = number;
 
 /** One declaration exactly as a rule or inline style block states it. */
 export interface BrowserAuthoredDeclaration {
   readonly important: boolean;
-  readonly property: AuthoredProperty;
+  readonly property: CascadeProperty;
   /** Null when only an unexpandable shorthand, such as one containing `var()`, states the property. */
   readonly value: null | string;
 }
@@ -60,6 +66,8 @@ export interface BrowserAuthoredIndex {
   readonly layerCount: number;
   /** Precomputed matches for a bulk sweep; null when elements are matched one at a time. */
   readonly matches: null | WeakMap<Element, readonly BrowserAuthoredMatch[]>;
+  /** Custom properties registered through `@property`, whose syntax and inheritance are not modeled. */
+  readonly registeredProperties: readonly string[];
   readonly rules: readonly BrowserAuthoredRule[];
   /** Addresses of every unreadable stylesheet; null stands for one that cannot be identified. */
   readonly unreadableSheets: readonly (null | string)[];
@@ -83,6 +91,7 @@ type BrowserAuthoredPendingRule = Omit<BrowserAuthoredRule, 'layer'> & {
 export type BrowserAuthoredEntry =
   | { readonly href: null | string; readonly kind: 'inaccessible' }
   | { readonly kind: 'layer'; readonly name: string }
+  | { readonly kind: 'registered'; readonly name: string }
   | { readonly kind: 'rule'; readonly rule: BrowserAuthoredPendingRule }
   | { readonly kind: 'scheme'; readonly scheme: 'dark' | 'light' };
 
@@ -104,4 +113,11 @@ export interface BrowserAuthoredCandidate {
 export type BrowserAuthoredResolution =
   | { readonly condition: null | string; readonly kind: 'value'; readonly value: string }
   | { readonly kind: 'none' }
+  | { readonly kind: 'unknown' };
+
+/** What a custom property evaluates to on one element, with every condition it depends on. */
+export type BrowserCustomPropertyOutcome =
+  /** No declaration anywhere up the inheritance chain, so references fall back. */
+  | { readonly conditions: readonly string[]; readonly kind: 'value'; readonly value: string }
+  | { readonly kind: 'invalid' }
   | { readonly kind: 'unknown' };
