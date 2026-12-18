@@ -21,7 +21,12 @@ export const installBrowserAuthoredStyle = (): void => {
     if (resolution.kind !== 'value' || wideKeywords.includes(resolution.value.toLowerCase())) {
       return { status: 'unknown' };
     }
-    return { condition: resolution.condition, status: 'authored', value: resolution.value };
+    return globalThis.__ankhorageScraperAuthoredWithReferences(
+      element,
+      index,
+      resolution,
+      property.startsWith('flex-'),
+    );
   };
   /** The scheme the browser actually rendered this capture under. */
   const rendered = (): 'dark' | 'light' | 'unknown' => {

@@ -1,15 +1,15 @@
 import type {
-  AuthoredProperty,
   BrowserAuthoredCandidate,
   BrowserAuthoredIndex,
   BrowserAuthoredResolution,
+  CascadeProperty,
 } from '../../../../types/browserAuthored.js';
 
 declare global {
   var __ankhorageScraperResolveAuthored: (
     element: Element,
     index: BrowserAuthoredIndex,
-    property: AuthoredProperty,
+    property: CascadeProperty,
   ) => BrowserAuthoredResolution;
 }
 

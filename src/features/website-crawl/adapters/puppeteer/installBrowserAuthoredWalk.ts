@@ -57,10 +57,7 @@ export const installBrowserAuthoredWalk = (): void => {
     if ('CSSNestedDeclarations' in globalThis && rule instanceof CSSNestedDeclarations) {
       return globalThis.__ankhorageScraperWalkNestedDeclarations(rule as CSSStyleRule, context);
     }
-    // Container queries, @scope, @starting-style and other grouping rules are undecidable here.
-    return rule instanceof CSSGroupingRule
-      ? globalThis.__ankhorageScraperWalkConditionRule(rule, context)
-      : [];
+    return globalThis.__ankhorageScraperWalkOtherRule(rule, context);
   };
   globalThis.__ankhorageScraperWalkSheet = walkSheet;
   globalThis.__ankhorageScraperWalkRules = (rules, context) =>
