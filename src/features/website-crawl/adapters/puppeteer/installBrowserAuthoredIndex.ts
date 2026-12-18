@@ -6,6 +6,8 @@ import type {
 
 declare global {
   var __ankhorageScraperBuildAuthoredIndex: (bulk: boolean) => BrowserAuthoredIndex;
+  /** Addresses of unreadable stylesheets that the adapter showed to hold no style rules. */
+  var __ankhorageScraperClearedSheets: readonly string[] | undefined;
 }
 
 /*** Install the snapshot of every inspectable author rule and its cascade context. */
@@ -29,14 +31,19 @@ export const installBrowserAuthoredIndex = (): void => {
       const layer = layerName === null ? -1 : order.indexOf(layerName.split('.')[0] ?? layerName);
       return [{ ...rule, layer: layer === -1 ? null : layer }];
     });
+    const cleared = globalThis.__ankhorageScraperClearedSheets ?? [];
+    const unreadable = entries.flatMap((entry) =>
+      entry.kind === 'inaccessible' ? [entry.href] : [],
+    );
     return {
       colorSchemeVariants: (['dark', 'light'] as const).filter((scheme) =>
         schemes.includes(scheme),
       ),
-      hasInaccessibleSheet: entries.some((entry) => entry.kind === 'inaccessible'),
+      hasInaccessibleSheet: unreadable.some((href) => href === null || !cleared.includes(href)),
       layerCount: order.length,
       matches: bulk ? globalThis.__ankhorageScraperMatchAuthoredInBulk(rules) : null,
       rules,
+      unreadableSheets: unreadable,
     };
   };
 };

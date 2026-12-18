@@ -14,6 +14,7 @@ import { assertPuppeteerPublicUrlAsync } from './assertPuppeteerPublicUrlAsync.j
 import { blockPuppeteerUnsafeRequestsAsync } from './blockPuppeteerUnsafeRequestsAsync.js';
 import type { LayoutCss, VisualCss } from './browserExtractionTypes.js';
 import { captureDynamicElementsAsync } from './captureDynamicElementsAsync.js';
+import { clearUnreadableStyleSheetsAsync } from './clearUnreadableStyleSheetsAsync.js';
 import { discoverBreakpointsAsync } from './discoverBreakpointsAsync.js';
 import { extractDefaultElements } from './extractDefaultElements.js';
 import { extractPageObservation } from './extractPageObservation.js';
@@ -110,7 +111,10 @@ const capturePageAsync = async (
     const elements = await measureCrawlPhaseAsync(
       input.timing,
       'dom-extraction',
-      () => page.evaluate(extractDefaultElements),
+      async () => {
+        await clearUnreadableStyleSheetsAsync(page);
+        return page.evaluate(extractDefaultElements);
+      },
       input.viewport.id,
     );
     const dynamicElements = await captureDynamicElementsAsync(
