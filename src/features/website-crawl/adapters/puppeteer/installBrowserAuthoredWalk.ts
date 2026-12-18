@@ -34,7 +34,7 @@ export const installBrowserAuthoredWalk = (): void => {
         applies: inherited,
       });
     } catch {
-      return [{ kind: 'inaccessible' } as const];
+      return [{ href: sheet.href, kind: 'inaccessible' } as const];
     }
   };
   const walkImport = (rule: CSSImportRule, context: BrowserAuthoredContext) => {
@@ -45,7 +45,7 @@ export const installBrowserAuthoredWalk = (): void => {
           layer: (layerName === '' ? null : layerName) ?? context.layer,
           layerResolvable: context.layerResolvable && layerName !== '',
         })
-      : [{ kind: 'inaccessible' } as const];
+      : [{ href: null, kind: 'inaccessible' } as const];
   };
   const walkRule = (rule: CSSRule, context: BrowserAuthoredContext): BrowserAuthoredEntry[] => {
     if (rule instanceof CSSImportRule) return walkImport(rule, context);

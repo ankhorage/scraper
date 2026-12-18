@@ -57,15 +57,18 @@ const layoutBody = `<style>
 <div class="d" id="d"></div><div class="e" id="e"></div><div class="t" id="t"></div><div id="none"></div>
 <div class="themed" id="themed"></div><div class="dark-only" id="dark-only"></div>`;
 
-const secondary = createServer((_request, response) => {
+const fontFaceCss = `/* latin */\n@font-face{font-family:'Test';font-style:normal;font-weight:400;src:url(https://fonts.example.test/t.woff2) format('woff2');unicode-range:U+0000-00FF}`;
+
+const secondary = createServer((request, response) => {
   response.writeHead(200, { 'content-type': 'text/css' });
-  response.end('.hidden-rule{width:5px}');
+  response.end(request.url === '/fonts.css' ? fontFaceCss : '.hidden-rule{width:5px}');
 });
 
 const primary = createServer((request, response) => {
-  const crossOrigin = request.url === '/cross';
+  const crossOrigin = request.url === '/cross' || request.url === '/cross-fonts';
+  const sheet = request.url === '/cross-fonts' ? 'fonts.css' : 'x.css';
   const head = crossOrigin
-    ? `<link rel="stylesheet" href="http://127.0.0.1:${(secondary.address() as AddressInfo).port}/x.css"><style>.own{width:10px}</style>`
+    ? `<link rel="stylesheet" href="http://127.0.0.1:${(secondary.address() as AddressInfo).port}/${sheet}"><style>.own{width:10px}</style>`
     : '';
   const body = crossOrigin
     ? '<div class="own" id="own"></div><div style="width:1px !important" id="pinned"></div><div id="bare"></div>'
@@ -218,5 +221,15 @@ test('marks evidence unknown when an unreadable cross-origin stylesheet could ch
   expect(at('bare').background).toEqual({ kind: 'unknown' });
   expect(at('bare').colorScheme.variants).toBeNull();
   // Inline !important cannot be outranked by hidden author rules.
+  expect(at('pinned').layout.width).toEqual(authored('1px'));
+});
+
+test('keeps authored evidence when the only unreadable cross-origin stylesheet holds font faces', async () => {
+  const at = await captureElementsAsync('/cross-fonts', 1000);
+  expect(at('own').layout.width).toEqual(authored('10px'));
+  // Absence of a declaration is established again, and properties nobody authored stay unknown.
+  expect(at('own').layout.height).toEqual({ status: 'unknown' });
+  expect(at('bare').background).toEqual({ kind: 'transparent' });
+  expect(at('bare').colorScheme.variants).toEqual([]);
   expect(at('pinned').layout.width).toEqual(authored('1px'));
 });

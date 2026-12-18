@@ -55,12 +55,14 @@ export interface BrowserAuthoredMatch {
 /** Browser-local snapshot of every inspectable author rule of the current document. */
 export interface BrowserAuthoredIndex {
   readonly colorSchemeVariants: readonly ('dark' | 'light')[];
-  /** True when an applicable stylesheet could not be read, so hidden rules may exist. */
+  /** True when an applicable stylesheet could neither be read nor shown to be free of style rules. */
   readonly hasInaccessibleSheet: boolean;
   readonly layerCount: number;
   /** Precomputed matches for a bulk sweep; null when elements are matched one at a time. */
   readonly matches: null | WeakMap<Element, readonly BrowserAuthoredMatch[]>;
   readonly rules: readonly BrowserAuthoredRule[];
+  /** Addresses of every unreadable stylesheet; null stands for one that cannot be identified. */
+  readonly unreadableSheets: readonly (null | string)[];
 }
 
 /** The at-rule, layer, and nesting state inherited while walking a stylesheet. */
@@ -79,7 +81,7 @@ type BrowserAuthoredPendingRule = Omit<BrowserAuthoredRule, 'layer'> & {
 
 /** One fact collected while walking stylesheets, in source order. */
 export type BrowserAuthoredEntry =
-  | { readonly kind: 'inaccessible' }
+  | { readonly href: null | string; readonly kind: 'inaccessible' }
   | { readonly kind: 'layer'; readonly name: string }
   | { readonly kind: 'rule'; readonly rule: BrowserAuthoredPendingRule }
   | { readonly kind: 'scheme'; readonly scheme: 'dark' | 'light' };
