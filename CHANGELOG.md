@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.8.0
+
+### Minor Changes
+
+- d7d2a03: Resolve `var()` references in authored layout values through the effective custom-property cascade (inheritance, nested references, fallbacks, and applicable responsive conditions) and report them as `resolved` evidence next to the preserved authored literal; unprovable values stay unknown.
+
 ## 0.7.1
 
 ### Patch Changes
