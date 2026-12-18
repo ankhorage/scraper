@@ -16,6 +16,7 @@ import { installBrowserAuthoredResolution } from './installBrowserAuthoredResolu
 import { installBrowserAuthoredResolvedValue } from './installBrowserAuthoredResolvedValue.js';
 import { installBrowserAuthoredStyle } from './installBrowserAuthoredStyle.js';
 import { installBrowserAuthoredStyleRules } from './installBrowserAuthoredStyleRules.js';
+import { installBrowserAuthoredValue } from './installBrowserAuthoredValue.js';
 import { installBrowserAuthoredWalk } from './installBrowserAuthoredWalk.js';
 import { installBrowserSelectorList } from './installBrowserSelectorList.js';
 import { installBrowserSelectorSpecificity } from './installBrowserSelectorSpecificity.js';
@@ -41,6 +42,7 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredReferenceText);
   await page.evaluateOnNewDocument(installBrowserAuthoredReferences);
   await page.evaluateOnNewDocument(installBrowserAuthoredResolvedValue);
+  await page.evaluateOnNewDocument(installBrowserAuthoredValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);
   await page.evaluateOnNewDocument(installBrowserAuthoredStyle);
 };

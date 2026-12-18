@@ -282,10 +282,9 @@ const installBrowserElement = (): void => {
         (result, name) => {
           const value = element.getAttribute(name);
           if (value === null) return result;
-          const normalized =
-            name === 'href' || name === 'src' ? new URL(value, location.href).href : value;
-          const observedValue =
-            name === 'href' || name === 'src' ? normalized : normalized.slice(0, 256);
+          const isUrl = name === 'href' || name === 'src' || name === 'xlink:href';
+          const normalized = isUrl ? new URL(value, location.href).href : value;
+          const observedValue = isUrl ? normalized : normalized.slice(0, 256);
           return { ...result, [name]: observedValue };
         },
         {} as Record<string, string>,

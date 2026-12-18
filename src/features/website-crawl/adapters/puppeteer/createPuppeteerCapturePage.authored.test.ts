@@ -201,7 +201,16 @@ test('never serializes measured pixels as authored values', async () => {
 test('states each node background origin independently of its computed color', async () => {
   const at = await captureElementsAsync('/layout', 1000);
   expect(at('a').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)' });
-  expect(at('b').background).toEqual({ kind: 'theme', reference: '--brand' });
+  expect(at('b').background).toEqual({
+    declaration: {
+      condition: null,
+      resolved: { condition: null, status: 'resolved', value: '#ff0000' },
+      status: 'authored',
+      value: 'var(--brand)',
+    },
+    kind: 'theme',
+    reference: '--brand',
+  });
   expect(at('c').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)' });
   expect(at('t').background).toEqual({ kind: 'transparent' });
   expect(at('none').background).toEqual({ kind: 'transparent' });
