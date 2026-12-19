@@ -39,6 +39,36 @@ test('publishes authored evidence on the node observation without deriving it fr
   });
 });
 
+test('preserves visible glyph evidence on its source node observation', () => {
+  const glyph = {
+    color: 'rgb(217, 51, 58)',
+    fontFamily: '"Test Icon"',
+    fontSize: '20px',
+    fontSource: { status: 'absent' as const },
+    fontStyle: 'normal',
+    fontWeight: '900',
+    glyph: '',
+    pseudo: '::before' as const,
+    sourceRef: 'html:0/body:0/button:0',
+  };
+  const document = toWebsiteObservationDocument('https://example.test/', [
+    {
+      ...pageObservation,
+      elements: pageObservation.elements.map((element) =>
+        element.id === glyph.sourceRef ? { ...element, glyphs: [glyph] } : element,
+      ),
+    },
+  ]);
+  const button = document.pages[0]?.nodes.find((node) => node.sourceRef === glyph.sourceRef);
+
+  expect(button?.observations).toHaveLength(1);
+  expect(button?.observations[0]).toMatchObject({
+    glyphs: [glyph],
+    stateId: 'default',
+    viewportId: 'desktop',
+  });
+});
+
 const emptyCss = {
   alignContent: 'normal',
   alignItems: 'normal',
@@ -155,6 +185,7 @@ function element({
     authored: unknownAuthored,
     css: emptyCss,
     domChildIndex: 0,
+    glyphs: [],
     id,
     ...(parentId === undefined ? {} : { parentId }),
     rect: { height: 10, width: 10, x: 0, y: 0 },

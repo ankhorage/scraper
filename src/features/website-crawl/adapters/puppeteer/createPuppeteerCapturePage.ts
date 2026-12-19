@@ -20,6 +20,7 @@ import { extractDefaultElements } from './extractDefaultElements.js';
 import { extractPageObservation } from './extractPageObservation.js';
 import { installBrowserAnimationEvidence } from './installBrowserAnimationEvidence.js';
 import { installBrowserAuthoredEvidenceAsync } from './installBrowserAuthoredEvidenceAsync.js';
+import { installBrowserFontGlyphs } from './installBrowserFontGlyphs.js';
 import { installBrowserObservedAttribute } from './installBrowserObservedAttribute.js';
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
 import { installBrowserTextRuns } from './installBrowserTextRuns.js';
@@ -39,6 +40,7 @@ declare global {
     element: Element,
     authoredIndex?: BrowserAuthoredIndex,
   ) => ElementObservation;
+  var __ankhorageScraperExtractFontGlyphs: (element: Element) => ElementObservation['glyphs'];
   var __ankhorageScraperIsObservedAttribute: (name: string) => boolean;
 }
 /*** Create the Puppeteer edge adapter used to collect serializable browser evidence. */
@@ -151,6 +153,7 @@ const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserCss);
   await page.evaluateOnNewDocument(installBrowserAnimationEvidence);
   await installBrowserAuthoredEvidenceAsync(page);
+  await page.evaluateOnNewDocument(installBrowserFontGlyphs);
   await page.evaluateOnNewDocument(installBrowserObservedAttribute);
   await page.evaluateOnNewDocument(installBrowserRelevantState);
   await page.evaluateOnNewDocument(installBrowserElement);
@@ -294,6 +297,7 @@ const installBrowserElement = (): void => {
       authored: globalThis.__ankhorageScraperExtractAuthored(element, authoredIndex),
       css: globalThis.__ankhorageScraperExtractCss(style),
       domChildIndex: [...parent.childNodes].indexOf(element),
+      glyphs: globalThis.__ankhorageScraperExtractFontGlyphs(element),
       id: globalThis.__ankhorageScraperElementPath(element),
       ...(element.parentElement
         ? { parentId: globalThis.__ankhorageScraperElementPath(element.parentElement) }
