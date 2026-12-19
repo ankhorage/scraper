@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.9.1
+
+### Patch Changes
+
+- 18a0578: Capture source-authored divider sides and visible font glyph evidence.
+
 ## 0.9.0
 
 ### Minor Changes

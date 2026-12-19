@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.0",
+      "value": "v0.9.1",
       "color": "cb3837"
     },
     {
@@ -286,6 +286,7 @@
         "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAnimationEvidence.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserObservedAttribute.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserTextRuns.ts",
@@ -557,6 +558,14 @@
       ],
       "exports": [
         "installBrowserAuthoredWalk"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "installBrowserFontGlyphs"
       ]
     },
     {
@@ -1189,7 +1198,7 @@
       "modulePath": "src/types/public.ts",
       "sourceLocation": {
         "filePath": "src/types/public.ts",
-        "line": 178,
+        "line": 181,
         "column": 1
       },
       "exportPaths": [
@@ -2099,7 +2108,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 80,
+        "line": 87,
         "column": 7
       }
     },
@@ -2110,7 +2119,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 84,
+        "line": 91,
         "column": 7
       }
     },
@@ -2121,7 +2130,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 100,
+        "line": 107,
         "column": 7
       }
     },
@@ -2132,7 +2141,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
-        "line": 127,
+        "line": 134,
         "column": 7
       }
     },
@@ -2286,7 +2295,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 45,
+        "line": 47,
         "column": 14
       }
     },
@@ -2297,7 +2306,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 88,
+        "line": 90,
         "column": 7
       }
     },
@@ -2308,7 +2317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 138,
+        "line": 140,
         "column": 7
       }
     },
@@ -2319,7 +2328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 146,
+        "line": 148,
         "column": 7
       }
     },
@@ -2330,7 +2339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 160,
+        "line": 163,
         "column": 7
       }
     },
@@ -2341,7 +2350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 181,
+        "line": 184,
         "column": 7
       }
     },
@@ -2352,7 +2361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 219,
+        "line": 222,
         "column": 7
       }
     },
@@ -2363,7 +2372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 248,
+        "line": 251,
         "column": 7
       }
     },
@@ -2374,7 +2383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 268,
+        "line": 271,
         "column": 7
       }
     },
@@ -2682,7 +2691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 31,
+        "line": 33,
         "column": 9
       }
     },
@@ -2693,7 +2702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 34,
+        "line": 36,
         "column": 9
       }
     },
@@ -2902,8 +2911,41 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
-        "line": 13,
+        "line": 17,
         "column": 14
+      }
+    },
+    {
+      "name": "borderSide",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "isAuthoredBorder",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "line": 20,
+        "column": 9
+      }
+    },
+    {
+      "name": "divider",
+      "description": "Retain each resolved physical border side without deriving it from a rendered rectangle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "line": 23,
+        "column": 9
       }
     },
     {
@@ -2913,7 +2955,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
-        "line": 15,
+        "line": 34,
         "column": 9
       }
     },
@@ -3024,6 +3066,72 @@
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts",
         "line": 50,
+        "column": 9
+      }
+    },
+    {
+      "name": "installBrowserFontGlyphs",
+      "description": "Install visible text and generated-content glyph extraction in the browser context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
+      "name": "isVisible",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 11,
+        "column": 9
+      }
+    },
+    {
+      "name": "observation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "textGlyphs",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 20,
+        "column": 9
+      }
+    },
+    {
+      "name": "pseudoContent",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 36,
+        "column": 9
+      }
+    },
+    {
+      "name": "pseudoGlyphs",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "line": 46,
         "column": 9
       }
     },
@@ -3353,7 +3461,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
-        "line": 229,
+        "line": 230,
         "column": 7
       }
     },
@@ -3727,7 +3835,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "line": 142,
+        "line": 172,
         "column": 1
       }
     },
@@ -3815,7 +3923,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 154,
+        "line": 155,
         "column": 7
       }
     },
@@ -3826,7 +3934,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 186,
+        "line": 187,
         "column": 7
       }
     },
@@ -3837,7 +3945,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 203,
+        "line": 205,
         "column": 7
       }
     },
@@ -3848,7 +3956,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 221,
+        "line": 223,
         "column": 7
       }
     },
@@ -3859,7 +3967,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 247,
+        "line": 249,
         "column": 7
       }
     },
@@ -3870,7 +3978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 257,
+        "line": 259,
         "column": 7
       }
     },
@@ -3881,7 +3989,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 261,
+        "line": 263,
         "column": 7
       }
     },
@@ -3892,7 +4000,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 278,
+        "line": 280,
         "column": 7
       }
     },
@@ -3903,7 +4011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 285,
+        "line": 287,
         "column": 7
       }
     },
@@ -3914,7 +4022,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 288,
+        "line": 290,
         "column": 7
       }
     },
@@ -3925,7 +4033,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 301,
+        "line": 303,
         "column": 7
       }
     },
@@ -3936,7 +4044,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 308,
+        "line": 310,
         "column": 7
       }
     },
@@ -5158,6 +5266,11 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -7459,6 +7572,24 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
+        "toSymbol": "createPuppeteerCapturePage",
+        "callExpression": "createPuppeteerCapturePage",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
+        "toSymbol": "capturePageAsync",
+        "callExpression": "capture.capturePageAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts",
+        "toSymbol": "closeAsync",
+        "callExpression": "capture.closeAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.customProperties.test.ts",
         "toSymbol": "createServer",
         "callExpression": "createServer",
@@ -7868,6 +7999,12 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toSymbol": "__ankhorageScraperExtractFontGlyphs",
+        "callExpression": "globalThis.__ankhorageScraperExtractFontGlyphs",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toSymbol": "__ankhorageScraperElementPath",
         "callExpression": "globalThis.__ankhorageScraperElementPath",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
@@ -8245,6 +8382,30 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts"
       },
       {
+        "fromSymbol": "borderSide",
+        "toSymbol": "__ankhorageScraperAuthoredValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "toSymbol": "borderSide",
+        "callExpression": "borderSide",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "toSymbol": "isAuthoredBorder",
+        "callExpression": "isAuthoredBorder",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "divider",
+        "toSymbol": "__ankhorageScraperAuthoredValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
         "toSymbol": "__ankhorageScraperAuthoredBackground",
         "callExpression": "globalThis.__ankhorageScraperAuthoredBackground",
@@ -8260,6 +8421,12 @@
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
         "toSymbol": "rendered",
         "callExpression": "rendered",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
+        "toSymbol": "divider",
+        "callExpression": "divider",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts"
       },
       {
@@ -8375,6 +8542,42 @@
         "toSymbol": "walkRule",
         "callExpression": "walkRule",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts"
+      },
+      {
+        "fromSymbol": "observation",
+        "toSymbol": "__ankhorageScraperElementPath",
+        "callExpression": "globalThis.__ankhorageScraperElementPath",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "toSymbol": "observation",
+        "callExpression": "observation",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "toSymbol": "isVisible",
+        "callExpression": "isVisible",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "toSymbol": "pseudoContent",
+        "callExpression": "pseudoContent",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "toSymbol": "textGlyphs",
+        "callExpression": "textGlyphs",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts",
+        "toSymbol": "pseudoGlyphs",
+        "callExpression": "pseudoGlyphs",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserFontGlyphs.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserRelevantState.ts",
