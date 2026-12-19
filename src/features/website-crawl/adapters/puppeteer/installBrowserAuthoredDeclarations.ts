@@ -14,7 +14,7 @@ declare global {
 export const installBrowserAuthoredDeclarations = (): void => {
   /** Tracked longhands paired with shorthands that can state them where no longhand exists. */
   const tracked =
-    'align-items aspect-ratio background-color border-color border-style border-width color-scheme flex-basis flex-direction flex-grow flex-shrink flex-wrap gap grid-template-columns height justify-content max-width min-width object-fit object-position width'
+    'align-items aspect-ratio background-color border-color border-style border-width border-top-color border-top-style border-top-width border-right-color border-right-style border-right-width border-bottom-color border-bottom-style border-bottom-width border-left-color border-left-style border-left-width color-scheme flex-basis flex-direction flex-grow flex-shrink flex-wrap gap grid-template-columns height justify-content max-width min-width object-fit object-position width'
       .split(' ')
       .map((property) => property as AuthoredProperty);
   const shorthands = new Map<AuthoredProperty, readonly string[]>([
@@ -22,6 +22,8 @@ export const installBrowserAuthoredDeclarations = (): void => {
     ['border-color', ['border']],
     ['border-style', ['border']],
     ['border-width', ['border']],
+    // prettier-ignore
+    ...(['top', 'right', 'bottom', 'left'] as const).flatMap((side) => [['color', 'style', 'width'] as const].flatMap(([part]) => [[`border-${side}-${part}` as AuthoredProperty, [`border-${side}`, 'border']] as const])),
     ['flex-basis', ['flex']],
     ['flex-grow', ['flex']],
     ['flex-shrink', ['flex']],
@@ -39,13 +41,10 @@ export const installBrowserAuthoredDeclarations = (): void => {
         property,
         value: style.getPropertyValue(property).trim(),
       }));
-  /** Longhands in the order the three-value `flex` shorthand states them. */
   const flexOrder = ['flex-grow', 'flex-shrink', 'flex-basis'];
-  /** The token that states one longhand in a `flex` shorthand kept unexpanded by `var()`. */
   const flexToken = (style: CSSStyleDeclaration, property: string): null | string => {
     const text = style.getPropertyValue('flex').trim();
     const tokens = /var\(/i.test(text) ? globalThis.__ankhorageScraperTopLevelTokens(text) : [];
-    // Fewer values leave the position of each token to the substituted value types.
     return tokens.length === 3 ? (tokens.at(flexOrder.indexOf(property)) ?? null) : null;
   };
   globalThis.__ankhorageScraperReadAuthoredDeclarations = (style) => [

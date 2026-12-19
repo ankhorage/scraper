@@ -93,6 +93,7 @@ import type {
   WebsiteAnimationEvidence,
   WebsiteAuthoredStyle,
   WebsiteComputedCss,
+  WebsiteFontGlyphObservation,
   WebsiteObservationDocument,
   WebsiteRecognitionDocument,
 } from '@ankhorage/contracts/website';
@@ -114,6 +115,8 @@ export interface ElementObservation {
   readonly css: CssObservation;
   /** Zero-based index in the parent's complete browser childNodes sequence. */
   readonly domChildIndex: number;
+  /** Visible text and generated-content glyphs with their browser-computed typography. */
+  readonly glyphs: readonly WebsiteFontGlyphObservation[];
   readonly id: string;
   readonly rect: {
     readonly height: number;

@@ -37,6 +37,11 @@ const layoutBody = `<style>
   .d{background:inherit}
   .e{background-image:linear-gradient(red,blue)}
   .t{background-color:transparent}
+  :root{--divider-color:rgb(217, 51, 58)}
+  .divider{border:1px solid rgb(217, 51, 58);border-top-color:var(--divider-color);border-right:3px dashed rgb(0, 0, 255)}
+  @media (min-width:700px){.divider{border-top-width:2px}}
+  .icon::before{color:rgb(217, 51, 58);content:'\\f3cd';font-family:'Test Icon';font-size:20px;font-style:normal;font-weight:900}
+  .direct-icon{color:rgb(217, 51, 58);font-family:'Test Icon';font-size:20px;font-style:normal;font-weight:900}
   :root{--brand:#ff0000}
   .themed{color-scheme:dark}
   @media (prefers-color-scheme:dark){.dark-only{background-color:#000}}
@@ -55,6 +60,8 @@ const layoutBody = `<style>
 <div style="width:20px !important" class="important" id="inline-important"></div>
 <div class="a" id="a"></div><div class="b" id="b"></div><div class="c" id="c"></div>
 <div class="d" id="d"></div><div class="e" id="e"></div><div class="t" id="t"></div><div id="none"></div>
+<div class="divider" id="divider"></div><i class="icon" id="icon" aria-hidden="true"></i>
+<span class="direct-icon" id="direct-icon">★</span>
 <div class="themed" id="themed"></div><div class="dark-only" id="dark-only"></div>`;
 
 const fontFaceCss = `/* latin */\n@font-face{font-family:'Test';font-style:normal;font-weight:400;src:url(https://fonts.example.test/t.woff2) format('woff2');unicode-range:U+0000-00FF}`;
@@ -73,7 +80,7 @@ const primary = createServer((request, response) => {
   const body = crossOrigin
     ? '<div class="own" id="own"></div><div style="width:1px !important" id="pinned"></div><div id="bare"></div>'
     : layoutBody;
-  response.writeHead(200, { 'content-type': 'text/html' });
+  response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
   response.end(`<!doctype html><html><head>${head}</head><body>${body}</body></html>`);
 });
 
@@ -189,6 +196,85 @@ test('reports the base declaration when a responsive declaration does not apply 
   expect(at('grid').layout.gridTemplateColumns).toEqual(
     authored('1fr', '@media (max-width: 600px)'),
   );
+});
+
+test('retains effective authored divider evidence for each physical side', async () => {
+  const at = await captureElementsAsync('/layout', 1000);
+  expect(at('divider').divider.sides).toEqual({
+    bottom: {
+      color: authored('rgb(217, 51, 58)'),
+      style: authored('solid'),
+      width: authored('1px'),
+    },
+    left: {
+      color: authored('rgb(217, 51, 58)'),
+      style: authored('solid'),
+      width: authored('1px'),
+    },
+    right: {
+      color: authored('rgb(0, 0, 255)'),
+      style: authored('dashed'),
+      width: authored('3px'),
+    },
+    top: {
+      color: {
+        condition: null,
+        resolved: { condition: null, status: 'resolved', value: 'rgb(217, 51, 58)' },
+        status: 'authored',
+        value: 'var(--divider-color)',
+      },
+      style: authored('solid'),
+      width: authored('2px', '@media (min-width: 700px)'),
+    },
+  });
+});
+
+test('retains visible pseudo glyph literals and computed typography without inventing a font source', async () => {
+  const capture = await createPuppeteerCapturePage({
+    allowPrivateHostsForTests: true,
+    launchArguments: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+  });
+  try {
+    const page = await capture.capturePageAsync({
+      isNavigationAllowedAsync: () => Promise.resolve(true),
+      maxBytes: 100_000,
+      origin,
+      timeoutMs: 10_000,
+      url: `${origin}/layout`,
+      viewport: { height: 800, id: 'desktop', width: 1000 },
+    });
+    const icon = page.elements.find((element) => element.attributes.id === 'icon');
+    const directIcon = page.elements.find((element) => element.attributes.id === 'direct-icon');
+    if (!icon || !directIcon) throw new Error('Missing font glyph fixture elements.');
+    expect(icon.glyphs).toEqual([
+      {
+        color: 'rgb(217, 51, 58)',
+        fontFamily: '"Test Icon"',
+        fontSize: '20px',
+        fontSource: { status: 'absent' },
+        fontStyle: 'normal',
+        fontWeight: '900',
+        glyph: '',
+        pseudo: '::before',
+        sourceRef: icon.id,
+      },
+    ]);
+    expect(directIcon.glyphs).toEqual([
+      {
+        color: 'rgb(217, 51, 58)',
+        fontFamily: '"Test Icon"',
+        fontSize: '20px',
+        fontSource: { status: 'absent' },
+        fontStyle: 'normal',
+        fontWeight: '900',
+        glyph: '★',
+        pseudo: null,
+        sourceRef: directIcon.id,
+      },
+    ]);
+  } finally {
+    await capture.closeAsync();
+  }
 });
 
 test('never serializes measured pixels as authored values', async () => {

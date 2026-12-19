@@ -207,6 +207,7 @@ const canonicalCaptureAsync = ({
         authored: unknownAuthored,
         css: emptyCss,
         domChildIndex: 0,
+        glyphs: [],
         id: 'html:0/body:1/a:0',
         parentId: 'html:0/body:1',
         rect: { height: 20, width: 100, x: 0, y: 0 },
