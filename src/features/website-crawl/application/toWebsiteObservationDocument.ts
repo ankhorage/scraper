@@ -264,14 +264,27 @@ const assetFor = (url: string, pages: readonly PageObservation[]) => {
   const elements = pages.flatMap((page) => page.elements);
   const tagNames = new Map(elements.map((element) => [element.id, element.tagName]));
   const sourceElements = elements.filter((element) => mediaSource(element) === url);
+  const fontSourceRefs = elements.flatMap((element) =>
+    element.glyphs
+      .filter(
+        (glyph) =>
+          glyph.fontSource.status === 'verified' && glyph.fontSource.asset.mediaId === hash(url),
+      )
+      .map((glyph) => glyph.sourceRef),
+  );
+  const isFontAsset = pages.some((page) => page.fontAssets?.includes(url));
   return {
     contentType: null,
     id: hash(url),
-    kind: mediaKind(
-      sourceElements[0]?.tagName ?? 'img',
-      tagNames.get(sourceElements[0]?.parentId ?? ''),
-    ),
-    sourceRefs: sourceElements.map((element) => element.id),
+    kind: isFontAsset
+      ? 'document'
+      : mediaKind(
+          sourceElements[0]?.tagName ?? 'img',
+          tagNames.get(sourceElements[0]?.parentId ?? ''),
+        ),
+    sourceRefs: isFontAsset
+      ? [...new Set(fontSourceRefs)].sort()
+      : sourceElements.map((element) => element.id),
     url,
   };
 };

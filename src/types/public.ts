@@ -157,6 +157,8 @@ export interface PageObservation {
   readonly url: string;
   readonly viewport: CrawlViewport;
   readonly dynamicElements?: readonly DynamicElementEvidence[];
+  /** Loaded CSS font resources that have browser-observed source evidence. */
+  readonly fontAssets?: readonly string[];
 }
 
 export interface CrawlDiagnostic {
