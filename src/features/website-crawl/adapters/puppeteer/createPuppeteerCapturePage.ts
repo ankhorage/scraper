@@ -109,7 +109,7 @@ const capturePageAsync = async (
     );
     await assertPuppeteerPublicUrlAsync(page.url(), options);
     await assertPuppeteerBoundedDocumentAsync(page, input.maxBytes);
-    return extractPuppeteerPageObservationAsync(page, input, response?.status() ?? 0);
+    return await extractPuppeteerPageObservationAsync(page, input, response?.status() ?? 0);
   } finally {
     await page.close();
   }
