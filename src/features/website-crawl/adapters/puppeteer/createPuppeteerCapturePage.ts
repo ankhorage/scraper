@@ -13,13 +13,12 @@ import { assertPuppeteerBoundedDocumentAsync } from './assertPuppeteerBoundedDoc
 import { assertPuppeteerPublicUrlAsync } from './assertPuppeteerPublicUrlAsync.js';
 import { blockPuppeteerUnsafeRequestsAsync } from './blockPuppeteerUnsafeRequestsAsync.js';
 import type { LayoutCss, VisualCss } from './browserExtractionTypes.js';
-import { captureDynamicElementsAsync } from './captureDynamicElementsAsync.js';
-import { clearUnreadableStyleSheetsAsync } from './clearUnreadableStyleSheetsAsync.js';
 import { discoverBreakpointsAsync } from './discoverBreakpointsAsync.js';
-import { extractDefaultElements } from './extractDefaultElements.js';
-import { extractPageObservation } from './extractPageObservation.js';
+import { extractPuppeteerPageObservationAsync } from './extractPuppeteerPageObservationAsync.js';
 import { installBrowserAnimationEvidence } from './installBrowserAnimationEvidence.js';
 import { installBrowserAuthoredEvidenceAsync } from './installBrowserAuthoredEvidenceAsync.js';
+import { installBrowserFontFaceReaders } from './installBrowserFontFaceReaders.js';
+import { installBrowserFontGlyphResolver } from './installBrowserFontGlyphResolver.js';
 import { installBrowserFontGlyphs } from './installBrowserFontGlyphs.js';
 import { installBrowserObservedAttribute } from './installBrowserObservedAttribute.js';
 import { installBrowserRelevantState } from './installBrowserRelevantState.js';
@@ -110,32 +109,12 @@ const capturePageAsync = async (
     );
     await assertPuppeteerPublicUrlAsync(page.url(), options);
     await assertPuppeteerBoundedDocumentAsync(page, input.maxBytes);
-    const elements = await measureCrawlPhaseAsync(
-      input.timing,
-      'dom-extraction',
-      async () => {
-        await clearUnreadableStyleSheetsAsync(page);
-        return page.evaluate(extractDefaultElements);
-      },
-      input.viewport.id,
-    );
-    const dynamicElements = await captureDynamicElementsAsync(
-      page,
-      input.timeoutMs,
-      input.dynamicCapture,
-      input.timing,
-      input.viewport.id,
-    );
-    return page.evaluate(extractPageObservation, {
-      dynamicElements,
-      elements,
-      statusCode: response?.status() ?? 0,
-      viewport: input.viewport,
-    });
+    return await extractPuppeteerPageObservationAsync(page, input, response?.status() ?? 0);
   } finally {
     await page.close();
   }
 };
+
 /*** Install the request boundary that authorizes each browser document navigation. */
 const configurePuppeteerCaptureNavigationAsync = async (
   page: Page,
@@ -153,6 +132,8 @@ const installBrowserExtractionAsync = async (page: Page): Promise<void> => {
   await page.evaluateOnNewDocument(installBrowserCss);
   await page.evaluateOnNewDocument(installBrowserAnimationEvidence);
   await installBrowserAuthoredEvidenceAsync(page);
+  await page.evaluateOnNewDocument(installBrowserFontFaceReaders);
+  await page.evaluateOnNewDocument(installBrowserFontGlyphResolver);
   await page.evaluateOnNewDocument(installBrowserFontGlyphs);
   await page.evaluateOnNewDocument(installBrowserObservedAttribute);
   await page.evaluateOnNewDocument(installBrowserRelevantState);

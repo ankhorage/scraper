@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import { expect, test } from 'bun:test';
 
 import type { PageObservation } from '../../../types/public.js';
@@ -66,6 +68,43 @@ test('preserves visible glyph evidence on its source node observation', () => {
     glyphs: [glyph],
     stateId: 'default',
     viewportId: 'desktop',
+  });
+});
+
+test('links a verified glyph only to its retained canonical font asset', () => {
+  const fontUrl = 'https://example.test/fonts/test-icon.woff2';
+  const fontId = createHash('sha256').update(fontUrl).digest('hex').slice(0, 24);
+  const glyph = {
+    color: 'rgb(217, 51, 58)',
+    fontFamily: 'Test Icon',
+    fontSize: '20px',
+    fontSource: { asset: { mediaId: fontId }, status: 'verified' as const },
+    fontStyle: 'normal',
+    fontWeight: '900',
+    glyph: '',
+    pseudo: '::before' as const,
+    sourceRef: 'html:0/body:0/button:0',
+  };
+  const document = toWebsiteObservationDocument('https://example.test/', [
+    {
+      ...pageObservation,
+      assets: [...pageObservation.assets, fontUrl],
+      elements: pageObservation.elements.map((element) =>
+        element.id === glyph.sourceRef ? { ...element, glyphs: [glyph] } : element,
+      ),
+      fontAssets: [fontUrl],
+    },
+  ]);
+  const [page] = document.pages;
+  const button = page?.nodes.find((node) => node.sourceRef === glyph.sourceRef);
+  const asset = page?.assets.find((candidate) => candidate.id === fontId);
+
+  expect(button?.observations[0]?.glyphs).toEqual([glyph]);
+  expect(asset).toMatchObject({
+    id: glyph.fontSource.asset.mediaId,
+    kind: 'document',
+    sourceRefs: [glyph.sourceRef],
+    url: fontUrl,
   });
 });
 

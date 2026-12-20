@@ -36,12 +36,13 @@ const readHeadersAsync = async (session: CDPSession): Promise<readonly SheetHead
 };
 
 /*** Show from the browser's own stylesheet text that unreadable cross-origin sheets hold only font faces, then record their addresses so the cascade need not treat them as hidden style rules. Sheets that cannot be matched or verified stay unreadable. */
-export const clearUnreadableStyleSheetsAsync = async (page: Page): Promise<void> => {
-  const unreadable = await page.evaluate(
-    () => globalThis.__ankhorageScraperBuildAuthoredIndex(false).unreadableSheets,
-  );
+export const clearUnreadableStyleSheetsAsync = async (page: Page): Promise<readonly string[]> => {
+  const { fontAssets, unreadable } = await page.evaluate(() => ({
+    fontAssets: globalThis.__ankhorageScraperReadFontAssetUrls(),
+    unreadable: globalThis.__ankhorageScraperBuildAuthoredIndex(false).unreadableSheets,
+  }));
   const hrefs = [...new Set(unreadable.filter((href): href is string => href !== null))];
-  if (hrefs.length === 0 || hrefs.length > maxSheets) return;
+  if (hrefs.length === 0 || hrefs.length > maxSheets) return fontAssets;
   const session = await page.createCDPSession();
   try {
     const headers = await readHeadersAsync(session);
@@ -60,4 +61,5 @@ export const clearUnreadableStyleSheetsAsync = async (page: Page): Promise<void>
   } finally {
     await session.detach();
   }
+  return fontAssets;
 };
