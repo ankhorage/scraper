@@ -251,8 +251,36 @@ const collectNavigation = (pages: readonly PageObservation[]) => {
   return links.reduce<WebsitePageObservation['navigation']>((navigation, element) => {
     const url = element.attributes.href;
     if (!url || navigation.some((item) => item.url === url)) return navigation;
-    return [...navigation, { id: hash(url), label: element.text, sourceRef: element.id, url }];
+    return [
+      ...navigation,
+      {
+        ...(isCurrentPageNavigation(element, pages) ? { currentPageColor: element.css.color } : {}),
+        id: hash(url),
+        label: element.text,
+        sourceRef: element.id,
+        url,
+      },
+    ];
   }, []);
+};
+
+/*** Recognize the portable current-page semantics exposed by a link or one of its DOM ancestors. */
+const isCurrentPageNavigation = (
+  element: PageObservation['elements'][number],
+  pages: readonly PageObservation[],
+): boolean => {
+  const elements = new Map(pages.flatMap((page) => page.elements).map((candidate) => [candidate.id, candidate]));
+  const current = (candidate: PageObservation['elements'][number]): boolean =>
+    candidate.attributes['aria-current'] !== undefined ||
+    /(?:^|\s)current[-_]menu[-_]item(?:\s|$)|(?:^|\s)current[-_]page[-_]item(?:\s|$)/.test(
+      candidate.attributes.class ?? '',
+    );
+  let candidate: PageObservation['elements'][number] | undefined = element;
+  while (candidate !== undefined) {
+    if (current(candidate)) return true;
+    candidate = candidate.parentId === undefined ? undefined : elements.get(candidate.parentId);
+  }
+  return false;
 };
 
 /*** Deduplicate media assets while retaining the exact observed source references. */

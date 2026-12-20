@@ -32,6 +32,35 @@ test('preserves ARIA relationships, structured attributes, media kinds, and SVG 
   ]);
 });
 
+test('retains the computed color of a source-bound current-page navigation item', () => {
+  const current = element({
+    attributes: { class: 'menu-item current-menu-item' },
+    id: 'html:0/body:0/li:1',
+    parentId: 'html:0/body:0',
+    tagName: 'li',
+  });
+  const link = {
+    ...element({
+      attributes: { href: 'https://example.test/current' },
+      id: 'html:0/body:0/li:1/a:0',
+      parentId: current.id,
+      tagName: 'a',
+    }),
+    css: { ...emptyCss, color: 'rgb(121, 46, 147)' },
+  };
+  const [page] = toWebsiteObservationDocument('https://example.test/', [
+    { ...pageObservation, elements: [...pageObservation.elements, current, link] },
+  ]).pages;
+
+  expect(page?.navigation).toContainEqual(
+    expect.objectContaining({
+      currentPageColor: 'rgb(121, 46, 147)',
+      sourceRef: link.id,
+      url: link.attributes.href,
+    }),
+  );
+});
+
 test('publishes authored evidence on the node observation without deriving it from rects', () => {
   const [page] = toWebsiteObservationDocument('https://example.test/', [pageObservation]).pages;
   const observations = page?.nodes.flatMap((node) => node.observations) ?? [];
