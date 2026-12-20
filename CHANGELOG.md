@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.9.2
+
+### Patch Changes
+
+- aadf219: Retain browser-verified font assets and associate observed glyphs only with their canonical media records.
+
 ## 0.9.1
 
 ### Patch Changes
