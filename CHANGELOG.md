@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.10.0
+
+### Minor Changes
+
+- 616df2b: Capture the computed foreground color of current-page navigation items.
+
 ## 0.9.2
 
 ### Patch Changes

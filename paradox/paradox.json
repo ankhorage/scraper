@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.2",
+      "value": "v0.10.0",
       "color": "cb3837"
     },
     {
@@ -685,6 +685,25 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/application/collectNavigation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-crawl/application/collectNavigation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "collectNavigation"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -837,12 +856,16 @@
         "src/features/website-crawl/application/unknownAuthored.ts",
         "src/types/public.ts"
       ],
-      "exports": []
+      "exports": [
+        "navigationElement",
+        "pageObservation"
+      ]
     },
     {
       "path": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-crawl/application/collectNavigation.ts",
         "src/types/public.ts"
       ],
       "exports": [
@@ -3530,6 +3553,50 @@
       }
     },
     {
+      "name": "collectNavigation",
+      "description": "Deduplicate navigation targets while retaining a semantically current source when one exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.ts",
+        "line": 8,
+        "column": 14
+      }
+    },
+    {
+      "name": "isCurrentPageNavigation",
+      "description": "Recognize current-page semantics on a link or its DOM ancestors without URL or color inference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.ts",
+        "line": 40,
+        "column": 7
+      }
+    },
+    {
+      "name": "current",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.ts",
+        "line": 44,
+        "column": 9
+      }
+    },
+    {
+      "name": "hash",
+      "description": "Create a stable short identifier without exporting raw source content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.ts",
+        "line": 59,
+        "column": 7
+      }
+    },
+    {
       "name": "testRobotsExclusionAsync",
       "description": null,
       "see": [],
@@ -3970,13 +4037,24 @@
       }
     },
     {
+      "name": "navigationElement",
+      "description": "Create a navigation link with directly observed default-state foreground color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "line": 239,
+        "column": 1
+      }
+    },
+    {
       "name": "toWebsiteObservationDocument",
       "description": "Convert browser facts into the published portable website observation document.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 14,
+        "line": 15,
         "column": 14
       }
     },
@@ -3998,7 +4076,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 54,
+        "line": 53,
         "column": 7
       }
     },
@@ -4009,7 +4087,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 65,
+        "line": 63,
         "column": 7
       }
     },
@@ -4020,7 +4098,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 77,
+        "line": 74,
         "column": 7
       }
     },
@@ -4031,7 +4109,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 117,
+        "line": 113,
         "column": 7
       }
     },
@@ -4042,7 +4120,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 138,
+        "line": 133,
         "column": 7
       }
     },
@@ -4053,7 +4131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 155,
+        "line": 149,
         "column": 7
       }
     },
@@ -4064,7 +4142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 187,
+        "line": 180,
         "column": 7
       }
     },
@@ -4075,7 +4153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 205,
+        "line": 197,
         "column": 7
       }
     },
@@ -4086,18 +4164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 223,
-        "column": 7
-      }
-    },
-    {
-      "name": "collectNavigation",
-      "description": "Deduplicate source-linked navigation observations while preserving DOM order.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 249,
+        "line": 214,
         "column": 7
       }
     },
@@ -4108,7 +4175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 259,
+        "line": 239,
         "column": 7
       }
     },
@@ -4119,7 +4186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 263,
+        "line": 242,
         "column": 7
       }
     },
@@ -4130,7 +4197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 293,
+        "line": 272,
         "column": 7
       }
     },
@@ -4141,7 +4208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 300,
+        "line": 279,
         "column": 7
       }
     },
@@ -4152,7 +4219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 303,
+        "line": 282,
         "column": 7
       }
     },
@@ -4163,7 +4230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 316,
+        "line": 294,
         "column": 7
       }
     },
@@ -4174,7 +4241,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 323,
+        "line": 300,
         "column": 7
       }
     },
@@ -4944,6 +5011,21 @@
         "sourcePath": "src/cli/commands/crawl.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toPath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/collectNavigation.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts"
@@ -5146,6 +5228,11 @@
       {
         "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
         "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toPath": "src/features/website-crawl/application/collectNavigation.ts",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
@@ -6226,6 +6313,54 @@
         "sourcePath": "src/cli/commands/crawl.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "navigationElement",
+        "callExpression": "navigationElement",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "toWebsiteObservationDocument",
+        "callExpression": "toWebsiteObservationDocument",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.ts",
+        "toSymbol": "isCurrentPageNavigation",
+        "callExpression": "isCurrentPageNavigation",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.ts",
+        "toSymbol": "hash",
+        "callExpression": "hash",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
+        "fromSymbol": "isCurrentPageNavigation",
+        "toSymbol": "current",
+        "callExpression": "current",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
+        "fromSymbol": "hash",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/application/crawlWebsiteAsync.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -6725,6 +6860,12 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "toSymbol": "element",
+        "callExpression": "element",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
+      },
+      {
+        "fromSymbol": "navigationElement",
         "toSymbol": "element",
         "callExpression": "element",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
