@@ -7,7 +7,7 @@
       "dependencies": {
         "@ankhorage/ankh": "^0.13.7",
         "@ankhorage/capability": "^0.2.3",
-        "@ankhorage/contracts": "^29.17.0",
+        "@ankhorage/contracts": "^29.22.1",
         "@ankhorage/rules-design": "^0.12.2",
         "puppeteer": "^24.4.0",
         "typescript": "~6.0.3",
@@ -37,7 +37,7 @@
 
     "@ankhorage/connection": ["@ankhorage/connection@0.3.0", "", {}, "sha512-pxXaBy8eTtBdUpbCDzh+MKc/F/br+w1tpWb/gZqB+Q3WRPy9ADZzE7rICXqb9IIzez3C5D62zSbF75xCzEonBw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@29.18.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.4.0", "@ankhorage/utility": "^1.14.0" } }, "sha512-QaqvJpQo2Y11QH8Egi3MnCrjm43ik1w6ppXtwqNhVXGaRxpuGxxD4pShhlhMsHroNe3UP4iGC+VIsgjNRh7etw=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@29.22.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.4.3", "@ankhorage/utility": "^1.14.0" } }, "sha512-zq+Awdkcbomy87lZJoZzStY983vvmF5N6MXp0MihobHNeT/jhc/HN9/tDOUX3K88u4keej67TqKcpMZ8R0nGjg=="],
 
     "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.4", "", { "dependencies": { "@ankhorage/contracts": "^29.18.1" } }, "sha512-vjfDLkSt/uIPiH9TGX+G6ZHir/ji5UyjtrDEm5xRICqc1ZWIqY5QaeymjqNStG+03rHIiQbkVjr6ZNTvzypzqg=="],
 
@@ -85,7 +85,7 @@
 
     "@ankhorage/social": ["@ankhorage/social@0.7.0", "", {}, "sha512-2ntqGLqeMKGhmIdlDNLmTMybfFRv0sULNzlPmXSow2V7d/7LDW5inbtxH0TWj2p+OdvhNmBYe58bS3d/rS5O9w=="],
 
-    "@ankhorage/structure": ["@ankhorage/structure@0.4.0", "", { "dependencies": { "@ankhorage/utility": "^1.14.0" }, "peerDependencies": { "typescript": "^6.0.3" }, "optionalPeers": ["typescript"] }, "sha512-YuCyOS2CwBQK7L9Nn8L5wQrB6Uzzw13rzkr6cHxlMPK+Xc0dgwCxgdm67svW9aR7G9/tYBEMGK6N5cc++6gYpg=="],
+    "@ankhorage/structure": ["@ankhorage/structure@0.4.3", "", { "dependencies": { "@ankhorage/utility": "^1.14.0" }, "peerDependencies": { "typescript": "^6.0.3" }, "optionalPeers": ["typescript"] }, "sha512-1V0YeCJpS0oI+qeBGLQGCgspCORb0cEKvs8cxXhTUOjxZPDcSm0D6am2dJ9B9DfSEWM+IbJUVTgGscm5rdblvw=="],
 
     "@ankhorage/studio-authoring": ["@ankhorage/studio-authoring@0.11.0", "", { "dependencies": { "@ankhorage/contracts": "^27.0.0", "@ankhorage/utility": "^1.10.0" }, "peerDependencies": { "@ankhorage/zora": "^29.0.0", "react": "19.2.3 || 19.3.x", "react-native": "0.86.x || 0.88.x" }, "optionalPeers": ["@ankhorage/zora", "react", "react-native"] }, "sha512-WDKc11i59lWjBGiQn3Ex/JFtTza6wJLeMh2Hl4fIHmqwmwKNHbA+U+NbXWRB/RzSAWPceFdgA2+vrBkkkkMjVg=="],
 
