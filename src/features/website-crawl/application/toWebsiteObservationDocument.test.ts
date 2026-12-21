@@ -165,7 +165,7 @@ const emptyCss = {
   visibility: 'visible',
 };
 
-const pageObservation: PageObservation = {
+export const pageObservation: PageObservation = {
   assets: ['https://example.test/icons.svg#account', 'https://example.test/intro.mp4'],
   elements: [
     element({ id: 'html:0', tagName: 'html' }),
@@ -232,5 +232,23 @@ function element({
     text: '',
     textRuns: [],
     visible: true,
+  };
+}
+
+/*** Create a navigation link with directly observed default-state foreground color. */
+export function navigationElement({
+  attributes,
+  color,
+  id,
+  parentId,
+}: {
+  readonly attributes: Readonly<Record<string, string>>;
+  readonly color: string;
+  readonly id: string;
+  readonly parentId?: string;
+}): PageObservation['elements'][number] {
+  return {
+    ...element({ attributes, id, ...(parentId === undefined ? {} : { parentId }), tagName: 'a' }),
+    css: { ...emptyCss, color },
   };
 }

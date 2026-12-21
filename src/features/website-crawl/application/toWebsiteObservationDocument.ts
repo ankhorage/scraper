@@ -10,6 +10,7 @@ import type {
 
 import type { PageObservation } from '../../../types/public.js';
 
+import { collectNavigation } from './collectNavigation.js';
 /*** Convert browser facts into the published portable website observation document. */
 export const toWebsiteObservationDocument = (
   sourceUrl: string,
@@ -31,7 +32,6 @@ export const toWebsiteObservationDocument = (
     },
   };
 };
-
 /*** Group one capture per viewport into a single canonical page record. */
 const groupPages = (
   pages: readonly PageObservation[],
@@ -49,7 +49,6 @@ const groupPages = (
       .map(({ viewport }) => ({ ...viewport, devicePixelRatio: 1 }))
       .sort((left, right) => left.id.localeCompare(right.id)),
   }));
-
 /*** Group captures by canonical URL without allowing viewport order to duplicate page records. */
 const groupCapturesByUrl = (pages: readonly PageObservation[]): Map<string, PageObservation[]> => {
   const capturesByUrl = new Map<string, PageObservation[]>();
@@ -60,7 +59,6 @@ const groupCapturesByUrl = (pages: readonly PageObservation[]): Map<string, Page
   }
   return new Map([...capturesByUrl.entries()].sort(([left], [right]) => left.localeCompare(right)));
 };
-
 /*** Retain every stable DOM node once and append its viewport-specific observations. */
 const collectNodes = (
   pages: readonly PageObservation[],
@@ -72,7 +70,6 @@ const collectNodes = (
     (element) => nodeFor(element, elements, tagNames, collectedAt),
   );
 };
-
 /*** Convert one retained browser element into a source-linked portable website node. */
 const nodeFor = (
   element: PageObservation['elements'][number],
@@ -112,7 +109,6 @@ const nodeFor = (
     textRuns: element.textRuns.map((textRun) => ({ ...textRun, sourceRef: element.id })),
   };
 };
-
 /*** Map one stable DOM node across default and retained dynamic browser states. */
 const collectElementObservations = (
   elements: readonly {
@@ -133,7 +129,6 @@ const collectElementObservations = (
         left.viewportId.localeCompare(right.viewportId) ||
         left.stateId.localeCompare(right.stateId),
     );
-
 /*** Map the ordinary page extraction into the canonical default state. */
 const defaultNodeObservation = (
   page: PageObservation,
@@ -150,7 +145,6 @@ const defaultNodeObservation = (
   stateId: 'default',
   viewportId: page.viewport.id,
 });
-
 /*** Retain the dynamic browser evidence as canonical state-specific node observations. */
 const dynamicNodeObservations = (page: PageObservation, sourceRef: string) =>
   (page.dynamicElements ?? [])
@@ -182,7 +176,6 @@ const dynamicNodeObservations = (page: PageObservation, sourceRef: string) =>
             },
           ]),
     ]);
-
 /*** Convert one timestamped browser snapshot into a portable node observation. */
 const dynamicObservation = (
   page: PageObservation,
@@ -200,7 +193,6 @@ const dynamicObservation = (
   stateId,
   viewportId: page.viewport.id,
 });
-
 /*** Only publish state-specific semantic values directly observed on this browser element. */
 const observeSemanticAttributes = (
   element: PageObservation['elements'][number],
@@ -218,7 +210,6 @@ const semanticAttributeNames: ReadonlySet<string> = new Set<WebsiteSemanticAttri
   'role',
   'value',
 ]);
-
 /*** Declare only the browser states actually retained across the page's viewport captures. */
 const collectStates = (pages: readonly PageObservation[]) => {
   const hasDynamicEvidence = pages.some((page) => (page.dynamicElements?.length ?? 0) > 0);
@@ -244,21 +235,9 @@ const collectStates = (pages: readonly PageObservation[]) => {
       : []),
   ];
 };
-
-/*** Deduplicate source-linked navigation observations while preserving DOM order. */
-const collectNavigation = (pages: readonly PageObservation[]) => {
-  const links = pages.flatMap((page) => page.elements.filter((element) => element.attributes.href));
-  return links.reduce<WebsitePageObservation['navigation']>((navigation, element) => {
-    const url = element.attributes.href;
-    if (!url || navigation.some((item) => item.url === url)) return navigation;
-    return [...navigation, { id: hash(url), label: element.text, sourceRef: element.id, url }];
-  }, []);
-};
-
 /*** Deduplicate media assets while retaining the exact observed source references. */
 const collectAssets = (pages: readonly PageObservation[]) =>
   [...new Set(pages.flatMap((page) => page.assets))].sort().map((url) => assetFor(url, pages));
-
 /*** Retain the browser-observed media kind instead of labeling every asset as an image. */
 const assetFor = (url: string, pages: readonly PageObservation[]) => {
   const elements = pages.flatMap((page) => page.elements);
@@ -311,14 +290,12 @@ const mediaKind = (
       : tagName === 'iframe'
         ? 'embed'
         : 'image';
-
 /*** Read a direct media source, including the SVG `use` source that defines an authored icon. */
 const mediaSource = (element: PageObservation['elements'][number]): string | undefined =>
   element.attributes.src ??
   (element.tagName === 'use'
     ? (element.attributes.href ?? element.attributes['xlink:href'])
     : undefined);
-
 /*** Create a stable short identifier without exporting raw source content. */
 const hash = (value: string): string =>
   createHash('sha256').update(value).digest('hex').slice(0, 24);
