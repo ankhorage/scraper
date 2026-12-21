@@ -7,6 +7,10 @@ import type {
 } from '../../../../types/browserAuthored.js';
 
 declare global {
+  var __ankhorageScraperAuthoredTextDecoration: (
+    element: Element,
+    index: BrowserAuthoredIndex,
+  ) => WebsiteAuthoredValue;
   var __ankhorageScraperAuthoredValue: (
     element: Element,
     index: BrowserAuthoredIndex,
@@ -35,4 +39,6 @@ export const installBrowserAuthoredValue = (): void => {
       ? { status: 'unknown' }
       : value(element, index, resolution, property);
   };
+  globalThis.__ankhorageScraperAuthoredTextDecoration = (element, index) =>
+    globalThis.__ankhorageScraperAuthoredValue(element, index, 'text-decoration');
 };

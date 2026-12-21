@@ -40,6 +40,7 @@ declare global {
     authoredIndex?: BrowserAuthoredIndex,
   ) => ElementObservation;
   var __ankhorageScraperExtractFontGlyphs: (element: Element) => ElementObservation['glyphs'];
+  var __ankhorageScraperExtractObservedAttributes: (element: Element) => Record<string, string>;
   var __ankhorageScraperIsObservedAttribute: (name: string) => boolean;
 }
 /*** Create the Puppeteer edge adapter used to collect serializable browser evidence. */
@@ -258,24 +259,15 @@ const installBrowserElement = (): void => {
     const rect = element.getBoundingClientRect();
     const textRuns = globalThis.__ankhorageScraperExtractDirectTextRuns(element);
     const parent = element.parentNode;
-    if (!parent) throw new Error('Observed element has no parent node.');
-    const attributes = [...element.getAttributeNames()]
-      .filter((name, index, names) => names.indexOf(name) === index)
-      .filter(globalThis.__ankhorageScraperIsObservedAttribute)
-      .reduce(
-        (result, name) => {
-          const value = element.getAttribute(name);
-          if (value === null) return result;
-          const isUrl = name === 'href' || name === 'src' || name === 'xlink:href';
-          const normalized = isUrl ? new URL(value, location.href).href : value;
-          const observedValue = isUrl ? normalized : normalized.slice(0, 256);
-          return { ...result, [name]: observedValue };
-        },
-        {} as Record<string, string>,
-      );
+    if (!parent) throw new Error('Element has no parent.');
+    const attributes = globalThis.__ankhorageScraperExtractObservedAttributes(element);
     return {
       attributes,
       authored: globalThis.__ankhorageScraperExtractAuthored(element, authoredIndex),
+      authoredTextDecoration: globalThis.__ankhorageScraperAuthoredTextDecoration(
+        element,
+        authoredIndex,
+      ),
       css: globalThis.__ankhorageScraperExtractCss(style),
       domChildIndex: [...parent.childNodes].indexOf(element),
       glyphs: globalThis.__ankhorageScraperExtractFontGlyphs(element),

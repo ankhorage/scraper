@@ -92,6 +92,7 @@ export interface BreakpointCoverage {
 import type {
   WebsiteAnimationEvidence,
   WebsiteAuthoredStyle,
+  WebsiteAuthoredValue,
   WebsiteComputedCss,
   WebsiteFontGlyphObservation,
   WebsiteObservationDocument,
@@ -128,6 +129,8 @@ export interface ElementObservation {
   readonly text: string;
   readonly textRuns: readonly DirectTextRunObservation[];
   readonly visible: boolean;
+  /** Source-authored text-decoration evidence, kept separate because it is navigation-state specific. */
+  readonly authoredTextDecoration?: WebsiteAuthoredValue;
   readonly parentId?: string;
 }
 

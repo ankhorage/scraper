@@ -28,13 +28,26 @@ export const collectNavigation = (
     new Map(),
   );
   return [...navigationByUrl.values()].map((element) => ({
-    ...(isCurrentPageNavigation(element, elements) ? { currentPageColor: element.css.color } : {}),
+    ...currentPageEvidence(element, elements),
     id: hash(element.attributes.href ?? ''),
     label: element.text,
     sourceRef: element.id,
     url: element.attributes.href ?? '',
   }));
 };
+
+/*** Retain style evidence only on the source-bound navigation item proven to represent the current page. */
+const currentPageEvidence = (
+  element: PageObservation['elements'][number],
+  elements: ReadonlyMap<string, PageObservation['elements'][number]>,
+) =>
+  isCurrentPageNavigation(element, elements)
+    ? {
+        currentPageBackground: element.authored.background,
+        currentPageColor: element.css.color,
+        currentPageTextDecoration: element.authoredTextDecoration ?? { status: 'unknown' as const },
+      }
+    : {};
 
 /*** Recognize current-page semantics on a link or its DOM ancestors without URL or color inference. */
 const isCurrentPageNavigation = (
