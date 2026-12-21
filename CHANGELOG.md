@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.11.0
+
+### Minor Changes
+
+- fc5e08e: Retain source-authored background and text-decoration evidence for current-page navigation items.
+
 ## 0.10.0
 
 ### Minor Changes

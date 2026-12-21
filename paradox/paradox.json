@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.10.0",
+      "value": "v0.11.0",
       "color": "cb3837"
     },
     {
@@ -1252,7 +1252,7 @@
       "modulePath": "src/types/public.ts",
       "sourceLocation": {
         "filePath": "src/types/public.ts",
-        "line": 183,
+        "line": 186,
         "column": 1
       },
       "exportPaths": [
@@ -2349,7 +2349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 46,
+        "line": 47,
         "column": 14
       }
     },
@@ -2360,7 +2360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 89,
+        "line": 90,
         "column": 7
       }
     },
@@ -2371,7 +2371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 119,
+        "line": 120,
         "column": 7
       }
     },
@@ -2382,7 +2382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 127,
+        "line": 128,
         "column": 7
       }
     },
@@ -2393,7 +2393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 144,
+        "line": 145,
         "column": 7
       }
     },
@@ -2404,7 +2404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 165,
+        "line": 166,
         "column": 7
       }
     },
@@ -2415,7 +2415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 203,
+        "line": 204,
         "column": 7
       }
     },
@@ -2426,7 +2426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 232,
+        "line": 233,
         "column": 7
       }
     },
@@ -2437,7 +2437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
-        "line": 252,
+        "line": 253,
         "column": 7
       }
     },
@@ -3086,7 +3086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
-        "line": 18,
+        "line": 22,
         "column": 14
       }
     },
@@ -3097,7 +3097,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
-        "line": 20,
+        "line": 24,
         "column": 9
       }
     },
@@ -3553,6 +3553,28 @@
       }
     },
     {
+      "name": "currentPageNavigation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "line": 56,
+        "column": 7
+      }
+    },
+    {
+      "name": "expectCurrentPageEvidence",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "line": 94,
+        "column": 7
+      }
+    },
+    {
       "name": "collectNavigation",
       "description": "Deduplicate navigation targets while retaining a semantically current source when one exists.",
       "see": [],
@@ -3564,13 +3586,24 @@
       }
     },
     {
+      "name": "currentPageEvidence",
+      "description": "Retain style evidence only on the source-bound navigation item proven to represent the current page.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/collectNavigation.ts",
+        "line": 40,
+        "column": 7
+      }
+    },
+    {
       "name": "isCurrentPageNavigation",
       "description": "Recognize current-page semantics on a link or its DOM ancestors without URL or color inference.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/collectNavigation.ts",
-        "line": 40,
+        "line": 53,
         "column": 7
       }
     },
@@ -3581,7 +3614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/collectNavigation.ts",
-        "line": 44,
+        "line": 57,
         "column": 9
       }
     },
@@ -3592,7 +3625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/collectNavigation.ts",
-        "line": 59,
+        "line": 72,
         "column": 7
       }
     },
@@ -6320,6 +6353,12 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "currentPageNavigation",
+        "callExpression": "currentPageNavigation",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
         "toSymbol": "navigationElement",
         "callExpression": "navigationElement",
         "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
@@ -6337,6 +6376,24 @@
         "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.test.ts",
+        "toSymbol": "expectCurrentPageEvidence",
+        "callExpression": "expectCurrentPageEvidence",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "currentPageNavigation",
+        "toSymbol": "navigationElement",
+        "callExpression": "navigationElement",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
+        "fromSymbol": "expectCurrentPageEvidence",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/application/collectNavigation.ts",
         "toSymbol": "isCurrentPageNavigation",
         "callExpression": "isCurrentPageNavigation",
@@ -6344,8 +6401,20 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/collectNavigation.ts",
+        "toSymbol": "currentPageEvidence",
+        "callExpression": "currentPageEvidence",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/collectNavigation.ts",
         "toSymbol": "hash",
         "callExpression": "hash",
+        "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
+      },
+      {
+        "fromSymbol": "currentPageEvidence",
+        "toSymbol": "isCurrentPageNavigation",
+        "callExpression": "isCurrentPageNavigation",
         "sourcePath": "src/features/website-crawl/application/collectNavigation.ts"
       },
       {
@@ -8294,8 +8363,20 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toSymbol": "__ankhorageScraperExtractObservedAttributes",
+        "callExpression": "globalThis.__ankhorageScraperExtractObservedAttributes",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "toSymbol": "__ankhorageScraperExtractAuthored",
         "callExpression": "globalThis.__ankhorageScraperExtractAuthored",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "toSymbol": "__ankhorageScraperAuthoredTextDecoration",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredTextDecoration",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       },
       {
@@ -8836,6 +8917,12 @@
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
         "toSymbol": "value",
         "callExpression": "value",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
+        "toSymbol": "__ankhorageScraperAuthoredValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
       },
       {
