@@ -32,6 +32,7 @@ export type AuthoredProperty =
   | 'min-width'
   | 'object-fit'
   | 'object-position'
+  | 'text-decoration'
   | 'width';
 
 /** A custom property name such as `--width`; custom properties inherit and may reference each other. */

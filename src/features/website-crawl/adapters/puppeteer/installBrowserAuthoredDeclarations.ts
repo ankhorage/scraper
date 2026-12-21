@@ -14,7 +14,7 @@ declare global {
 export const installBrowserAuthoredDeclarations = (): void => {
   /** Tracked longhands paired with shorthands that can state them where no longhand exists. */
   const tracked =
-    'align-items aspect-ratio background-color border-color border-style border-width border-top-color border-top-style border-top-width border-right-color border-right-style border-right-width border-bottom-color border-bottom-style border-bottom-width border-left-color border-left-style border-left-width color-scheme flex-basis flex-direction flex-grow flex-shrink flex-wrap gap grid-template-columns height justify-content max-width min-width object-fit object-position width'
+    'align-items aspect-ratio background-color border-color border-style border-width border-top-color border-top-style border-top-width border-right-color border-right-style border-right-width border-bottom-color border-bottom-style border-bottom-width border-left-color border-left-style border-left-width color-scheme flex-basis flex-direction flex-grow flex-shrink flex-wrap gap grid-template-columns height justify-content max-width min-width object-fit object-position text-decoration width'
       .split(' ')
       .map((property) => property as AuthoredProperty);
   const shorthands = new Map<AuthoredProperty, readonly string[]>([

@@ -238,17 +238,23 @@ function element({
 /*** Create a navigation link with directly observed default-state foreground color. */
 export function navigationElement({
   attributes,
+  background = unknownAuthored.background,
   color,
   id,
   parentId,
+  textDecoration,
 }: {
   readonly attributes: Readonly<Record<string, string>>;
   readonly color: string;
   readonly id: string;
+  readonly background?: PageObservation['elements'][number]['authored']['background'];
   readonly parentId?: string;
+  readonly textDecoration?: PageObservation['elements'][number]['authoredTextDecoration'];
 }): PageObservation['elements'][number] {
   return {
     ...element({ attributes, id, ...(parentId === undefined ? {} : { parentId }), tagName: 'a' }),
+    authored: { ...unknownAuthored, background },
+    ...(textDecoration === undefined ? {} : { authoredTextDecoration: textDecoration }),
     css: { ...emptyCss, color },
   };
 }
