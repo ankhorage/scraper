@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.0",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -253,6 +253,14 @@
       "exports": []
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.customProperties.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -376,6 +384,46 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredBorderCompetition"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredBorderDeclarations"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredBorderSide"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredBorderValue"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -430,6 +478,10 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredConditions.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCustomProperties.ts",
@@ -443,6 +495,8 @@
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredReferenceText.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolution.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyleRules.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts",
@@ -533,6 +587,26 @@
       ],
       "exports": [
         "installBrowserAuthoredResolvedValue"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredRuleCandidates"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/browserAuthored.ts"
+      ],
+      "exports": [
+        "installBrowserAuthoredShorthandDeclaration"
       ]
     },
     {
@@ -2200,6 +2274,28 @@
       }
     },
     {
+      "name": "captureDividerAsync",
+      "description": "Captures the authored divider evidence for one logical-border fixture element.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "line": 34,
+        "column": 7
+      }
+    },
+    {
+      "name": "authored",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "line": 55,
+        "column": 7
+      }
+    },
+    {
       "name": "captureAsync",
       "description": null,
       "see": [],
@@ -2662,6 +2758,116 @@
       }
     },
     {
+      "name": "installBrowserAuthoredBorderCompetition",
+      "description": "Install comparison of border longhands that address the same physical component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "line": 12,
+        "column": 14
+      }
+    },
+    {
+      "name": "part",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "line": 13,
+        "column": 9
+      }
+    },
+    {
+      "name": "installBrowserAuthoredBorderDeclarations",
+      "description": "Install border-shorthand expansion metadata for tracked physical and logical longhands.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "line": 14,
+        "column": 14
+      }
+    },
+    {
+      "name": "part",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "line": 24,
+        "column": 9
+      }
+    },
+    {
+      "name": "installBrowserAuthoredBorderSide",
+      "description": "Install element-aware conversion of physical and logical border edges to physical sides.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "line": 11,
+        "column": 14
+      }
+    },
+    {
+      "name": "blockStart",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "line": 12,
+        "column": 9
+      }
+    },
+    {
+      "name": "opposite",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "line": 18,
+        "column": 9
+      }
+    },
+    {
+      "name": "inlineStart",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "line": 20,
+        "column": 9
+      }
+    },
+    {
+      "name": "installBrowserAuthoredBorderValue",
+      "description": "Install safe variable-border shorthand expansion through the browser's CSS parser.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "line": 17,
+        "column": 14
+      }
+    },
+    {
+      "name": "component",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "line": 18,
+        "column": 9
+      }
+    },
+    {
       "name": "installBrowserAuthoredCandidates",
       "description": "Install collection of every declaration that competes for one property on one element.",
       "see": [],
@@ -2673,24 +2879,13 @@
       }
     },
     {
-      "name": "fromRules",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
-        "line": 17,
-        "column": 9
-      }
-    },
-    {
       "name": "fromInline",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
-        "line": 37,
+        "line": 17,
         "column": 9
       }
     },
@@ -2778,7 +2973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 33,
+        "line": 20,
         "column": 9
       }
     },
@@ -2789,18 +2984,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 36,
-        "column": 9
-      }
-    },
-    {
-      "name": "flexToken",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "line": 45,
+        "line": 23,
         "column": 9
       }
     },
@@ -2811,7 +2995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
-        "line": 26,
+        "line": 32,
         "column": 14
       }
     },
@@ -2989,6 +3173,39 @@
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts",
         "line": 9,
         "column": 14
+      }
+    },
+    {
+      "name": "installBrowserAuthoredRuleCandidates",
+      "description": "Install collection of rule declarations that compete for one physical border component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "line": 16,
+        "column": 14
+      }
+    },
+    {
+      "name": "installBrowserAuthoredShorthandDeclaration",
+      "description": "Install non-border shorthand expansion metadata for tracked authored properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
+        "line": 14,
+        "column": 14
+      }
+    },
+    {
+      "name": "flexToken",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
+        "line": 23,
+        "column": 9
       }
     },
     {
@@ -5419,6 +5636,11 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.customProperties.test.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.customProperties.test.ts"
@@ -5609,6 +5831,26 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
         "toPath": "src/types/browserAuthored.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts"
@@ -5636,6 +5878,26 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
       },
       {
@@ -5701,6 +5963,16 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
       },
       {
@@ -5777,6 +6049,16 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts",
         "toPath": "src/types/browserAuthored.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
+        "toPath": "src/types/browserAuthored.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredStyle.ts",
@@ -7972,6 +8254,78 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authored.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "createServer",
+        "callExpression": "createServer",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "beforeAll",
+        "callExpression": "beforeAll",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "reject",
+        "callExpression": "reject",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "captureDividerAsync",
+        "toSymbol": "createPuppeteerCapturePage",
+        "callExpression": "createPuppeteerCapturePage",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "captureDividerAsync",
+        "toSymbol": "capturePageAsync",
+        "callExpression": "capture.capturePageAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "captureDividerAsync",
+        "toSymbol": "closeAsync",
+        "callExpression": "capture.closeAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "authored",
+        "callExpression": "authored",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "captureDividerAsync",
+        "callExpression": "captureDividerAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.authoredLogicalBorders.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.customProperties.test.ts",
         "toSymbol": "createServer",
         "callExpression": "createServer",
@@ -8578,10 +8932,58 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBackground.ts"
       },
       {
-        "fromSymbol": "fromRules",
-        "toSymbol": "__ankhorageScraperAuthoredMatches",
-        "callExpression": "globalThis.__ankhorageScraperAuthoredMatches",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts"
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "toSymbol": "part",
+        "callExpression": "part",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts",
+        "toSymbol": "__ankhorageScraperPhysicalBorderSide",
+        "callExpression": "globalThis.__ankhorageScraperPhysicalBorderSide",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderCompetition.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts",
+        "toSymbol": "part",
+        "callExpression": "part",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderDeclarations.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "toSymbol": "blockStart",
+        "callExpression": "blockStart",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "toSymbol": "inlineStart",
+        "callExpression": "inlineStart",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts",
+        "toSymbol": "opposite",
+        "callExpression": "opposite",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderSide.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "toSymbol": "__ankhorageScraperSubstituteReferences",
+        "callExpression": "globalThis.__ankhorageScraperSubstituteReferences",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "toSymbol": "component",
+        "callExpression": "component",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts",
+        "toSymbol": "__ankhorageScraperUniqueConditions",
+        "callExpression": "globalThis.__ankhorageScraperUniqueConditions",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredBorderValue.ts"
       },
       {
         "fromSymbol": "fromInline",
@@ -8591,8 +8993,14 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
-        "toSymbol": "fromRules",
-        "callExpression": "fromRules",
+        "toSymbol": "__ankhorageScraperBorderPropertiesCompete",
+        "callExpression": "globalThis.__ankhorageScraperBorderPropertiesCompete",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts",
+        "toSymbol": "__ankhorageScraperAuthoredRuleCandidates",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredRuleCandidates",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredCandidates.ts"
       },
       {
@@ -8668,15 +9076,15 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts"
       },
       {
-        "fromSymbol": "flexToken",
-        "toSymbol": "__ankhorageScraperTopLevelTokens",
-        "callExpression": "globalThis.__ankhorageScraperTopLevelTokens",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
+        "toSymbol": "__ankhorageScraperReadAuthoredBorderDeclaration",
+        "callExpression": "globalThis.__ankhorageScraperReadAuthoredBorderDeclaration",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts",
-        "toSymbol": "flexToken",
-        "callExpression": "flexToken",
+        "toSymbol": "__ankhorageScraperReadAuthoredShorthandDeclaration",
+        "callExpression": "globalThis.__ankhorageScraperReadAuthoredShorthandDeclaration",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredDeclarations.ts"
       },
       {
@@ -8812,6 +9220,30 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredResolvedValue.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "toSymbol": "__ankhorageScraperAuthoredMatches",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredMatches",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts",
+        "toSymbol": "__ankhorageScraperBorderPropertiesCompete",
+        "callExpression": "globalThis.__ankhorageScraperBorderPropertiesCompete",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRuleCandidates.ts"
+      },
+      {
+        "fromSymbol": "flexToken",
+        "toSymbol": "__ankhorageScraperTopLevelTokens",
+        "callExpression": "globalThis.__ankhorageScraperTopLevelTokens",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts",
+        "toSymbol": "flexToken",
+        "callExpression": "flexToken",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredShorthandDeclaration.ts"
+      },
+      {
         "fromSymbol": "borderSide",
         "toSymbol": "__ankhorageScraperAuthoredValue",
         "callExpression": "globalThis.__ankhorageScraperAuthoredValue",
@@ -8905,6 +9337,12 @@
         "fromSymbol": "value",
         "toSymbol": "__ankhorageScraperAuthoredWithReferences",
         "callExpression": "globalThis.__ankhorageScraperAuthoredWithReferences",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
+      },
+      {
+        "fromSymbol": "value",
+        "toSymbol": "__ankhorageScraperAuthoredBorderValue",
+        "callExpression": "globalThis.__ankhorageScraperAuthoredBorderValue",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredValue.ts"
       },
       {

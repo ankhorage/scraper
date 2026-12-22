@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/scraper",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Safe, bounded browser observations for public websites.",
   "keywords": [
     "ankhorage",

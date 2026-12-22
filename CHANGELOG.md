@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.12.0
+
+### Minor Changes
+
+- 61a2ad7: Capture authored logical border declarations as physical divider evidence.
+
 ## 0.11.0
 
 ### Minor Changes
