@@ -31,7 +31,8 @@ export const installBrowserAuthoredResolution = (): void => {
       layerRank(left) - layerRank(right) ||
       Number(left.inline) - Number(right.inline) ||
       left.specificity - right.specificity ||
-      left.order - right.order
+      left.order - right.order ||
+      left.declarationOrder - right.declarationOrder
     );
   };
   globalThis.__ankhorageScraperResolveAuthored = (element, index, property) => {
@@ -53,6 +54,11 @@ export const installBrowserAuthoredResolution = (): void => {
     if (contested || hidden || winner?.value === null) return { kind: 'unknown' };
     if (!winner) return { kind: 'none' };
     const condition = winner.conditions.length === 0 ? null : winner.conditions.join(' ');
-    return { condition, kind: 'value', value: winner.value };
+    return {
+      ...(winner.borderPart === undefined ? {} : { borderPart: winner.borderPart }),
+      condition,
+      kind: 'value',
+      value: winner.value,
+    };
   };
 };
