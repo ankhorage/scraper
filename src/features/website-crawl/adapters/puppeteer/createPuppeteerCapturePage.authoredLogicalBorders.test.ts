@@ -56,7 +56,7 @@ const authored = (value: string) => ({ condition: null, status: 'authored' as co
 const variableBorder: WebsiteAuthoredBorder = {
   color: {
     ...authored('var(--logical-width) var(--logical-style) var(--logical-color)'),
-    resolved: { condition: null, status: 'resolved', value: '#d9333a' },
+    resolved: { condition: null, status: 'resolved', value: 'rgb(217, 51, 58)' },
   },
   style: {
     ...authored('var(--logical-width) var(--logical-style) var(--logical-color)'),
@@ -71,17 +71,33 @@ const variableBorder: WebsiteAuthoredBorder = {
 test('resolves authored logical border shorthands to physical sides and preserves cascade order', async () => {
   const horizontal = await captureDividerAsync('logical-horizontal');
   expect(horizontal).toMatchObject({
-    bottom: { color: authored('#112233'), style: authored('solid'), width: authored('3px') },
-    left: { color: authored('#445566'), style: authored('solid'), width: authored('4px') },
-    right: { color: authored('#778899'), style: authored('solid'), width: authored('5px') },
+    bottom: {
+      color: authored('rgb(17, 34, 51)'),
+      style: authored('solid'),
+      width: authored('3px'),
+    },
+    left: { color: authored('rgb(68, 85, 102)'), style: authored('solid'), width: authored('4px') },
+    right: {
+      color: authored('rgb(119, 136, 153)'),
+      style: authored('solid'),
+      width: authored('5px'),
+    },
     top: variableBorder,
   });
   const vertical = await captureDividerAsync('logical-vertical');
   expect(vertical).toMatchObject({
-    bottom: { color: authored('#445566'), style: authored('solid'), width: authored('4px') },
-    left: { color: authored('#112233'), style: authored('solid'), width: authored('3px') },
+    bottom: {
+      color: authored('rgb(68, 85, 102)'),
+      style: authored('solid'),
+      width: authored('4px'),
+    },
+    left: { color: authored('rgb(17, 34, 51)'), style: authored('solid'), width: authored('3px') },
     right: variableBorder,
-    top: { color: authored('#778899'), style: authored('solid'), width: authored('5px') },
+    top: {
+      color: authored('rgb(119, 136, 153)'),
+      style: authored('solid'),
+      width: authored('5px'),
+    },
   });
   const cascade = await captureDividerAsync('logical-cascade');
   expect(cascade).toMatchObject({
