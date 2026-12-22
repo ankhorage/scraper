@@ -27,12 +27,14 @@ export const installBrowserAuthoredValue = (): void => {
     resolution: Extract<BrowserAuthoredResolution, { readonly kind: 'value' }>,
     property: AuthoredProperty,
   ): WebsiteAuthoredValue =>
-    globalThis.__ankhorageScraperAuthoredWithReferences(
-      element,
-      index,
-      resolution,
-      property.startsWith('flex-'),
-    );
+    resolution.borderPart === undefined
+      ? globalThis.__ankhorageScraperAuthoredWithReferences(
+          element,
+          index,
+          resolution,
+          property.startsWith('flex-'),
+        )
+      : globalThis.__ankhorageScraperAuthoredBorderValue(element, index, resolution);
   globalThis.__ankhorageScraperAuthoredValue = (element, index, property) => {
     const resolution = globalThis.__ankhorageScraperResolveAuthored(element, index, property);
     return resolution.kind !== 'value' || wideKeywords.includes(resolution.value.toLowerCase())

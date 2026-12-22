@@ -1,6 +1,10 @@
 import type { Page } from 'puppeteer';
 
 import { installBrowserAuthoredBackground } from './installBrowserAuthoredBackground.js';
+import { installBrowserAuthoredBorderCompetition } from './installBrowserAuthoredBorderCompetition.js';
+import { installBrowserAuthoredBorderDeclarations } from './installBrowserAuthoredBorderDeclarations.js';
+import { installBrowserAuthoredBorderSide } from './installBrowserAuthoredBorderSide.js';
+import { installBrowserAuthoredBorderValue } from './installBrowserAuthoredBorderValue.js';
 import { installBrowserAuthoredCandidates } from './installBrowserAuthoredCandidates.js';
 import { installBrowserAuthoredConditions } from './installBrowserAuthoredConditions.js';
 import { installBrowserAuthoredCustomProperties } from './installBrowserAuthoredCustomProperties.js';
@@ -14,6 +18,8 @@ import { installBrowserAuthoredReferences } from './installBrowserAuthoredRefere
 import { installBrowserAuthoredReferenceText } from './installBrowserAuthoredReferenceText.js';
 import { installBrowserAuthoredResolution } from './installBrowserAuthoredResolution.js';
 import { installBrowserAuthoredResolvedValue } from './installBrowserAuthoredResolvedValue.js';
+import { installBrowserAuthoredRuleCandidates } from './installBrowserAuthoredRuleCandidates.js';
+import { installBrowserAuthoredShorthandDeclaration } from './installBrowserAuthoredShorthandDeclaration.js';
 import { installBrowserAuthoredStyle } from './installBrowserAuthoredStyle.js';
 import { installBrowserAuthoredStyleRules } from './installBrowserAuthoredStyleRules.js';
 import { installBrowserAuthoredValue } from './installBrowserAuthoredValue.js';
@@ -27,6 +33,8 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserSelectorList);
   await page.evaluateOnNewDocument(installBrowserSimpleSpecificity);
   await page.evaluateOnNewDocument(installBrowserSelectorSpecificity);
+  await page.evaluateOnNewDocument(installBrowserAuthoredBorderDeclarations);
+  await page.evaluateOnNewDocument(installBrowserAuthoredShorthandDeclaration);
   await page.evaluateOnNewDocument(installBrowserAuthoredDeclarations);
   await page.evaluateOnNewDocument(installBrowserAuthoredStyleRules);
   await page.evaluateOnNewDocument(installBrowserAuthoredConditions);
@@ -35,12 +43,16 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredWalk);
   await page.evaluateOnNewDocument(installBrowserAuthoredMatches);
   await page.evaluateOnNewDocument(installBrowserAuthoredIndex);
+  await page.evaluateOnNewDocument(installBrowserAuthoredBorderSide);
+  await page.evaluateOnNewDocument(installBrowserAuthoredBorderCompetition);
+  await page.evaluateOnNewDocument(installBrowserAuthoredRuleCandidates);
   await page.evaluateOnNewDocument(installBrowserAuthoredCandidates);
   await page.evaluateOnNewDocument(installBrowserAuthoredResolution);
   await page.evaluateOnNewDocument(installBrowserAuthoredCustomProperties);
   await page.evaluateOnNewDocument(installBrowserAuthoredCustomPropertyMemo);
   await page.evaluateOnNewDocument(installBrowserAuthoredReferenceText);
   await page.evaluateOnNewDocument(installBrowserAuthoredReferences);
+  await page.evaluateOnNewDocument(installBrowserAuthoredBorderValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredResolvedValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);

@@ -3,10 +3,22 @@ export type AuthoredProperty =
   | 'align-items'
   | 'aspect-ratio'
   | 'background-color'
+  | 'border-block-end-color'
+  | 'border-block-end-style'
+  | 'border-block-end-width'
+  | 'border-block-start-color'
+  | 'border-block-start-style'
+  | 'border-block-start-width'
   | 'border-bottom-color'
   | 'border-bottom-style'
   | 'border-bottom-width'
   | 'border-color'
+  | 'border-inline-end-color'
+  | 'border-inline-end-style'
+  | 'border-inline-end-width'
+  | 'border-inline-start-color'
+  | 'border-inline-start-style'
+  | 'border-inline-start-width'
   | 'border-left-color'
   | 'border-left-style'
   | 'border-left-width'
@@ -47,9 +59,13 @@ export type SelectorSpecificity = number;
 /** One declaration exactly as a rule or inline style block states it. */
 export interface BrowserAuthoredDeclaration {
   readonly important: boolean;
+  /** Source order within its declaration block. */
+  readonly order: number;
   readonly property: CascadeProperty;
   /** Null when only an unexpandable shorthand, such as one containing `var()`, states the property. */
   readonly value: null | string;
+  /** One border component supplied by a shorthand that needs contextual expansion. */
+  readonly borderPart?: 'color' | 'style' | 'width';
 }
 
 /** One comma-separated selector alternative of a rule with its precomputed specificity. */
@@ -118,6 +134,8 @@ export type BrowserAuthoredEntry =
 /** One declaration competing for a property on one element. */
 export interface BrowserAuthoredCandidate {
   readonly conditions: readonly string[];
+  /** Source order within the candidate rule or inline declaration block. */
+  readonly declarationOrder: number;
   /** True when the declaration is known to apply now; false when it merely might. */
   readonly determinate: boolean;
   readonly important: boolean;
@@ -127,11 +145,18 @@ export interface BrowserAuthoredCandidate {
   readonly order: number;
   readonly specificity: SelectorSpecificity;
   readonly value: null | string;
+  /** One border component supplied by a shorthand that needs contextual expansion. */
+  readonly borderPart?: 'color' | 'style' | 'width';
 }
 
 /** The outcome of resolving the cascade for one property of one element. */
 export type BrowserAuthoredResolution =
-  | { readonly condition: null | string; readonly kind: 'value'; readonly value: string }
+  | {
+      readonly condition: null | string;
+      readonly kind: 'value';
+      readonly value: string;
+      readonly borderPart?: 'color' | 'style' | 'width';
+    }
   | { readonly kind: 'none' }
   | { readonly kind: 'unknown' };
 
