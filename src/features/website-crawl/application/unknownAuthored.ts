@@ -9,6 +9,7 @@ export const unknownAuthored: WebsiteAuthoredStyle = {
     style: { status: 'unknown' },
     width: { status: 'unknown' },
   },
+  foreground: { kind: 'unknown' },
   layout: {
     alignItems: { status: 'unknown' },
     aspectRatio: { status: 'unknown' },

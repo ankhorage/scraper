@@ -30,6 +30,7 @@ export type AuthoredProperty =
   | 'border-top-style'
   | 'border-top-width'
   | 'border-width'
+  | 'color'
   | 'color-scheme'
   | 'flex-basis'
   | 'flex-direction'

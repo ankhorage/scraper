@@ -14,10 +14,6 @@ export const installBrowserAuthoredBackground = (): void => {
   const unknown = { kind: 'unknown' } as const;
   const keyword = /^(inherit|initial|revert|revert-layer|unset)$/i;
   const transparent = /^(transparent|rgba?\(\s*0[\s,]+0[\s,]+0[\s,/]+0(\.0+)?\s*\))$/i;
-  const reference = (value: string): string => {
-    const custom = /^var\(\s*(--[^\s),]+)\s*(,[^)]*)?\)$/i.exec(value)?.[1];
-    return custom ?? value;
-  };
   globalThis.__ankhorageScraperAuthoredBackground = (element, index) => {
     const resolution = globalThis.__ankhorageScraperResolveAuthored(
       element,
@@ -32,16 +28,13 @@ export const installBrowserAuthoredBackground = (): void => {
     if (/^initial$/i.test(value)) return unpainted ? { kind: 'transparent' } : unknown;
     if (transparent.test(value)) return { kind: 'transparent' };
     if (keyword.test(value)) return unknown;
-    return /\b(var|light-dark|env)\(/i.test(value)
-      ? {
-          declaration: globalThis.__ankhorageScraperAuthoredValue(
-            element,
-            index,
-            'background-color',
-          ),
-          kind: 'theme',
-          reference: reference(value),
-        }
-      : { kind: 'explicit', value };
+    return (
+      globalThis.__ankhorageScraperAuthoredThemeOrigin(
+        element,
+        index,
+        'background-color',
+        value,
+      ) ?? { kind: 'explicit', value }
+    );
   };
 };
