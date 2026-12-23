@@ -1,5 +1,12 @@
 # @ankhorage/scraper
 
+## 0.13.0
+
+### Minor Changes
+
+- 14405d8: Retain authored foreground-origin evidence (`authored.foreground`) on website observations, using
+  the `WebsiteForegroundOrigin` contract from `@ankhorage/contracts` 30.1.0.
+
 ## 0.12.0
 
 ### Minor Changes
