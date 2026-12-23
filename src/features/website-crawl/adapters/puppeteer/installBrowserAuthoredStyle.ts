@@ -13,7 +13,7 @@ declare global {
   ) => WebsiteAuthoredStyle;
 }
 
-/*** Install authored layout, divider, background, and color-scheme extraction for one element. */
+/*** Install authored layout, divider, color origin, and color-scheme extraction for one element. */
 export const installBrowserAuthoredStyle = (): void => {
   // prettier-ignore
   const borderSide = (element: Element, index: BrowserAuthoredIndex, side: 'bottom' | 'left' | 'right' | 'top'): WebsiteAuthoredBorder => ({ color: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-color`), style: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-style`), width: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-width`) });
@@ -43,6 +43,7 @@ export const installBrowserAuthoredStyle = (): void => {
       variants: index.hasInaccessibleSheet ? null : index.colorSchemeVariants,
     },
     divider: divider(element, index),
+    foreground: globalThis.__ankhorageScraperAuthoredForeground(element, index),
     layout: {
       alignItems: globalThis.__ankhorageScraperAuthoredValue(element, index, 'align-items'),
       aspectRatio: globalThis.__ankhorageScraperAuthoredValue(element, index, 'aspect-ratio'),

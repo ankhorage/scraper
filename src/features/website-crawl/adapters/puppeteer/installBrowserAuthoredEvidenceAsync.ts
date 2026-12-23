@@ -10,6 +10,7 @@ import { installBrowserAuthoredConditions } from './installBrowserAuthoredCondit
 import { installBrowserAuthoredCustomProperties } from './installBrowserAuthoredCustomProperties.js';
 import { installBrowserAuthoredCustomPropertyMemo } from './installBrowserAuthoredCustomPropertyMemo.js';
 import { installBrowserAuthoredDeclarations } from './installBrowserAuthoredDeclarations.js';
+import { installBrowserAuthoredForeground } from './installBrowserAuthoredForeground.js';
 import { installBrowserAuthoredIndex } from './installBrowserAuthoredIndex.js';
 import { installBrowserAuthoredLayers } from './installBrowserAuthoredLayers.js';
 import { installBrowserAuthoredMatches } from './installBrowserAuthoredMatches.js';
@@ -22,6 +23,7 @@ import { installBrowserAuthoredRuleCandidates } from './installBrowserAuthoredRu
 import { installBrowserAuthoredShorthandDeclaration } from './installBrowserAuthoredShorthandDeclaration.js';
 import { installBrowserAuthoredStyle } from './installBrowserAuthoredStyle.js';
 import { installBrowserAuthoredStyleRules } from './installBrowserAuthoredStyleRules.js';
+import { installBrowserAuthoredThemeOrigin } from './installBrowserAuthoredThemeOrigin.js';
 import { installBrowserAuthoredValue } from './installBrowserAuthoredValue.js';
 import { installBrowserAuthoredWalk } from './installBrowserAuthoredWalk.js';
 import { installBrowserSelectorList } from './installBrowserSelectorList.js';
@@ -55,6 +57,8 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredBorderValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredResolvedValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredValue);
+  await page.evaluateOnNewDocument(installBrowserAuthoredThemeOrigin);
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);
+  await page.evaluateOnNewDocument(installBrowserAuthoredForeground);
   await page.evaluateOnNewDocument(installBrowserAuthoredStyle);
 };
