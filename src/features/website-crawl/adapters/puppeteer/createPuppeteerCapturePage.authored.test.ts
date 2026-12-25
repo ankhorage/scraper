@@ -131,11 +131,8 @@ const captureElementsAsync = async (
   }
 };
 
-const authored = (value: string, condition: null | string = null): WebsiteAuthoredValue => ({
-  condition,
-  status: 'authored',
-  value,
-});
+const authored = (value: string, condition: null | string = null) =>
+  ({ condition, status: 'authored', value }) as const satisfies WebsiteAuthoredValue;
 
 test('resolves the effective cascade for authored widths, flex, aspect, fit, and responsive conditions', async () => {
   const at = await captureElementsAsync('/layout', 1000);
