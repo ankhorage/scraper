@@ -13,6 +13,7 @@ import { installBrowserAuthoredDeclarations } from './installBrowserAuthoredDecl
 import { installBrowserAuthoredForeground } from './installBrowserAuthoredForeground.js';
 import { installBrowserAuthoredIndex } from './installBrowserAuthoredIndex.js';
 import { installBrowserAuthoredLayers } from './installBrowserAuthoredLayers.js';
+import { installBrowserAuthoredMargin } from './installBrowserAuthoredMargin.js';
 import { installBrowserAuthoredMatches } from './installBrowserAuthoredMatches.js';
 import { installBrowserAuthoredOtherRules } from './installBrowserAuthoredOtherRules.js';
 import { installBrowserAuthoredReferences } from './installBrowserAuthoredReferences.js';
@@ -57,6 +58,7 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredBorderValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredResolvedValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredValue);
+  await page.evaluateOnNewDocument(installBrowserAuthoredMargin);
   await page.evaluateOnNewDocument(installBrowserAuthoredThemeOrigin);
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);
   await page.evaluateOnNewDocument(installBrowserAuthoredForeground);

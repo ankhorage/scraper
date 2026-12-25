@@ -17,8 +17,8 @@ declare global {
 export const installBrowserAuthoredStyle = (): void => {
   // prettier-ignore
   const borderSide = (element: Element, index: BrowserAuthoredIndex, side: 'bottom' | 'left' | 'right' | 'top'): WebsiteAuthoredBorder => ({ color: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-color`), style: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-style`), width: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-width`) });
-  const isAuthoredBorder = (border: WebsiteAuthoredBorder): boolean =>
-    [border.color, border.style, border.width].some(({ status }) => status === 'authored');
+  // prettier-ignore
+  const isAuthoredBorder = (border: WebsiteAuthoredBorder): boolean => [border.color, border.style, border.width].some(({ status }) => status === 'authored');
   /*** Retain each resolved physical border side without deriving it from a rendered rectangle. */
   const divider = (element: Element, index: BrowserAuthoredIndex): WebsiteAuthoredDivider => {
     // prettier-ignore
@@ -66,5 +66,6 @@ export const installBrowserAuthoredStyle = (): void => {
       objectPosition: globalThis.__ankhorageScraperAuthoredValue(element, index, 'object-position'),
       width: globalThis.__ankhorageScraperAuthoredValue(element, index, 'width'),
     },
+    margin: globalThis.__ankhorageScraperAuthoredMargin(element, index),
   });
 };

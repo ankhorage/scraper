@@ -19,6 +19,10 @@ export const installBrowserAuthoredShorthandDeclaration = (): void => {
     ['flex-shrink', ['flex']],
     ['gap', ['column-gap', 'row-gap']],
     ['grid-template-columns', ['grid', 'grid-template']],
+    ['margin-bottom', ['margin']],
+    ['margin-left', ['margin']],
+    ['margin-right', ['margin']],
+    ['margin-top', ['margin']],
   ]);
   const flexToken = (style: CSSStyleDeclaration, property: AuthoredProperty): null | string => {
     const tokens = /var\(/i.test(style.getPropertyValue('flex'))
