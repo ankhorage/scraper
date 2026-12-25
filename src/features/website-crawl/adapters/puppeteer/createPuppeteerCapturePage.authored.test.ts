@@ -131,11 +131,8 @@ const captureElementsAsync = async (
   }
 };
 
-const authored = (value: string, condition: null | string = null): WebsiteAuthoredValue => ({
-  condition,
-  status: 'authored',
-  value,
-});
+const authored = (value: string, condition: null | string = null) =>
+  ({ condition, status: 'authored', value }) as const satisfies WebsiteAuthoredValue;
 
 test('resolves the effective cascade for authored widths, flex, aspect, fit, and responsive conditions', async () => {
   const at = await captureElementsAsync('/layout', 1000);
@@ -200,19 +197,20 @@ test('reports the base declaration when a responsive declaration does not apply 
 
 test('retains effective authored divider evidence for each physical side', async () => {
   const at = await captureElementsAsync('/layout', 1000);
+  const scheme = { status: 'invariant' } as const;
   expect(at('divider').divider.sides).toEqual({
     bottom: {
-      color: authored('rgb(217, 51, 58)'),
+      color: { ...authored('rgb(217, 51, 58)'), scheme },
       style: authored('solid'),
       width: authored('1px'),
     },
     left: {
-      color: authored('rgb(217, 51, 58)'),
+      color: { ...authored('rgb(217, 51, 58)'), scheme },
       style: authored('solid'),
       width: authored('1px'),
     },
     right: {
-      color: authored('rgb(0, 0, 255)'),
+      color: { ...authored('rgb(0, 0, 255)'), scheme },
       style: authored('dashed'),
       width: authored('3px'),
     },
@@ -222,6 +220,7 @@ test('retains effective authored divider evidence for each physical side', async
         resolved: { condition: null, status: 'resolved', value: 'rgb(217, 51, 58)' },
         status: 'authored',
         value: 'var(--divider-color)',
+        scheme,
       },
       style: authored('solid'),
       width: authored('2px', '@media (min-width: 700px)'),
@@ -286,7 +285,8 @@ test('never serializes measured pixels as authored values', async () => {
 
 test('states each node background origin independently of its computed color', async () => {
   const at = await captureElementsAsync('/layout', 1000);
-  expect(at('a').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)' });
+  const scheme = { status: 'invariant' } as const;
+  expect(at('a').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
   expect(at('b').background).toEqual({
     declaration: {
       condition: null,
@@ -296,8 +296,9 @@ test('states each node background origin independently of its computed color', a
     },
     kind: 'theme',
     reference: '--brand',
+    scheme,
   });
-  expect(at('c').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)' });
+  expect(at('c').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
   expect(at('t').background).toEqual({ kind: 'transparent' });
   expect(at('none').background).toEqual({ kind: 'transparent' });
   // Inherited keywords and painted images are not an authored color origin.

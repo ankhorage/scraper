@@ -29,11 +29,15 @@ export const installBrowserAuthoredForeground = (): void => {
     }
     const value = resolution.value.trim();
     if (indirect.test(value)) return unknown;
-    return (
-      globalThis.__ankhorageScraperAuthoredThemeOrigin(element, index, 'color', value) ?? {
-        kind: 'explicit',
-        value,
-      }
-    );
+    const origin = globalThis.__ankhorageScraperAuthoredThemeOrigin(
+      element,
+      index,
+      'color',
+      value,
+    ) ?? { kind: 'explicit', value };
+    return {
+      ...origin,
+      scheme: globalThis.__ankhorageScraperSchemeDependence(element, index, 'color'),
+    };
   };
 };

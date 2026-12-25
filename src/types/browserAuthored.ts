@@ -175,3 +175,12 @@ export type BrowserCustomPropertyOutcome =
   | { readonly conditions: readonly string[]; readonly kind: 'value'; readonly value: string }
   | { readonly kind: 'invalid' }
   | { readonly kind: 'unknown' };
+
+/** Everything substituted into one authored color, or why that could not be established. */
+export interface BrowserAuthoredScheme {
+  readonly failure: 'uninspectable' | 'unresolved' | null;
+  /** Each referenced custom property with its winning declared text; null when it is undeclared. */
+  readonly links: readonly { readonly name: CustomPropertyName; readonly value: null | string }[];
+  /** Literal text fragments that make up the substituted value. */
+  readonly texts: readonly string[];
+}

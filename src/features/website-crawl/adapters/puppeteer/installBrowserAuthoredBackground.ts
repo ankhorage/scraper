@@ -28,13 +28,17 @@ export const installBrowserAuthoredBackground = (): void => {
     if (/^initial$/i.test(value)) return unpainted ? { kind: 'transparent' } : unknown;
     if (transparent.test(value)) return { kind: 'transparent' };
     if (keyword.test(value)) return unknown;
-    return (
-      globalThis.__ankhorageScraperAuthoredThemeOrigin(
-        element,
-        index,
-        'background-color',
-        value,
-      ) ?? { kind: 'explicit', value }
+    const origin = globalThis.__ankhorageScraperAuthoredThemeOrigin(
+      element,
+      index,
+      'background-color',
+      value,
+    ) ?? { kind: 'explicit', value };
+    const scheme = globalThis.__ankhorageScraperSchemeDependence(
+      element,
+      index,
+      'background-color',
     );
+    return { ...origin, scheme };
   };
 };
