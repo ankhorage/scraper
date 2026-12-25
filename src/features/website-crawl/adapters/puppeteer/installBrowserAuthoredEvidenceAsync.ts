@@ -1,5 +1,6 @@
 import type { Page } from 'puppeteer';
 
+import { installBrowserAnimatedColor } from './installBrowserAnimatedColor.js';
 import { installBrowserAuthoredBackground } from './installBrowserAuthoredBackground.js';
 import { installBrowserAuthoredBorderCompetition } from './installBrowserAuthoredBorderCompetition.js';
 import { installBrowserAuthoredBorderDeclarations } from './installBrowserAuthoredBorderDeclarations.js';
@@ -10,25 +11,34 @@ import { installBrowserAuthoredConditions } from './installBrowserAuthoredCondit
 import { installBrowserAuthoredCustomProperties } from './installBrowserAuthoredCustomProperties.js';
 import { installBrowserAuthoredCustomPropertyMemo } from './installBrowserAuthoredCustomPropertyMemo.js';
 import { installBrowserAuthoredDeclarations } from './installBrowserAuthoredDeclarations.js';
+import { installBrowserAuthoredDeclaredProperty } from './installBrowserAuthoredDeclaredProperty.js';
+import { installBrowserAuthoredDeclaredValues } from './installBrowserAuthoredDeclaredValues.js';
+import { installBrowserAuthoredDivider } from './installBrowserAuthoredDivider.js';
 import { installBrowserAuthoredForeground } from './installBrowserAuthoredForeground.js';
+import { installBrowserAuthoredInactiveSheet } from './installBrowserAuthoredInactiveSheet.js';
 import { installBrowserAuthoredIndex } from './installBrowserAuthoredIndex.js';
 import { installBrowserAuthoredLayers } from './installBrowserAuthoredLayers.js';
 import { installBrowserAuthoredMargin } from './installBrowserAuthoredMargin.js';
 import { installBrowserAuthoredMatches } from './installBrowserAuthoredMatches.js';
 import { installBrowserAuthoredOtherRules } from './installBrowserAuthoredOtherRules.js';
+import { installBrowserAuthoredRedefinitions } from './installBrowserAuthoredRedefinitions.js';
 import { installBrowserAuthoredReferences } from './installBrowserAuthoredReferences.js';
 import { installBrowserAuthoredReferenceText } from './installBrowserAuthoredReferenceText.js';
 import { installBrowserAuthoredResolution } from './installBrowserAuthoredResolution.js';
 import { installBrowserAuthoredResolvedValue } from './installBrowserAuthoredResolvedValue.js';
 import { installBrowserAuthoredRuleCandidates } from './installBrowserAuthoredRuleCandidates.js';
+import { installBrowserAuthoredSchemeChain } from './installBrowserAuthoredSchemeChain.js';
+import { installBrowserAuthoredSchemeDependence } from './installBrowserAuthoredSchemeDependence.js';
 import { installBrowserAuthoredShorthandDeclaration } from './installBrowserAuthoredShorthandDeclaration.js';
 import { installBrowserAuthoredStyle } from './installBrowserAuthoredStyle.js';
 import { installBrowserAuthoredStyleRules } from './installBrowserAuthoredStyleRules.js';
 import { installBrowserAuthoredThemeOrigin } from './installBrowserAuthoredThemeOrigin.js';
 import { installBrowserAuthoredValue } from './installBrowserAuthoredValue.js';
 import { installBrowserAuthoredWalk } from './installBrowserAuthoredWalk.js';
+import { installBrowserSchemeColors } from './installBrowserSchemeColors.js';
 import { installBrowserSelectorList } from './installBrowserSelectorList.js';
 import { installBrowserSelectorSpecificity } from './installBrowserSelectorSpecificity.js';
+import { installBrowserSelectorSubject } from './installBrowserSelectorSubject.js';
 import { installBrowserSimpleSpecificity } from './installBrowserSimpleSpecificity.js';
 
 /*** Install the browser-only authored-style readers before any page script can run. */
@@ -59,8 +69,18 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredResolvedValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredValue);
   await page.evaluateOnNewDocument(installBrowserAuthoredMargin);
+  await page.evaluateOnNewDocument(installBrowserSchemeColors);
+  await page.evaluateOnNewDocument(installBrowserAnimatedColor);
+  await page.evaluateOnNewDocument(installBrowserAuthoredSchemeChain);
+  await page.evaluateOnNewDocument(installBrowserAuthoredRedefinitions);
+  await page.evaluateOnNewDocument(installBrowserAuthoredSchemeDependence);
   await page.evaluateOnNewDocument(installBrowserAuthoredThemeOrigin);
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);
   await page.evaluateOnNewDocument(installBrowserAuthoredForeground);
+  await page.evaluateOnNewDocument(installBrowserSelectorSubject);
+  await page.evaluateOnNewDocument(installBrowserAuthoredDeclaredValues);
+  await page.evaluateOnNewDocument(installBrowserAuthoredDeclaredProperty);
+  await page.evaluateOnNewDocument(installBrowserAuthoredDivider);
+  await page.evaluateOnNewDocument(installBrowserAuthoredInactiveSheet);
   await page.evaluateOnNewDocument(installBrowserAuthoredStyle);
 };

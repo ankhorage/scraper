@@ -1,8 +1,4 @@
-import type {
-  WebsiteAuthoredBorder,
-  WebsiteAuthoredDivider,
-  WebsiteAuthoredStyle,
-} from '@ankhorage/contracts/website';
+import type { WebsiteAuthoredStyle } from '@ankhorage/contracts/website';
 
 import type { BrowserAuthoredIndex } from '../../../../types/browserAuthored.js';
 
@@ -15,21 +11,6 @@ declare global {
 
 /*** Install authored layout, divider, color origin, and color-scheme extraction for one element. */
 export const installBrowserAuthoredStyle = (): void => {
-  // prettier-ignore
-  const borderSide = (element: Element, index: BrowserAuthoredIndex, side: 'bottom' | 'left' | 'right' | 'top'): WebsiteAuthoredBorder => ({ color: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-color`), style: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-style`), width: globalThis.__ankhorageScraperAuthoredValue(element, index, `border-${side}-width`) });
-  // prettier-ignore
-  const isAuthoredBorder = (border: WebsiteAuthoredBorder): boolean => [border.color, border.style, border.width].some(({ status }) => status === 'authored');
-  /*** Retain each resolved physical border side without deriving it from a rendered rectangle. */
-  const divider = (element: Element, index: BrowserAuthoredIndex): WebsiteAuthoredDivider => {
-    // prettier-ignore
-    const sideEntries = (['top', 'right', 'bottom', 'left'] as const).flatMap((side) => { const border = borderSide(element, index, side); return isAuthoredBorder(border) ? [[side, border] as const] : []; });
-    return {
-      color: globalThis.__ankhorageScraperAuthoredValue(element, index, 'border-color'),
-      style: globalThis.__ankhorageScraperAuthoredValue(element, index, 'border-style'),
-      width: globalThis.__ankhorageScraperAuthoredValue(element, index, 'border-width'),
-      ...(sideEntries.length === 0 ? {} : { sides: Object.fromEntries(sideEntries) }),
-    };
-  };
   /** The scheme the browser actually rendered this capture under. */
   const rendered = (): 'dark' | 'light' | 'unknown' => {
     if (matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
@@ -42,7 +23,7 @@ export const installBrowserAuthoredStyle = (): void => {
       emulated: rendered(),
       variants: index.hasInaccessibleSheet ? null : index.colorSchemeVariants,
     },
-    divider: divider(element, index),
+    divider: globalThis.__ankhorageScraperAuthoredDivider(element, index),
     foreground: globalThis.__ankhorageScraperAuthoredForeground(element, index),
     layout: {
       alignItems: globalThis.__ankhorageScraperAuthoredValue(element, index, 'align-items'),

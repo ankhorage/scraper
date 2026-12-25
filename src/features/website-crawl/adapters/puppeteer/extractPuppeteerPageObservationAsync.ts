@@ -7,6 +7,7 @@ import type { CapturePageInput } from '../../ports/CapturePagePort.js';
 import { measureCrawlPhaseAsync } from '../../utils/measureCrawlPhaseAsync.js';
 
 import { captureDynamicElementsAsync } from './captureDynamicElementsAsync.js';
+import { captureSchemeColorsAsync } from './captureSchemeColorsAsync.js';
 import { clearUnreadableStyleSheetsAsync } from './clearUnreadableStyleSheetsAsync.js';
 import { extractDefaultElements } from './extractDefaultElements.js';
 import { extractPageObservation } from './extractPageObservation.js';
@@ -22,6 +23,7 @@ export const extractPuppeteerPageObservationAsync = async (
     'dom-extraction',
     async () => {
       const fontAssets = await clearUnreadableStyleSheetsAsync(page);
+      await captureSchemeColorsAsync(page);
       return page.evaluate(extractDefaultElements, fontAssetReferences(fontAssets));
     },
     input.viewport.id,

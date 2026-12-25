@@ -89,9 +89,13 @@ const captureElementsAsync = async (
 
 test('states each node foreground origin without reading its computed color', async () => {
   const at = await captureElementsAsync('/');
-  expect(at('literal').foreground).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)' });
-  expect(at('clear').foreground).toEqual({ kind: 'explicit', value: 'transparent' });
-  expect(at('inline').foreground).toEqual({ kind: 'explicit', value: 'blue' });
+  const scheme = { status: 'invariant' } as const;
+  expect(at('literal').foreground).toEqual({
+    ...{ kind: 'explicit', value: 'rgb(255, 0, 0)' },
+    scheme,
+  });
+  expect(at('clear').foreground).toEqual({ ...{ kind: 'explicit', value: 'transparent' }, scheme });
+  expect(at('inline').foreground).toEqual({ ...{ kind: 'explicit', value: 'blue' }, scheme });
   expect(at('theme').foreground).toEqual({
     declaration: {
       condition: null,
@@ -101,6 +105,7 @@ test('states each node foreground origin without reading its computed color', as
     },
     kind: 'theme',
     reference: '--ink',
+    scheme,
   });
   expect(at('scheme').foreground).toMatchObject({
     kind: 'theme',

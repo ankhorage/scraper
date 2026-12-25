@@ -25,8 +25,8 @@ export const installBrowserAuthoredWalk = (): void => {
     }
   };
   const walkSheet = (sheet: CSSStyleSheet, context: BrowserAuthoredContext) => {
-    const applies = sheetApplies(sheet);
-    if (sheet.disabled || applies === false) return [];
+    const applies = sheet.disabled ? false : sheetApplies(sheet);
+    if (applies === false) return globalThis.__ankhorageScraperWalkInactiveSheet(sheet, context);
     try {
       const inherited = context.applies === null || applies === null ? null : context.applies;
       return globalThis.__ankhorageScraperWalkRules(sheet.cssRules, {
