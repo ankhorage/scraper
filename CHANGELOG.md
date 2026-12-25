@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.13.1
+
+### Patch Changes
+
+- 29f8330: Page assets include the images painted as CSS backgrounds, linked to the containers that paint them.
+
 ## 0.13.0
 
 ### Minor Changes

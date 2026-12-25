@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.13.0",
+      "value": "v0.13.1",
       "color": "cb3837"
     },
     {
@@ -954,6 +954,16 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "src/types/public.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -971,6 +981,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-crawl/application/collectNavigation.ts",
+        "src/features/website-crawl/utils/readBackgroundImageUrls.ts",
         "src/types/public.ts"
       ],
       "exports": [
@@ -1134,6 +1145,14 @@
       ],
       "exports": [
         "measureCrawlPhaseAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/utils/readBackgroundImageUrls.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readBackgroundImageUrls"
       ]
     },
     {
@@ -4362,6 +4381,17 @@
       }
     },
     {
+      "name": "withBackground",
+      "description": "Gives the body element one computed background image.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
       "name": "element",
       "description": "Create the minimum browser fact needed by this document-conversion unit test.",
       "see": [],
@@ -4390,7 +4420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 15,
+        "line": 16,
         "column": 14
       }
     },
@@ -4401,7 +4431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 36,
+        "line": 37,
         "column": 7
       }
     },
@@ -4412,7 +4442,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 53,
+        "line": 54,
         "column": 7
       }
     },
@@ -4423,7 +4453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 63,
+        "line": 64,
         "column": 7
       }
     },
@@ -4434,7 +4464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 74,
+        "line": 75,
         "column": 7
       }
     },
@@ -4445,7 +4475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 113,
+        "line": 114,
         "column": 7
       }
     },
@@ -4456,7 +4486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 133,
+        "line": 134,
         "column": 7
       }
     },
@@ -4467,7 +4497,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 149,
+        "line": 150,
         "column": 7
       }
     },
@@ -4478,7 +4508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 180,
+        "line": 181,
         "column": 7
       }
     },
@@ -4489,7 +4519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 197,
+        "line": 198,
         "column": 7
       }
     },
@@ -4500,7 +4530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 214,
+        "line": 215,
         "column": 7
       }
     },
@@ -4511,7 +4541,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 239,
+        "line": 240,
+        "column": 7
+      }
+    },
+    {
+      "name": "backgroundImageUrls",
+      "description": "Collect the background images painted by one capture's retained elements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "line": 245,
         "column": 7
       }
     },
@@ -4522,7 +4563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 242,
+        "line": 248,
         "column": 7
       }
     },
@@ -4533,7 +4574,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 272,
+        "line": 284,
         "column": 7
       }
     },
@@ -4544,7 +4585,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 279,
+        "line": 291,
         "column": 7
       }
     },
@@ -4555,7 +4596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 282,
+        "line": 294,
         "column": 7
       }
     },
@@ -4566,7 +4607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 294,
+        "line": 306,
         "column": 7
       }
     },
@@ -4577,7 +4618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 300,
+        "line": 312,
         "column": 7
       }
     },
@@ -5187,6 +5228,17 @@
       }
     },
     {
+      "name": "readBackgroundImageUrls",
+      "description": "Reads the fetchable image addresses of one computed `background-image` value, in layer order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/utils/readBackgroundImageUrls.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
       "name": "recognizeWebsiteDocumentAsync",
       "description": "Invoke the published Rules Design recognition entrypoint without duplicating its classification policy.",
       "see": [],
@@ -5547,6 +5599,21 @@
         "sourcePath": "src/features/website-crawl/application/toBreakpointDiagnostics.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toPath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
@@ -5564,6 +5631,11 @@
       {
         "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
         "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toPath": "src/features/website-crawl/utils/readBackgroundImageUrls.ts",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
@@ -7302,6 +7374,30 @@
         "sourcePath": "src/features/website-crawl/application/resolveResponsiveViewportsAsync.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toSymbol": "withBackground",
+        "callExpression": "withBackground",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toSymbol": "toWebsiteObservationDocument",
+        "callExpression": "toWebsiteObservationDocument",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.backgroundImage.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -7459,8 +7555,20 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toSymbol": "backgroundImageUrls",
+        "callExpression": "backgroundImageUrls",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
         "toSymbol": "assetFor",
         "callExpression": "assetFor",
+        "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
+        "toSymbol": "readBackgroundImageUrls",
+        "callExpression": "readBackgroundImageUrls",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts"
       },
       {
