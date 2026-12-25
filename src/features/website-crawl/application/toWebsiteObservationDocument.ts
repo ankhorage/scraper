@@ -9,6 +9,7 @@ import type {
 } from '@ankhorage/contracts/website';
 
 import type { PageObservation } from '../../../types/public.js';
+import { readBackgroundImageUrls } from '../utils/readBackgroundImageUrls.js';
 
 import { collectNavigation } from './collectNavigation.js';
 /*** Convert browser facts into the published portable website observation document. */
@@ -237,12 +238,20 @@ const collectStates = (pages: readonly PageObservation[]) => {
 };
 /*** Deduplicate media assets while retaining the exact observed source references. */
 const collectAssets = (pages: readonly PageObservation[]) =>
-  [...new Set(pages.flatMap((page) => page.assets))].sort().map((url) => assetFor(url, pages));
+  [...new Set(pages.flatMap((page) => [...page.assets, ...backgroundImageUrls(page)]))]
+    .sort()
+    .map((url) => assetFor(url, pages));
+/*** Collect the background images painted by one capture's retained elements. */
+const backgroundImageUrls = (page: PageObservation): string[] =>
+  page.elements.flatMap((element) => readBackgroundImageUrls(element.css.backgroundImage));
 /*** Retain the browser-observed media kind instead of labeling every asset as an image. */
 const assetFor = (url: string, pages: readonly PageObservation[]) => {
   const elements = pages.flatMap((page) => page.elements);
   const tagNames = new Map(elements.map((element) => [element.id, element.tagName]));
   const sourceElements = elements.filter((element) => mediaSource(element) === url);
+  const backgroundSourceRefs = elements
+    .filter((element) => readBackgroundImageUrls(element.css.backgroundImage).includes(url))
+    .map((element) => element.id);
   const fontSourceRefs = elements.flatMap((element) =>
     element.glyphs
       .filter(
@@ -263,7 +272,10 @@ const assetFor = (url: string, pages: readonly PageObservation[]) => {
         ),
     sourceRefs: isFontAsset
       ? [...new Set(fontSourceRefs)].sort()
-      : sourceElements.map((element) => element.id),
+      : [
+          ...sourceElements.map((element) => element.id),
+          ...new Set(backgroundSourceRefs.filter((id) => sourceElements.every((e) => e.id !== id))),
+        ],
     url,
   };
 };
