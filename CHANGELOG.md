@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.14.0
+
+### Minor Changes
+
+- d208088: Capture source-authored margin declarations per side (`authored.margin`), including logical margins.
+
 ## 0.13.1
 
 ### Patch Changes
