@@ -1,5 +1,14 @@
 # @ankhorage/scraper
 
+## 0.15.0
+
+### Minor Changes
+
+- 0787bb6: Report color-scheme evidence for authored colors. `theme` and `explicit` foreground and background
+  origins and authored divider colors now carry a `scheme` verdict: `dependent` when the resolved color
+  differs between light and dark, `invariant` when nothing in the inspected stylesheets can replace it,
+  otherwise `unproven` with its reason.
+
 ## 0.14.0
 
 ### Minor Changes
