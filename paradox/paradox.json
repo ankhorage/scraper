@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.0",
+      "value": "v0.15.1",
       "color": "cb3837"
     },
     {
@@ -300,6 +300,14 @@
       "dependencies": [
         "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
         "src/types/public.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts"
       ],
       "exports": []
     },
@@ -589,6 +597,7 @@
         "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredWalk.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSchemeColors.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorList.ts",
+        "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorReach.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorSpecificity.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorSubject.ts",
         "src/features/website-crawl/adapters/puppeteer/installBrowserSimpleSpecificity.ts"
@@ -863,6 +872,14 @@
       "dependencies": [],
       "exports": [
         "installBrowserSelectorList"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorReach.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "installBrowserSelectorReach"
       ]
     },
     {
@@ -3356,7 +3373,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
-        "line": 45,
+        "line": 46,
         "column": 14
       }
     },
@@ -3504,13 +3521,13 @@
       }
     },
     {
-      "name": "find",
+      "name": "matches",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "line": 24,
+        "line": 28,
         "column": 9
       }
     },
@@ -3521,18 +3538,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "line": 32,
-        "column": 9
-      }
-    },
-    {
-      "name": "collect",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "line": 48,
+        "line": 36,
         "column": 9
       }
     },
@@ -4117,6 +4123,17 @@
         "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorList.ts",
         "line": 14,
         "column": 9
+      }
+    },
+    {
+      "name": "installBrowserSelectorReach",
+      "description": "Install widening of a compound to every element it could name once classes or attributes change.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorReach.ts",
+        "line": 6,
+        "column": 14
       }
     },
     {
@@ -6288,6 +6305,11 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.scheme.test.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts"
@@ -6720,6 +6742,11 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorList.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/installBrowserSelectorReach.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredEvidenceAsync.ts"
       },
       {
@@ -9459,6 +9486,60 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.scheme.test.ts"
       },
       {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "createServer",
+        "callExpression": "createServer",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "beforeAll",
+        "callExpression": "beforeAll",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "afterAll",
+        "callExpression": "afterAll",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "createPuppeteerCapturePage",
+        "callExpression": "createPuppeteerCapturePage",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "capturePageAsync",
+        "callExpression": "capture.capturePageAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts",
+        "toSymbol": "closeAsync",
+        "callExpression": "capture.closeAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.schemeDirectRule.test.ts"
+      },
+      {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
         "toSymbol": "createServer",
         "callExpression": "createServer",
@@ -10306,8 +10387,8 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "toSymbol": "find",
-        "callExpression": "find",
+        "toSymbol": "__ankhorageScraperSelectorReach",
+        "callExpression": "globalThis.__ankhorageScraperSelectorReach",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts"
       },
       {
@@ -10318,20 +10399,14 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "toSymbol": "record",
-        "callExpression": "record",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
-        "toSymbol": "collect",
-        "callExpression": "collect",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts"
-      },
-      {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
         "toSymbol": "__ankhorageScraperBorderPropertiesCompete",
         "callExpression": "globalThis.__ankhorageScraperBorderPropertiesCompete",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts",
+        "toSymbol": "matches",
+        "callExpression": "matches",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/installBrowserAuthoredRedefinitions.ts"
       },
       {

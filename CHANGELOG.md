@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.15.1
+
+### Patch Changes
+
+- e14fc6a: A color is no longer reported as `invariant` while a class or attribute rule with a different color could reach the element itself; the verdict is `unproven` (`redefinition`).
+
 ## 0.15.0
 
 ### Minor Changes
