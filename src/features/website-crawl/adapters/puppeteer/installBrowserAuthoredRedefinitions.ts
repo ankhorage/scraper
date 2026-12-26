@@ -16,51 +16,55 @@ declare global {
 
 /*** Install lookup of declarations that could replace a color when the source switches its scheme. */
 export const installBrowserAuthoredRedefinitions = (): void => {
-  type Redefinitions = WeakMap<Element, BrowserAuthoredDeclaration[]>;
-  const memo = new WeakMap<BrowserAuthoredIndex, Redefinitions>();
+  interface Redefinition {
+    readonly declarations: readonly BrowserAuthoredDeclaration[];
+    readonly reach: string;
+    readonly selector: null | string;
+  }
+  const memo = new WeakMap<BrowserAuthoredIndex, readonly Redefinition[]>();
   /** Interaction states are not scheme switches, and a pseudo-element is not the element. */
   const stateful =
     /::|:(after|before|first-letter|first-line|hover|active|focus|focus-visible|focus-within)(?![-\w])/i;
-  const find = (selector: string): readonly Element[] => {
+  const matches = (element: Element, selector: string): boolean => {
     try {
-      return [...document.querySelectorAll(selector)];
+      return element.matches(selector);
     } catch {
-      return [];
+      return false;
     }
   };
-  /** Record a color rule for elements its subject names while the whole rule does not reach them. */
-  const record = (found: Redefinitions, rule: BrowserAuthoredRule): void => {
+  /** List the color rules with the elements each could reach once classes or attributes change. */
+  const record = (rule: BrowserAuthoredRule): Redefinition[] => {
     const declarations = rule.declarations.filter(
       (declaration) => /(^|-)color$/u.test(declaration.property) || declaration.borderPart,
     );
-    if (declarations.length === 0 || globalThis.__ankhorageScraperIsPrintOnly(rule)) return;
-    rule.parts
+    if (declarations.length === 0 || globalThis.__ankhorageScraperIsPrintOnly(rule)) return [];
+    return rule.parts
       .filter(({ selector }) => !stateful.test(selector))
-      .forEach(({ selector }) => {
-        const current = new Set(rule.applies === true ? find(selector) : []);
-        find(globalThis.__ankhorageScraperSelectorSubject(selector))
-          .filter((element) => !current.has(element))
-          .forEach((element) =>
-            found.set(element, [...(found.get(element) ?? []), ...declarations]),
-          );
-      });
-  };
-  const collect = (index: BrowserAuthoredIndex): Redefinitions => {
-    const found: Redefinitions = new WeakMap();
-    index.rules.forEach((rule) => record(found, rule));
-    return found;
+      .map(({ selector }) => ({
+        declarations,
+        reach: globalThis.__ankhorageScraperSelectorReach(
+          globalThis.__ankhorageScraperSelectorSubject(selector),
+        ),
+        selector: rule.applies === true ? selector : null,
+      }));
   };
   globalThis.__ankhorageScraperIsRedefined = (element, index, property, value) => {
-    const redefinitions = memo.get(index) ?? collect(index);
+    const redefinitions = memo.get(index) ?? index.rules.flatMap(record);
     memo.set(index, redefinitions);
-    return (redefinitions.get(element) ?? []).some(
-      (redefinition) =>
-        redefinition.value?.trim() !== value.trim() &&
-        globalThis.__ankhorageScraperBorderPropertiesCompete(
-          element,
-          property,
-          redefinition.property,
-        ),
+    return redefinitions.some(
+      ({ declarations, reach, selector }) =>
+        declarations.some(
+          (redefinition) =>
+            redefinition.value?.trim() !== value.trim() &&
+            globalThis.__ankhorageScraperBorderPropertiesCompete(
+              element,
+              property,
+              redefinition.property,
+            ),
+        ) &&
+        matches(element, reach) &&
+        // A rule that reaches the element now already took part in the observed cascade.
+        !(selector !== null && matches(element, selector)),
     );
   };
 };

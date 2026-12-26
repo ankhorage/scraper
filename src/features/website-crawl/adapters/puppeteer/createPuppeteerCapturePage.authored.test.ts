@@ -31,12 +31,12 @@ const layoutBody = `<style>
   .fluid{width:clamp(1rem,4vw,3rem)}
   .nested{display:block}
   .nested{& .inner{width:42px}}
-  .a{background:#ff0000}
-  .b{background-color:var(--brand)}
-  .c{background-color:rgb(255,0,0)}
-  .d{background:inherit}
-  .e{background-image:linear-gradient(red,blue)}
-  .t{background-color:transparent}
+  #a{background:#ff0000}
+  #b{background-color:var(--brand)}
+  #c{background-color:rgb(255,0,0)}
+  #d{background:inherit}
+  #e{background-image:linear-gradient(red,blue)}
+  #t{background-color:transparent}
   :root{--divider-color:rgb(217, 51, 58)}
   .divider{border:1px solid rgb(217, 51, 58);border-top-color:var(--divider-color);border-right:3px dashed rgb(0, 0, 255)}
   @media (min-width:700px){.divider{border-top-width:2px}}
@@ -44,7 +44,7 @@ const layoutBody = `<style>
   .direct-icon{color:rgb(217, 51, 58);font-family:'Test Icon';font-size:20px;font-style:normal;font-weight:900}
   :root{--brand:#ff0000}
   .themed{color-scheme:dark}
-  @media (prefers-color-scheme:dark){.dark-only{background-color:#000}}
+  @media (prefers-color-scheme:dark){#dark-only{background-color:#000}}
 </style>
 <div class="card" id="card"></div>
 <div class="grid" id="grid"></div>

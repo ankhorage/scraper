@@ -37,6 +37,7 @@ import { installBrowserAuthoredValue } from './installBrowserAuthoredValue.js';
 import { installBrowserAuthoredWalk } from './installBrowserAuthoredWalk.js';
 import { installBrowserSchemeColors } from './installBrowserSchemeColors.js';
 import { installBrowserSelectorList } from './installBrowserSelectorList.js';
+import { installBrowserSelectorReach } from './installBrowserSelectorReach.js';
 import { installBrowserSelectorSpecificity } from './installBrowserSelectorSpecificity.js';
 import { installBrowserSelectorSubject } from './installBrowserSelectorSubject.js';
 import { installBrowserSimpleSpecificity } from './installBrowserSimpleSpecificity.js';
@@ -78,6 +79,7 @@ export const installBrowserAuthoredEvidenceAsync = async (page: Page): Promise<v
   await page.evaluateOnNewDocument(installBrowserAuthoredBackground);
   await page.evaluateOnNewDocument(installBrowserAuthoredForeground);
   await page.evaluateOnNewDocument(installBrowserSelectorSubject);
+  await page.evaluateOnNewDocument(installBrowserSelectorReach);
   await page.evaluateOnNewDocument(installBrowserAuthoredDeclaredValues);
   await page.evaluateOnNewDocument(installBrowserAuthoredDeclaredProperty);
   await page.evaluateOnNewDocument(installBrowserAuthoredDivider);
