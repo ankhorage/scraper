@@ -111,6 +111,19 @@ const expectDynamicEvidence = (page: PageObservation): void => {
   expect(evidence.length).toBeLessThanOrEqual(24);
   expectProgressEvidence(byLabel);
   expectAuxiliaryDynamicEvidence(evidence, page);
+  expectProgressFillEvidence(page);
+};
+
+/*** Assert that the fill below a progressbar retains its own settled geometry. */
+const expectProgressFillEvidence = (page: PageObservation): void => {
+  const nodes = toWebsiteObservationDocument(`${origin}/dynamic`, [page]).pages[0]?.nodes ?? [];
+  const bar = nodes.find((node) => node.dom.attributes['aria-label'] === 'css');
+  const fill = nodes.find((node) => node.parentSourceRef === bar?.sourceRef);
+  const widths = new Map(
+    fill?.observations.map((observation) => [observation.stateId, observation.rect?.width]),
+  );
+  expect(widths.get('default')).toBe(0);
+  expect(widths.get('settled')).toBe(144);
 };
 
 /*** Assert progress evidence separately from other dynamic targets to keep fixture intent readable. */
