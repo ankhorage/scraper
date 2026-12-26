@@ -13,19 +13,19 @@ const style = `<style>
   @media (prefers-color-scheme: dark){:root{--media:#ddeeff;--same:#112233}}
   :root.dark{--class:#ddeeff}
   [data-theme=night]{--named:#ddeeff}
-  .a{color:var(--fixed)} .b{color:var(--media)} .c{color:var(--class)} .d{color:var(--named)}
-  .e{color:light-dark(#111111,#eeeeee)} .f{color:CanvasText} .literal-media{color:#111111}
-  @media (prefers-color-scheme: dark){.literal-media{color:#eeeeee}}
-  .dark .ancestor{color:#eeeeee} .ancestor{color:#111111}
-  .fixed-ancestor{color:var(--fixed)} .dark .fixed-ancestor{color:#eeeeee}
-  .same{color:var(--same)} .light-only{color-scheme:light;color:light-dark(#111111,#eeeeee)}
-  .alias{color:var(--alias)} .fallback{color:var(--missing,var(--media))}
-  .fixed-fallback{color:var(--missing,#111111)}
-  .hovered{color:#111111} .hovered:hover{color:#ff0000}
-  @media print{.printed{color:#000000}} .printed{color:#111111}
-  .moving{color:light-dark(#111111,#eeeeee);transition:color 10s}
-  .surface{background-color:var(--fixed);border-top:1px solid var(--media)}
-  .dark .panel{background-color:#000000} .panel{background-color:#ffffff}
+  #a{color:var(--fixed)} #b{color:var(--media)} #c{color:var(--class)} #d{color:var(--named)}
+  #e{color:light-dark(#111111,#eeeeee)} #f{color:CanvasText} #literal-media{color:#111111}
+  @media (prefers-color-scheme: dark){#literal-media{color:#eeeeee}}
+  .dark #ancestor{color:#eeeeee} #ancestor{color:#111111}
+  #fixed-ancestor{color:var(--fixed)} .dark #fixed-ancestor{color:#eeeeee}
+  #same{color:var(--same)} #light-only{color-scheme:light;color:light-dark(#111111,#eeeeee)}
+  #alias{color:var(--alias)} #fallback{color:var(--missing,var(--media))}
+  #fixed-fallback{color:var(--missing,#111111)}
+  #hovered{color:#111111} #hovered:hover{color:#ff0000}
+  @media print{#printed{color:#000000}} #printed{color:#111111}
+  #moving{color:light-dark(#111111,#eeeeee);transition:color 10s}
+  #surface{background-color:var(--fixed);border-top:1px solid var(--media)}
+  .dark #panel{background-color:#000000} #panel{background-color:#ffffff}
 </style>`;
 const ids = [
   ...['a', 'b', 'c', 'd', 'e', 'f', 'literal-media', 'ancestor', 'fixed-ancestor', 'same'],

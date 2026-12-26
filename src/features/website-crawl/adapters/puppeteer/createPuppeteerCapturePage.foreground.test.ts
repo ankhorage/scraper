@@ -10,15 +10,15 @@ import { createPuppeteerCapturePage } from './createPuppeteerCapturePage.js';
 const body = `<style>
   :root{--ink:#112233;--keyword:inherit}
   body{color:rgb(1,2,3)}
-  .literal{color:#ff0000}
-  .clear{color:transparent}
-  .theme{color:var(--ink)}
-  .scheme{color:light-dark(black,white)}
-  .keyword{color:inherit}
-  .current{color:currentColor}
-  .reset{all:unset}
-  @media (min-width:5000px){.never{color:red}}
-  @container (min-width:10px){.contested{color:red}}
+  #literal{color:#ff0000}
+  #clear{color:transparent}
+  #theme{color:var(--ink)}
+  #scheme{color:light-dark(black,white)}
+  #keyword{color:inherit}
+  #current{color:currentColor}
+  #reset{all:unset}
+  @media (min-width:5000px){#never{color:red}}
+  @container (min-width:10px){#contested{color:red}}
 </style>
 <p id="literal" class="literal">a</p><p id="clear" class="clear">a</p>
 <p id="theme" class="theme">a</p><p id="scheme" class="scheme">a</p>
