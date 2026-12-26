@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.15.2
+
+### Patch Changes
+
+- 4f9fbe9: Retain the settled geometry of every progressbar's fill and label: semantic progressbars are activated and settled together, so the bounded capture budget covers all of them.
+
 ## 0.15.1
 
 ### Patch Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.1",
+      "value": "v0.15.2",
       "color": "cb3837"
     },
     {
@@ -215,8 +215,9 @@
       "path": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
-        "src/features/website-crawl/utils/measureCrawlPhaseAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+        "src/types/dynamicCapture.ts",
         "src/types/public.ts"
       ],
       "exports": [
@@ -224,13 +225,27 @@
       ]
     },
     {
-      "path": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
+      "path": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "src/features/website-crawl/utils/measureCrawlPhaseAsync.ts",
+        "src/types/dynamicCapture.ts",
         "src/types/public.ts"
       ],
       "exports": [
-        "captureDynamicSnapshotAsync"
+        "captureDynamicGroupEvidenceAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/dynamicCapture.ts"
+      ],
+      "exports": [
+        "captureDynamicSnapshotsAsync"
       ]
     },
     {
@@ -359,6 +374,16 @@
       ],
       "exports": [
         "discoverBreakpointsAsync"
+      ]
+    },
+    {
+      "path": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/dynamicCapture.ts"
+      ],
+      "exports": [
+        "discoverDynamicCandidates"
       ]
     },
     {
@@ -941,6 +966,17 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/dynamicCapture.ts",
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "toDynamicEvidence"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/robots/robotsPort.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1365,6 +1401,20 @@
         "CascadeProperty",
         "CustomPropertyName",
         "SelectorSpecificity"
+      ]
+    },
+    {
+      "path": "src/types/dynamicCapture.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "CapturedDynamicMember",
+        "CapturedDynamicSnapshot",
+        "DynamicCandidate",
+        "DynamicCaptureBudget",
+        "DynamicSettlingResult"
       ]
     },
     {
@@ -2240,7 +2290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 39,
+        "line": 21,
         "column": 14
       }
     },
@@ -2251,7 +2301,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 65,
+        "line": 54,
         "column": 7
       }
     },
@@ -2262,7 +2312,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 71,
+        "line": 60,
         "column": 7
       }
     },
@@ -2273,7 +2323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 76,
+        "line": 65,
         "column": 7
       }
     },
@@ -2284,73 +2334,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "line": 108,
+        "column": 7
+      }
+    },
+    {
+      "name": "toCaptureGroups",
+      "description": "Capture semantic progressbars together: each takes a transition of its own, which would exhaust the\noverall budget one target at a time. Every other candidate keeps its own isolated capture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
         "line": 119,
         "column": 7
       }
     },
     {
-      "name": "discoverCandidateSourceRefsAsync",
-      "description": "Discover stable DOM references for prioritized animated candidates.",
+      "name": "captureDynamicGroupEvidenceAsync",
+      "description": "Retain initial, activated, and defensibly settled snapshots for one group of candidates.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 127,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 17,
+        "column": 14
+      }
+    },
+    {
+      "name": "readMemberRefs",
+      "description": "List each candidate before its bounded descendants. Only a semantic progressbar carries members: its\nfill and label move with it, so their settled boxes are evidence too.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 64,
         "column": 7
       }
     },
     {
-      "name": "captureCandidateEvidenceAsync",
-      "description": "Retain initial, activated, and defensibly settled snapshots for one candidate.",
+      "name": "toMembers",
+      "description": "Join the three capture sweeps back into one record per target.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 133,
-        "column": 7
-      }
-    },
-    {
-      "name": "activateViewportAsync",
-      "description": "Scroll one candidate into the viewport and allow native intersection work through two frames.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 167,
-        "column": 7
-      }
-    },
-    {
-      "name": "waitForSettlingAsync",
-      "description": "Sample relevant geometry, semantics, and Web Animations state until locally quiet.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 172,
-        "column": 7
-      }
-    },
-    {
-      "name": "toDynamicEvidence",
-      "description": "Classify settling evidence without fabricating a value from an unchanged initial geometry.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 180,
-        "column": 7
-      }
-    },
-    {
-      "name": "discoverCandidateSourceRefs",
-      "description": "Locate candidates without coupling the adapter to site-specific selectors.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 212,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 75,
         "column": 7
       }
     },
@@ -2360,8 +2388,8 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 263,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 91,
         "column": 7
       }
     },
@@ -2371,8 +2399,8 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 273,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 101,
         "column": 7
       }
     },
@@ -2382,30 +2410,30 @@
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "line": 296,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "line": 124,
         "column": 11
       }
     },
     {
-      "name": "captureDynamicSnapshotAsync",
-      "description": "Capture one browser target together with the state used to classify observable animation.",
+      "name": "captureDynamicSnapshotsAsync",
+      "description": "Capture browser targets together with the state used to classify observable animation.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
-        "line": 11,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+        "line": 6,
         "column": 14
       }
     },
     {
-      "name": "snapshotDynamicElement",
+      "name": "snapshotDynamicElements",
       "description": "Serialize browser-local animation evidence without representing pseudo-elements as DOM nodes.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
-        "line": 17,
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+        "line": 13,
         "column": 7
       }
     },
@@ -2663,13 +2691,24 @@
       }
     },
     {
+      "name": "expectProgressFillEvidence",
+      "description": "Assert that the fill below a progressbar retains its own settled geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
+        "line": 118,
+        "column": 7
+      }
+    },
+    {
       "name": "expectProgressEvidence",
       "description": "Assert progress evidence separately from other dynamic targets to keep fixture intent readable.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 117,
+        "line": 130,
         "column": 7
       }
     },
@@ -2680,7 +2719,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 131,
+        "line": 144,
         "column": 7
       }
     },
@@ -2691,7 +2730,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 144,
+        "line": 157,
         "column": 7
       }
     },
@@ -2702,7 +2741,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 169,
+        "line": 182,
         "column": 7
       }
     },
@@ -2713,7 +2752,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 172,
+        "line": 185,
         "column": 9
       }
     },
@@ -2724,7 +2763,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts",
-        "line": 174,
+        "line": 187,
         "column": 9
       }
     },
@@ -2858,6 +2897,17 @@
         "filePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
         "line": 69,
         "column": 7
+      }
+    },
+    {
+      "name": "discoverDynamicCandidates",
+      "description": "Locate candidates without coupling the adapter to site-specific selectors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+        "line": 4,
+        "column": 14
       }
     },
     {
@@ -4299,6 +4349,28 @@
         "filePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
         "line": 18,
         "column": 14
+      }
+    },
+    {
+      "name": "toDynamicEvidence",
+      "description": "Classify settling evidence without fabricating a value from an unchanged initial geometry. The first\nmember is the candidate itself. A descendant is also verified by the candidate's change, while its\nown change says nothing about the candidate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "line": 12,
+        "column": 14
+      }
+    },
+    {
+      "name": "hasChanged",
+      "description": "Compare one target's own animation state across its three captures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "line": 40,
+        "column": 7
       }
     },
     {
@@ -5845,6 +5917,11 @@
         "sourcePath": "src/cli/index.ts"
       },
       {
+        "fromPath": "src/types/dynamicCapture.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/types/dynamicCapture.ts"
+      },
+      {
         "fromPath": "src/cli/commands/analyze.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/cli/commands/analyze.ts"
@@ -6231,23 +6308,53 @@
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "toPath": "src/types/dynamicCapture.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
         "toPath": "src/types/public.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "toPath": "src/types/dynamicCapture.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
         "toPath": "src/features/website-crawl/utils/measureCrawlPhaseAsync.ts",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "toPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts",
-        "toPath": "src/types/public.ts",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
+        "toPath": "src/types/dynamicCapture.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
@@ -6433,6 +6540,11 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+        "toPath": "src/types/dynamicCapture.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/extractBreakpointEvidence.ts",
@@ -6898,6 +7010,16 @@
         "fromPath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts",
         "toPath": "src/features/website-crawl/ports/CapturePagePort.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "toPath": "src/types/dynamicCapture.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts"
       },
       {
         "fromPath": "src/features/website-crawl/adapters/robots/robotsPort.ts",
@@ -8833,14 +8955,14 @@
       },
       {
         "fromSymbol": "captureDynamicElementsAsync",
-        "toSymbol": "discoverCandidateSourceRefsAsync",
-        "callExpression": "discoverCandidateSourceRefsAsync",
+        "toSymbol": "toCaptureGroups",
+        "callExpression": "toCaptureGroups",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
       },
       {
         "fromSymbol": "captureDynamicElementsAsync",
-        "toSymbol": "captureCandidateEvidenceAsync",
-        "callExpression": "captureCandidateEvidenceAsync",
+        "toSymbol": "captureDynamicGroupEvidenceAsync",
+        "callExpression": "captureDynamicGroupEvidenceAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
       },
       {
@@ -8850,100 +8972,106 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
       },
       {
-        "fromSymbol": "captureCandidateEvidenceAsync",
-        "toSymbol": "captureDynamicSnapshotAsync",
-        "callExpression": "captureDynamicSnapshotAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "fromSymbol": "captureDynamicGroupEvidenceAsync",
+        "toSymbol": "captureDynamicSnapshotsAsync",
+        "callExpression": "captureDynamicSnapshotsAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "captureCandidateEvidenceAsync",
+        "fromSymbol": "captureDynamicGroupEvidenceAsync",
         "toSymbol": "measureCrawlPhaseAsync",
         "callExpression": "measureCrawlPhaseAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "toSymbol": "activateViewportAsync",
-        "callExpression": "activateViewportAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "fromSymbol": "captureDynamicGroupEvidenceAsync",
+        "toSymbol": "toMembers",
+        "callExpression": "toMembers",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
-        "toSymbol": "waitForSettlingAsync",
-        "callExpression": "waitForSettlingAsync",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
-      },
-      {
-        "fromSymbol": "captureCandidateEvidenceAsync",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
         "toSymbol": "toDynamicEvidence",
         "callExpression": "toDynamicEvidence",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
+        "toSymbol": "__ankhorageScraperFindElement",
+        "callExpression": "globalThis.__ankhorageScraperFindElement",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
         "toSymbol": "__ankhorageScraperElementPath",
         "callExpression": "globalThis.__ankhorageScraperElementPath",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
         "fromSymbol": "activateViewport",
         "toSymbol": "__ankhorageScraperFindElement",
         "callExpression": "globalThis.__ankhorageScraperFindElement",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
         "fromSymbol": "waitForSettling",
         "toSymbol": "__ankhorageScraperFindElement",
         "callExpression": "globalThis.__ankhorageScraperFindElement",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
         "fromSymbol": "waitForSettling",
         "toSymbol": "__ankhorageScraperReadRelevantState",
         "callExpression": "globalThis.__ankhorageScraperReadRelevantState",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
         "fromSymbol": "sample",
         "toSymbol": "__ankhorageScraperReadRelevantState",
         "callExpression": "globalThis.__ankhorageScraperReadRelevantState",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
         "fromSymbol": "sample",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicGroupEvidenceAsync.ts"
       },
       {
-        "fromSymbol": "snapshotDynamicElement",
+        "fromSymbol": "snapshotDynamicElements",
+        "toSymbol": "__ankhorageScraperBuildAuthoredIndex",
+        "callExpression": "globalThis.__ankhorageScraperBuildAuthoredIndex",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
         "toSymbol": "__ankhorageScraperFindElement",
         "callExpression": "globalThis.__ankhorageScraperFindElement",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
-        "fromSymbol": "snapshotDynamicElement",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
         "toSymbol": "__ankhorageScraperReadRelevantState",
         "callExpression": "globalThis.__ankhorageScraperReadRelevantState",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
-        "fromSymbol": "snapshotDynamicElement",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
         "toSymbol": "__ankhorageScraperExtractAnimationEvidence",
         "callExpression": "globalThis.__ankhorageScraperExtractAnimationEvidence",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
-        "fromSymbol": "snapshotDynamicElement",
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts",
         "toSymbol": "__ankhorageScraperExtractElement",
         "callExpression": "globalThis.__ankhorageScraperExtractElement",
-        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotAsync.ts"
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureSchemeColorsAsync.ts",
@@ -9612,6 +9740,24 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts"
       },
       {
+        "fromSymbol": "expectDynamicEvidence",
+        "toSymbol": "expectProgressFillEvidence",
+        "callExpression": "expectProgressFillEvidence",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressFillEvidence",
+        "toSymbol": "toWebsiteObservationDocument",
+        "callExpression": "toWebsiteObservationDocument",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts"
+      },
+      {
+        "fromSymbol": "expectProgressFillEvidence",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/createPuppeteerCapturePage.test.ts"
+      },
+      {
         "fromSymbol": "expectProgressEvidence",
         "toSymbol": "expect",
         "callExpression": "expect",
@@ -9904,6 +10050,12 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/discoverBreakpointsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts",
+        "toSymbol": "__ankhorageScraperElementPath",
+        "callExpression": "globalThis.__ankhorageScraperElementPath",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/discoverDynamicCandidates.ts"
       },
       {
         "fromSymbol": "inspectStylesheet",
@@ -11008,6 +11160,12 @@
         "toSymbol": "assertBoundedDocumentAsync",
         "callExpression": "assertBoundedDocumentAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/resolvePuppeteerPageAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts",
+        "toSymbol": "hasChanged",
+        "callExpression": "hasChanged",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/toDynamicEvidence.ts"
       },
       {
         "fromSymbol": "isAllowedAsync",
