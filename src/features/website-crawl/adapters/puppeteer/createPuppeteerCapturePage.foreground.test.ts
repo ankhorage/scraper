@@ -16,7 +16,7 @@ const body = `<style>
   #scheme{color:light-dark(black,white)}
   #keyword{color:inherit}
   #current{color:currentColor}
-  .reset{all:unset}
+  #reset{all:unset}
   @media (min-width:5000px){#never{color:red}}
   @container (min-width:10px){#contested{color:red}}
 </style>
