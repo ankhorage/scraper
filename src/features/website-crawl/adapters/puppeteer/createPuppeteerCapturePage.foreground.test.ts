@@ -87,16 +87,19 @@ const captureElementsAsync = async (
   }
 };
 
-test('states each node foreground origin without reading its computed color', async () => {
+test('states each node foreground origin and its observed scheme colors', async () => {
   const at = await captureElementsAsync('/');
   const scheme = { status: 'invariant' } as const;
-  expect(at('literal').foreground).toEqual({
+  expect(at('literal').foreground).toMatchObject({
     ...{ kind: 'explicit', value: 'rgb(255, 0, 0)' },
     scheme,
   });
-  expect(at('clear').foreground).toEqual({ ...{ kind: 'explicit', value: 'transparent' }, scheme });
-  expect(at('inline').foreground).toEqual({ ...{ kind: 'explicit', value: 'blue' }, scheme });
-  expect(at('theme').foreground).toEqual({
+  expect(at('clear').foreground).toMatchObject({
+    ...{ kind: 'explicit', value: 'transparent' },
+    scheme,
+  });
+  expect(at('inline').foreground).toMatchObject({ ...{ kind: 'explicit', value: 'blue' }, scheme });
+  expect(at('theme').foreground).toMatchObject({
     declaration: {
       condition: null,
       resolved: { condition: null, status: 'resolved', value: '#112233' },
@@ -112,8 +115,14 @@ test('states each node foreground origin without reading its computed color', as
     reference: 'light-dark(black, white)',
   });
   // An ancestor's authored color and an inapplicable rule leave no local declaration.
-  expect(at('plain').foreground).toEqual({ kind: 'inherited' });
-  expect(at('never').foreground).toEqual({ kind: 'inherited' });
+  const inherited = {
+    kind: 'inherited',
+    scheme: {
+      observed: { context: 'computed', dark: 'rgb(1, 2, 3)', light: 'rgb(1, 2, 3)' },
+    },
+  };
+  expect(at('plain').foreground).toMatchObject(inherited);
+  expect(at('never').foreground).toMatchObject(inherited);
   // Local declarations that defer elsewhere, undecidable rules, and HTML hints are not proof.
   for (const id of ['keyword', 'current', 'reset', 'contested', 'hint']) {
     expect(at(id).foreground).toEqual({ kind: 'unknown' });

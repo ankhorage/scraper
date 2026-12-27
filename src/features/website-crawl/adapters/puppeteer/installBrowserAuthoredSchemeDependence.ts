@@ -14,7 +14,12 @@ declare global {
 export const installBrowserAuthoredSchemeDependence = (): void => {
   const unproven = (
     reason: 'redefinition' | 'uninspectable' | 'unresolved',
-  ): WebsiteSchemeDependence => ({ reason, status: 'unproven' });
+    observed?: { readonly context: 'computed'; readonly dark: string; readonly light: string },
+  ): WebsiteSchemeDependence => ({
+    reason,
+    status: 'unproven',
+    ...(observed === undefined ? {} : { observed }),
+  });
   const systemColor =
     /light-dark\(|(?<![-\w])(accentcolor|accentcolortext|activetext|buttonborder|buttonface|buttontext|canvas|canvastext|field|fieldtext|graytext|highlight|highlighttext|linktext|mark|marktext|selecteditem|selecteditemtext|visitedtext)(?![-\w])/i;
   const shadowed = (element: Element): boolean =>
@@ -22,7 +27,6 @@ export const installBrowserAuthoredSchemeDependence = (): void => {
     element.assignedSlot !== null ||
     element.getRootNode() instanceof ShadowRoot;
   globalThis.__ankhorageScraperSchemeDependence = (element, index, property) => {
-    if (shadowed(element) || index.hasInaccessibleSheet) return unproven('uninspectable');
     const colors = globalThis.__ankhorageScraperSchemeColors(element, property);
     const emulated = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     const current = globalThis.__ankhorageScraperCurrentColor(element, property);
@@ -34,11 +38,13 @@ export const installBrowserAuthoredSchemeDependence = (): void => {
     ) {
       return unproven('unresolved');
     }
-    if (colors.dark !== colors.light) return { status: 'dependent' };
+    const observed = { context: 'computed' as const, dark: colors.dark, light: colors.light };
+    if (shadowed(element) || index.hasInaccessibleSheet) return unproven('uninspectable', observed);
+    if (colors.dark !== colors.light) return { observed, status: 'dependent' };
     const winner = globalThis.__ankhorageScraperResolveAuthored(element, index, property);
-    if (winner.kind !== 'value') return unproven('unresolved');
+    if (winner.kind !== 'value') return unproven('unresolved', observed);
     const chain = globalThis.__ankhorageScraperSchemeChain(element, index, winner.value);
-    if (chain.failure !== null) return unproven(chain.failure);
+    if (chain.failure !== null) return unproven(chain.failure, observed);
     const differs = (name: `--${string}`, value: null | string): boolean =>
       globalThis
         .__ankhorageScraperDeclaredValues(index, name)
@@ -51,6 +57,6 @@ export const installBrowserAuthoredSchemeDependence = (): void => {
       switchable ||
       chain.links.some((link) => differs(link.name, link.value)) ||
       globalThis.__ankhorageScraperIsRedefined(element, index, property, winner.value);
-    return redefined ? unproven('redefinition') : { status: 'invariant' };
+    return redefined ? unproven('redefinition', observed) : { observed, status: 'invariant' };
   };
 };
