@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.15.3
+
+### Patch Changes
+
+- f86be51: Retain browser-observed light and dark colors with website scheme evidence
+
 ## 0.15.2
 
 ### Patch Changes

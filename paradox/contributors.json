@@ -7,6 +7,10 @@
     {
       "login": "ankhorage-renovate-sync[bot]",
       "id": 323340348
+    },
+    {
+      "login": "claude",
+      "id": 81847
     }
   ]
 }
