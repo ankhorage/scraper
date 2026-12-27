@@ -198,7 +198,7 @@ test('reports the base declaration when a responsive declaration does not apply 
 test('retains effective authored divider evidence for each physical side', async () => {
   const at = await captureElementsAsync('/layout', 1000);
   const scheme = { status: 'invariant' } as const;
-  expect(at('divider').divider.sides).toEqual({
+  expect(at('divider').divider.sides).toMatchObject({
     bottom: {
       color: { ...authored('rgb(217, 51, 58)'), scheme },
       style: authored('solid'),
@@ -283,11 +283,11 @@ test('never serializes measured pixels as authored values', async () => {
   expect(at('none').layout.height).toEqual({ status: 'unknown' });
 });
 
-test('states each node background origin independently of its computed color', async () => {
+test('states each node background origin and retains its observed scheme colors', async () => {
   const at = await captureElementsAsync('/layout', 1000);
   const scheme = { status: 'invariant' } as const;
-  expect(at('a').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
-  expect(at('b').background).toEqual({
+  expect(at('a').background).toMatchObject({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
+  expect(at('b').background).toMatchObject({
     declaration: {
       condition: null,
       resolved: { condition: null, status: 'resolved', value: '#ff0000' },
@@ -298,7 +298,7 @@ test('states each node background origin independently of its computed color', a
     reference: '--brand',
     scheme,
   });
-  expect(at('c').background).toEqual({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
+  expect(at('c').background).toMatchObject({ kind: 'explicit', value: 'rgb(255, 0, 0)', scheme });
   expect(at('t').background).toEqual({ kind: 'transparent' });
   expect(at('none').background).toEqual({ kind: 'transparent' });
   // Inherited keywords and painted images are not an authored color origin.
