@@ -24,9 +24,13 @@ export const installBrowserAuthoredForeground = (): void => {
   globalThis.__ankhorageScraperAuthoredForeground = (element, index) => {
     const resolution = globalThis.__ankhorageScraperResolveAuthored(element, index, 'color');
     if (resolution.kind === 'unknown') return unknown;
-    if (resolution.kind === 'none') {
-      return uninspected(element) ? unknown : { kind: 'inherited' };
-    }
+    if (resolution.kind === 'none')
+      return uninspected(element)
+        ? unknown
+        : {
+            kind: 'inherited',
+            scheme: globalThis.__ankhorageScraperSchemeDependence(element, index, 'color'),
+          };
     const value = resolution.value.trim();
     if (indirect.test(value)) return unknown;
     const origin = globalThis.__ankhorageScraperAuthoredThemeOrigin(

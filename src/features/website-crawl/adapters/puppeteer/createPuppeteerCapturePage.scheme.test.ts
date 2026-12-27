@@ -30,9 +30,9 @@ const style = `<style>
 const ids = [
   ...['a', 'b', 'c', 'd', 'e', 'f', 'literal-media', 'ancestor', 'fixed-ancestor', 'same'],
   ...['light-only', 'alias', 'fallback', 'fixed-fallback', 'hovered', 'printed', 'moving'],
-  ...['surface', 'panel'],
+  'surface',
 ];
-const body = ids.map((id) => `<p id="${id}" class="${id}">a</p>`).join('');
+const body = `${ids.map((id) => `<p id="${id}" class="${id}">a</p>`).join('')}<section id="surface" class="surface"><p id="panel" class="panel">a</p></section>`;
 
 const server = createServer((_request, response) => {
   response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -100,8 +100,25 @@ test('judges each authored color by evidence about its own declaration', async (
   for (const [id, scheme] of Object.entries(expected)) {
     expect({ id, foreground: at(id).foreground }).toMatchObject({ id, foreground: { scheme } });
   }
-  expect(at('surface').background).toMatchObject({ scheme: invariant });
-  expect(at('surface').divider.sides?.top?.color).toMatchObject({ scheme: dependent });
-  expect(at('panel').background).toMatchObject({ scheme: redefinition });
+  expect(at('surface').background).toMatchObject({
+    scheme: {
+      observed: { context: 'computed', dark: 'rgb(17, 34, 51)', light: 'rgb(17, 34, 51)' },
+    },
+  });
+  expect(at('surface').divider.sides?.top?.color).toMatchObject({
+    scheme: {
+      observed: { context: 'computed', dark: 'rgb(221, 238, 255)', light: 'rgb(17, 34, 51)' },
+    },
+  });
+  expect(at('panel').background).toMatchObject({
+    scheme: {
+      observed: { context: 'computed', dark: 'rgb(255, 255, 255)', light: 'rgb(255, 255, 255)' },
+    },
+  });
+  expect(at('b').foreground).toMatchObject({
+    scheme: {
+      observed: { context: 'computed', dark: 'rgb(221, 238, 255)', light: 'rgb(17, 34, 51)' },
+    },
+  });
   expect(at('b').colorScheme.emulated).toBe('light');
 });
