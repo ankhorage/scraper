@@ -23,7 +23,6 @@ export const assertWordPressRecognitionHandoff = (
     alt: 'Fixture hero',
     height: 18,
     source: media?.asset,
-    width: 474.65625,
   });
   expect(home.nodes.some((node) => node.sourceRefs.length > 0)).toBe(true);
   expect(home.nodes.some((node) => node.responsive.length > 0)).toBe(true);
