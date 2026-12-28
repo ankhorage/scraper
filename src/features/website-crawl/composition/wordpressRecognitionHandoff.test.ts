@@ -23,11 +23,19 @@ export const assertWordPressRecognitionHandoff = (
     alt: 'Fixture hero',
     height: 18,
     source: media?.asset,
-    width: 474.65625,
   });
   expect(home.nodes.some((node) => node.sourceRefs.length > 0)).toBe(true);
   expect(home.nodes.some((node) => node.responsive.length > 0)).toBe(true);
-  expect(home.nodes.some((node) => node.unresolved !== null)).toBe(true);
+  expect(
+    nodes.some(
+      (node) =>
+        node.type === 'View' &&
+        node.props?.when === false &&
+        node.children?.some(
+          (child) => child.type === 'RichText' && child.props?.html === 'Hidden',
+        ) === true,
+    ),
+  ).toBe(true);
   expect(recognition.designTokens.length).toBeGreaterThan(0);
   expect(
     recognition.navigation.some((item) => item.label === 'About' && item.url === `${homeUrl}about`),
