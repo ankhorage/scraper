@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.3",
+      "value": "v0.15.4",
       "color": "cb3837"
     },
     {
@@ -5502,7 +5502,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/composition/wordpressRecognitionHandoff.test.ts",
-        "line": 38,
+        "line": 46,
         "column": 7
       }
     },

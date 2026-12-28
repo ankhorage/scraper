@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.15.4
+
+### Patch Changes
+
+- fb400bc: Align Rules Design with the current published recognition contract.
+
 ## 0.15.3
 
 ### Patch Changes
