@@ -7,6 +7,28 @@ import type { PageObservation } from '../../../types/public.js';
 import { toWebsiteObservationDocument } from './toWebsiteObservationDocument.js';
 import { unknownAuthored } from './unknownAuthored.js';
 
+test('retains opened mobile navigation geometry and source references', () => {
+  const evidence = {
+    availability: { missing: null, status: 'available' as const },
+    containingBlock: { height: 64, width: 390, x: 0, y: 0 },
+    containingBlockSourceRef: 'html:0/body:0/header:0',
+    direction: 'ltr',
+    headerSourceRef: 'html:0/body:0/header:0',
+    linkTextAlign: 'right',
+    panel: { height: 200, width: 190, x: 184, y: 64 },
+    panelSourceRef: 'html:0/body:0/header:0/nav:0',
+    position: 'absolute',
+    textAlign: 'right',
+    triggerSourceRef: 'html:0/body:0/header:0/button:0',
+    viewport: { height: 844, width: 390, x: 0, y: 0 },
+    viewportId: 'mobile',
+  };
+  const captured = { ...pageObservation, mobileNavigation: [evidence] };
+  expect(
+    toWebsiteObservationDocument('https://example.test/', [captured]).pages[0]?.mobileNavigation,
+  ).toEqual([evidence]);
+});
+
 test('preserves ARIA relationships, structured attributes, media kinds, and SVG icon sources', () => {
   const document = toWebsiteObservationDocument('https://example.test/', [pageObservation]);
   const [page] = document.pages;

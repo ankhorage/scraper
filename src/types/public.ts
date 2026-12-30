@@ -95,6 +95,7 @@ import type {
   WebsiteAuthoredValue,
   WebsiteComputedCss,
   WebsiteFontGlyphObservation,
+  WebsiteMobileNavigationEvidence,
   WebsiteObservationDocument,
   WebsiteRecognitionDocument,
 } from '@ankhorage/contracts/website';
@@ -162,6 +163,7 @@ export interface PageObservation {
   readonly dynamicElements?: readonly DynamicElementEvidence[];
   /** Loaded CSS font resources that have browser-observed source evidence. */
   readonly fontAssets?: readonly string[];
+  readonly mobileNavigation?: readonly WebsiteMobileNavigationEvidence[];
 }
 
 export interface CrawlDiagnostic {

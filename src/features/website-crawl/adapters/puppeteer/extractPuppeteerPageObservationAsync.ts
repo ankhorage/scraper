@@ -7,6 +7,7 @@ import type { CapturePageInput } from '../../ports/CapturePagePort.js';
 import { measureCrawlPhaseAsync } from '../../utils/measureCrawlPhaseAsync.js';
 
 import { captureDynamicElementsAsync } from './captureDynamicElementsAsync.js';
+import { captureMobileNavigationAsync } from './captureMobileNavigationAsync.js';
 import { captureSchemeColorsAsync } from './captureSchemeColorsAsync.js';
 import { clearUnreadableStyleSheetsAsync } from './clearUnreadableStyleSheetsAsync.js';
 import { extractDefaultElements } from './extractDefaultElements.js';
@@ -35,9 +36,11 @@ export const extractPuppeteerPageObservationAsync = async (
     input.timing,
     input.viewport.id,
   );
+  const mobileNavigation = await captureMobileNavigationAsync(page, input.viewport);
   return page.evaluate(extractPageObservation, {
     dynamicElements,
     elements,
+    mobileNavigation,
     statusCode,
     viewport: input.viewport,
   });

@@ -42,6 +42,7 @@ const groupPages = (
     assets: collectAssets(captures),
     id: hash(url),
     navigation: collectNavigation(captures),
+    mobileNavigation: captures.flatMap((capture) => capture.mobileNavigation ?? []),
     nodes: collectNodes(captures, collectedAt),
     path: new URL(url).pathname,
     states: collectStates(captures),

@@ -1,3 +1,5 @@
+import type { WebsiteMobileNavigationEvidence } from '@ankhorage/contracts/website';
+
 import type {
   DynamicElementEvidence,
   ElementObservation,
@@ -7,6 +9,7 @@ import type {
 interface BrowserExtractionInput {
   readonly dynamicElements: readonly DynamicElementEvidence[];
   readonly elements: readonly ElementObservation[];
+  readonly mobileNavigation: readonly WebsiteMobileNavigationEvidence[];
   readonly statusCode: number;
   readonly viewport: { readonly height: number; readonly id: string; readonly width: number };
 }
@@ -31,6 +34,7 @@ export const extractPageObservation = (input: BrowserExtractionInput): PageObser
     ].sort(),
     dynamicElements: input.dynamicElements,
     elements: input.elements,
+    mobileNavigation: input.mobileNavigation,
     fontAssets,
     links: [...document.querySelectorAll('a[href]')]
       .map((node) => node.getAttribute('href'))
