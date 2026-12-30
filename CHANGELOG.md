@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.16.0
+
+### Minor Changes
+
+- ee3de80: Observe opened mobile navigation panels through bounded header interactions and retain their source-linked geometry.
+
 ## 0.15.4
 
 ### Patch Changes

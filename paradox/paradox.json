@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.15.4",
+      "value": "v0.16.0",
       "color": "cb3837"
     },
     {
@@ -249,6 +249,16 @@
       ]
     },
     {
+      "path": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/public.ts"
+      ],
+      "exports": [
+        "captureMobileNavigationAsync"
+      ]
+    },
+    {
       "path": "src/features/website-crawl/adapters/puppeteer/captureSchemeColorsAsync.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -421,6 +431,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/captureSchemeColorsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
         "src/features/website-crawl/adapters/puppeteer/extractDefaultElements.ts",
@@ -1589,7 +1600,7 @@
       "modulePath": "src/types/public.ts",
       "sourceLocation": {
         "filePath": "src/types/public.ts",
-        "line": 186,
+        "line": 188,
         "column": 1
       },
       "exportPaths": [
@@ -2438,6 +2449,83 @@
       }
     },
     {
+      "name": "captureMobileNavigationAsync",
+      "description": "Observe one opened primary mobile menu through a bounded source interaction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 14,
+        "column": 14
+      }
+    },
+    {
+      "name": "discoverMobileControls",
+      "description": "Discover visible header controls associated with a navigation panel.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "openMobileControl",
+      "description": "Trigger the source control without navigating to a menu link.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "closeMobileControl",
+      "description": "Restore the closed source state after measurement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMobilePanel",
+      "description": "Resolve only the panel revealed by the source control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "measureMobilePanel",
+      "description": "Measure the actual visible panel, positioning ancestor and link alignment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailable",
+      "description": "Preserve uncertainty without manufacturing panel geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
       "name": "captureSchemeColorsAsync",
       "description": "Read every element's resolved colors under both preferred color schemes, then restore the capture scheme.",
       "see": [],
@@ -3005,7 +3093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/extractPageObservation.ts",
-        "line": 15,
+        "line": 18,
         "column": 14
       }
     },
@@ -3016,7 +3104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts",
-        "line": 16,
+        "line": 17,
         "column": 14
       }
     },
@@ -3027,7 +3115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts",
-        "line": 47,
+        "line": 50,
         "column": 7
       }
     },
@@ -3038,7 +3126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts",
-        "line": 51,
+        "line": 54,
         "column": 7
       }
     },
@@ -4941,7 +5029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "line": 211,
+        "line": 233,
         "column": 1
       }
     },
@@ -4952,7 +5040,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "line": 239,
+        "line": 261,
         "column": 1
       }
     },
@@ -4985,7 +5073,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 54,
+        "line": 55,
         "column": 7
       }
     },
@@ -4996,7 +5084,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 64,
+        "line": 65,
         "column": 7
       }
     },
@@ -5007,7 +5095,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 75,
+        "line": 76,
         "column": 7
       }
     },
@@ -5018,7 +5106,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 114,
+        "line": 115,
         "column": 7
       }
     },
@@ -5029,7 +5117,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 134,
+        "line": 135,
         "column": 7
       }
     },
@@ -5040,7 +5128,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 150,
+        "line": 151,
         "column": 7
       }
     },
@@ -5051,7 +5139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 181,
+        "line": 182,
         "column": 7
       }
     },
@@ -5062,7 +5150,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 198,
+        "line": 199,
         "column": 7
       }
     },
@@ -5073,7 +5161,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 215,
+        "line": 216,
         "column": 7
       }
     },
@@ -5084,7 +5172,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 240,
+        "line": 241,
         "column": 7
       }
     },
@@ -5095,7 +5183,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 245,
+        "line": 246,
         "column": 7
       }
     },
@@ -5106,7 +5194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 248,
+        "line": 249,
         "column": 7
       }
     },
@@ -5117,7 +5205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 284,
+        "line": 285,
         "column": 7
       }
     },
@@ -5128,7 +5216,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 291,
+        "line": 292,
         "column": 7
       }
     },
@@ -5139,7 +5227,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 294,
+        "line": 295,
         "column": 7
       }
     },
@@ -5150,7 +5238,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 306,
+        "line": 307,
         "column": 7
       }
     },
@@ -5161,7 +5249,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/website-crawl/application/toWebsiteObservationDocument.ts",
-        "line": 312,
+        "line": 313,
         "column": 7
       }
     },
@@ -6357,6 +6445,11 @@
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
       },
       {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "toPath": "src/types/public.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts",
         "toPath": "src/features/website-crawl/domain/isFontFaceOnlyStyleSheet.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/clearUnreadableStyleSheetsAsync.ts"
@@ -6579,6 +6672,11 @@
       {
         "fromPath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts",
         "toPath": "src/features/website-crawl/adapters/puppeteer/captureDynamicElementsAsync.ts",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts",
+        "toPath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts"
       },
       {
@@ -8133,14 +8231,14 @@
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "toSymbol": "toWebsiteObservationDocument",
-        "callExpression": "toWebsiteObservationDocument",
+        "toSymbol": "expect",
+        "callExpression": "expect",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
+        "toSymbol": "toWebsiteObservationDocument",
+        "callExpression": "toWebsiteObservationDocument",
         "sourcePath": "src/features/website-crawl/application/toWebsiteObservationDocument.test.ts"
       },
       {
@@ -9072,6 +9170,54 @@
         "toSymbol": "__ankhorageScraperExtractElement",
         "callExpression": "globalThis.__ankhorageScraperExtractElement",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureDynamicSnapshotsAsync.ts"
+      },
+      {
+        "fromSymbol": "captureMobileNavigationAsync",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts",
+        "toSymbol": "path",
+        "callExpression": "path",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "openMobileControl",
+        "toSymbol": "__ankhorageScraperFindElement",
+        "callExpression": "globalThis.__ankhorageScraperFindElement",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "closeMobileControl",
+        "toSymbol": "__ankhorageScraperFindElement",
+        "callExpression": "globalThis.__ankhorageScraperFindElement",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveMobilePanel",
+        "toSymbol": "__ankhorageScraperFindElement",
+        "callExpression": "globalThis.__ankhorageScraperFindElement",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveMobilePanel",
+        "toSymbol": "__ankhorageScraperElementPath",
+        "callExpression": "globalThis.__ankhorageScraperElementPath",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "measureMobilePanel",
+        "toSymbol": "__ankhorageScraperFindElement",
+        "callExpression": "globalThis.__ankhorageScraperFindElement",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
+      },
+      {
+        "fromSymbol": "measureMobilePanel",
+        "toSymbol": "__ankhorageScraperElementPath",
+        "callExpression": "globalThis.__ankhorageScraperElementPath",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/captureMobileNavigationAsync.ts"
       },
       {
         "fromSymbol": "src/features/website-crawl/adapters/puppeteer/captureSchemeColorsAsync.ts",
@@ -10157,6 +10303,12 @@
         "fromSymbol": "extractPuppeteerPageObservationAsync",
         "toSymbol": "captureDynamicElementsAsync",
         "callExpression": "captureDynamicElementsAsync",
+        "sourcePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts"
+      },
+      {
+        "fromSymbol": "extractPuppeteerPageObservationAsync",
+        "toSymbol": "captureMobileNavigationAsync",
+        "callExpression": "captureMobileNavigationAsync",
         "sourcePath": "src/features/website-crawl/adapters/puppeteer/extractPuppeteerPageObservationAsync.ts"
       },
       {
