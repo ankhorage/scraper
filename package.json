@@ -94,8 +94,8 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.47",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^31.13.0",
-    "@ankhorage/rules-design": "^0.25.4",
+    "@ankhorage/contracts": "^31.16.0",
+    "@ankhorage/rules-design": "^0.26.1",
     "puppeteer": "^24.4.0",
     "typescript": "~6.0.3"
   },
