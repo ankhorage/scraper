@@ -1,5 +1,11 @@
 # @ankhorage/scraper
 
+## 0.16.1
+
+### Patch Changes
+
+- ed2574f: Use the published Rules Design recognition release so direct scraper recognition retains opened mobile navigation evidence.
+
 ## 0.16.0
 
 ### Minor Changes
